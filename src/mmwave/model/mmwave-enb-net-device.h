@@ -204,9 +204,11 @@ namespace ns3 {
             void RegisterNewSinrReading(uint64_t imsi, uint16_t cellId, long double sinr);
 
             std::map <uint64_t, std::map<uint16_t, long double>> m_l3sinrMap;
+  std::map<uint16_t, std::map<uint16_t, double>> m_l3rsrpMap;
             uint64_t m_startTime;
             std::map <uint64_t, uint32_t> m_drbThrDlPdcpBasedComputationUeid;
             std::map <uint64_t, uint32_t> m_drbThrDlUeid;
+  std::map<uint64_t, double> m_drbThrUlUeid;
             bool m_isReportingEnabled; //! true is KPM reporting cycle is active, false otherwise
             bool m_reducedPmValues; //< if true use a reduced subset of pmvalues
 

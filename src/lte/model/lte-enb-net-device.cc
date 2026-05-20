@@ -311,6 +311,8 @@ LteEnbNetDevice::GetTypeId (void)
                          MakeBooleanAccessor (&LteEnbNetDevice::m_sendCuUp), MakeBooleanChecker ())
           .AddAttribute ("EnableCuCpReport", "If true, send CuCpReport", BooleanValue (true),
                          MakeBooleanAccessor (&LteEnbNetDevice::m_sendCuCp), MakeBooleanChecker ())
+          .AddAttribute ("EnableRsrpReport", "If true, send RSRP reports", BooleanValue (true),
+                         MakeBooleanAccessor (&LteEnbNetDevice::m_sendRsrp), MakeBooleanChecker ())
           .AddAttribute (
               "ReducedPmValues", "If true, send only a subset of pmValues", BooleanValue (false),
               MakeBooleanAccessor (&LteEnbNetDevice::m_reducedPmValues), MakeBooleanChecker ())
@@ -342,6 +344,7 @@ LteEnbNetDevice::GetTypeId (void)
 LteEnbNetDevice::LteEnbNetDevice ()
     : m_stopSendingMessages (false),
       m_isConstructed (false),
+      m_sendRsrp (true),
       m_isConfigured (false),
       m_anr (0),
       m_componentCarrierManager (0),
@@ -577,6 +580,30 @@ LteEnbNetDevice::DoInitialize(void)
       it->second->Initialize ();
     }
   m_rrc->Initialize ();
+  m_rrc->TraceConnectWithoutContext ("RecvMeasurementReport",
+      MakeCallback (&LteEnbNetDevice::RecvMeasurementReportCallback, this));
+
+  // Configure periodic RSRP measurement reporting so UEs send RSRP reports
+  // every 480 ms → feeds RecvMeasurementReportCallback → L3servingRSRP KPI
+  if (m_sendRsrp)
+    {
+      LteRrcSap::ReportConfigEutra rsrpReportConfig;
+      // EVENT_A2: serving RSRP below threshold → threshold=97 (-43 dBm)
+      // means always triggered, giving us periodic-style RSRP reports
+      rsrpReportConfig.triggerType  = LteRrcSap::ReportConfigEutra::EVENT;
+      rsrpReportConfig.eventId      = LteRrcSap::ReportConfigEutra::EVENT_A2;
+      rsrpReportConfig.threshold1.choice = LteRrcSap::ThresholdEutra::THRESHOLD_RSRP;
+      rsrpReportConfig.threshold1.range  = 97; // max value → always fires
+      rsrpReportConfig.hysteresis        = 0;
+      rsrpReportConfig.timeToTrigger     = 0;
+      rsrpReportConfig.triggerQuantity   = LteRrcSap::ReportConfigEutra::RSRP;
+      rsrpReportConfig.reportQuantity    = LteRrcSap::ReportConfigEutra::SAME_AS_TRIGGER_QUANTITY;
+      rsrpReportConfig.maxReportCells    = 6;
+      rsrpReportConfig.reportInterval    = LteRrcSap::ReportConfigEutra::MS480;
+      rsrpReportConfig.reportAmount      = 255; // 255 = infinity
+      m_rrc->AddUeMeasReportConfig (rsrpReportConfig);
+    }
+
   m_componentCarrierManager->Initialize ();
   m_handoverAlgorithm->Initialize ();
 
@@ -1102,6 +1129,105 @@ LteEnbNetDevice::BuildRicIndicationMessageCuCp (std::string plmId)
 }
 
 void
+LteEnbNetDevice::RecvMeasurementReportCallback (uint64_t imsi, uint16_t cellId, uint16_t rnti,
+                                                LteRrcSap::MeasurementReport report)
+{
+  UeRsrpMeasurement meas;
+  meas.servingCellId = m_cellId;
+  // RSRP: rsrpResult 0-97 → dBm = rsrpResult - 140
+  meas.servingRsrp = static_cast<double> (report.measResults.rsrpResult) - 140.0;
+  // RSRQ: rsrqResult 0-34 → dB = rsrqResult * 0.5 - 19.5  (3GPP TS 36.133)
+  meas.servingRsrq = static_cast<double> (report.measResults.rsrqResult) * 0.5 - 19.5;
+  // RSSI derived: RSSI(dBm) = RSRP - RSRQ + 10*log10(N_RB)
+  // LTE 10 MHz → N_RB = 50 → 10*log10(50) = 16.99 dB
+  const double N_RB_LOG = 16.99;
+  meas.servingRssi = meas.servingRsrp - meas.servingRsrq + N_RB_LOG;
+  for (const auto& neigh : report.measResults.measResultListEutra)
+    {
+      if (!neigh.haveRsrpResult)
+        continue; // skip if no RSRP measurement available
+      double nRsrp = static_cast<double> (neigh.rsrpResult) - 140.0;
+      meas.neighborMeas.push_back ({neigh.physCellId, nRsrp});
+      if (neigh.haveRsrqResult)
+        {
+          double nRsrq = static_cast<double> (neigh.rsrqResult) * 0.5 - 19.5;
+          meas.neighborRsrqMeas.push_back ({neigh.physCellId, nRsrq});
+        }
+    }
+  m_ueRsrpMap[imsi] = meas;
+}
+
+Ptr<KpmIndicationMessage>
+LteEnbNetDevice::BuildRicIndicationMessageRsrp (std::string plmId)
+{
+  bool local_m_forceE2FileLogging;
+
+  if (m_forceE2FileLogging)
+    {
+      local_m_forceE2FileLogging = true;
+    }
+  else
+    {
+      local_m_forceE2FileLogging = false;
+    }
+  if (m_e2andlog)
+    {
+      local_m_forceE2FileLogging = false;
+    }
+
+  Ptr<LteIndicationMessageHelper> indicationMessageHelper =
+      Create<LteIndicationMessageHelper> (IndicationMessageHelper::IndicationMessageType::Rsrp,
+                                          local_m_forceE2FileLogging, m_reducedPmValues);
+
+  auto ueMap = m_rrc->GetUeMap ();
+  
+  for (auto ue : ueMap)
+    {
+      uint64_t imsi = ue.second->GetImsi ();
+      std::string ueImsiComplete = GetImsiString (imsi);
+      
+      // RSRP is a UE measurement, so we need to get it from the UE
+      // We can get the UE phy from the UE manager
+      double servingRsrp  = 0.0;
+      double servingRsrq  = -19.5;
+      double servingRssi  = -120.0;
+      uint16_t servingCellId = m_cellId;
+      std::vector<std::pair<uint16_t, double>> neighborMeas;
+      std::vector<std::pair<uint16_t, double>> neighborRsrqMeas;
+      auto measIt = m_ueRsrpMap.find (imsi);
+      if (measIt != m_ueRsrpMap.end ())
+        {
+          servingRsrp = measIt->second.servingRsrp;
+          servingCellId = measIt->second.servingCellId;
+          neighborMeas = measIt->second.neighborMeas;
+          servingRsrq = measIt->second.servingRsrq;
+          servingRssi = measIt->second.servingRssi;
+          neighborRsrqMeas = measIt->second.neighborRsrqMeas;
+        }
+
+      if (!indicationMessageHelper->IsOffline ())
+        {
+          indicationMessageHelper->AddRsrpUePmItem (ueImsiComplete, servingRsrp, servingRsrq,
+                                                    servingRssi, servingCellId,
+                                                    neighborMeas, neighborRsrqMeas);
+        }
+    }
+
+  if (m_forceE2FileLogging)
+    {
+      return nullptr;
+    }
+  else
+    {
+      return indicationMessageHelper->CreateIndicationMessage ();
+    }
+}
+
+
+
+
+
+void
 LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionRequest_rval_s params)
 {
   std::string plmId = "111";
@@ -1161,6 +1287,29 @@ LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionReques
         }
     }
 
+  if (m_sendRsrp)
+    {
+      // Create RSRP
+      Ptr<KpmIndicationHeader> header = BuildRicIndicationHeader (plmId, gnbId, m_cellId);
+      Ptr<KpmIndicationMessage> rsrpMsg = BuildRicIndicationMessageRsrp (plmId);
+
+      // Send RSRP only if offline logging is disabled
+      if (!m_forceE2FileLogging && header != nullptr && rsrpMsg != nullptr)
+        {
+          NS_LOG_DEBUG ("Send LTE RSRP");
+          E2AP_PDU* pdu_rsrp_ue = new E2AP_PDU;
+          encoding::generate_e2apv1_indication_request_parameterized (
+              pdu_rsrp_ue, params.requestorId, params.instanceId, params.ranFuncionId,
+              params.actionId,
+              1, // TODO sequence number
+              (uint8_t*) header->m_buffer, // buffer containing the encoded header
+              header->m_size, // size of the encoded header
+              (uint8_t*) rsrpMsg->m_buffer, // buffer containing the encoded message
+              rsrpMsg->m_size); // size of the encoded message
+          m_e2term->SendE2Message (pdu_rsrp_ue);
+          delete pdu_rsrp_ue;
+        }
+    }
   if (m_stopSendingMessages)
     {
       return;

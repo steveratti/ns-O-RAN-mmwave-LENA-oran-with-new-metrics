@@ -22,6 +22,7 @@
  */
 
 #ifndef LTE_ENB_NET_DEVICE_H
+#include <ns3/lte-rrc-sap.h>
 #define LTE_ENB_NET_DEVICE_H
 
 #include "ns3/component-carrier-enb.h"
@@ -271,6 +272,7 @@ namespace ns3
         Ptr<KpmIndicationMessage> BuildRicIndicationMessageCuUp(std::string plmId);
 
         Ptr<KpmIndicationMessage> BuildRicIndicationMessageCuCp(std::string plmId);
+        Ptr<KpmIndicationMessage> BuildRicIndicationMessageRsrp(std::string plmId);
 
         std::string GetImsiString(uint64_t imsi);
 
@@ -306,6 +308,19 @@ namespace ns3
         double m_e2Periodicity;
 
         bool m_sendCuUp;
+        bool m_sendRsrp;
+        // RSRP measurement cache (filled via RRC trace callback)
+        struct UeRsrpMeasurement {
+            double servingRsrp  = 0.0;    // dBm
+            double servingRsrq  = -19.5;  // dB,  3GPP: rsrqResult*0.5 - 19.5
+            double servingRssi  = -120.0; // dBm, derived: RSRP - RSRQ + 10*log10(N_RB)
+            uint16_t servingCellId = 0;
+            std::vector<std::pair<uint16_t, double>> neighborMeas;     // (cellId, rsrp_dBm)
+            std::vector<std::pair<uint16_t, double>> neighborRsrqMeas; // (cellId, rsrq_dB)
+        };
+        std::map<uint64_t, UeRsrpMeasurement> m_ueRsrpMap;
+        void RecvMeasurementReportCallback (uint64_t imsi, uint16_t cellId, uint16_t rnti, LteRrcSap::MeasurementReport report);
+
         bool m_sendCuCp;
         uint64_t m_startTime;
         bool m_isReportingEnabled; //! true is KPM reporting cycle is active, false otherwise

@@ -495,6 +495,36 @@ main (int argc, char *argv[])
       dlClient.SetAttribute ("MaxPackets", UintegerValue (UINT32_MAX));
       dlClient.SetAttribute ("PacketSize", UintegerValue (1280));
       clientApp.Add (dlClient.Install (remoteHost));
+
+      // UL traffic: UE -> remoteHost (mirror of DL)
+      UdpClientHelper ulClient (remoteHostAddr, 1235);
+      ulClient.SetAttribute ("MaxPackets", UintegerValue (0xFFFFFFFF));
+      ulClient.SetAttribute ("Interval", TimeValue (MicroSeconds (1000)));
+      ulClient.SetAttribute ("PacketSize", UintegerValue (1000));
+      clientApp.Add (ulClient.Install (ueNodes.Get (u)));
+      PacketSinkHelper ulSinkHelper ("ns3::UdpSocketFactory",
+                                    InetSocketAddress (Ipv4Address::GetAny (), 1235));
+      sinkApp.Add (ulSinkHelper.Install (remoteHost));
+
+      // UL traffic: UE -> remoteHost (mirror of DL)
+      UdpClientHelper ulClient2 (remoteHostAddr, 1235);
+      ulClient2.SetAttribute ("MaxPackets", UintegerValue (0xFFFFFFFF));
+      ulClient2.SetAttribute ("Interval", TimeValue (MicroSeconds (1000)));
+      ulClient2.SetAttribute ("PacketSize", UintegerValue (1000));
+      clientApp.Add (ulClient2.Install (ueNodes.Get (u)));
+      PacketSinkHelper ulSinkHelper2 ("ns3::UdpSocketFactory",
+                                    InetSocketAddress (Ipv4Address::GetAny (), 1235));
+      sinkApp.Add (ulSinkHelper2.Install (remoteHost));
+
+      // UL traffic: UE -> remoteHost (mirror of DL)
+      UdpClientHelper ulClient3 (remoteHostAddr, 1235);
+      ulClient3.SetAttribute ("MaxPackets", UintegerValue (0xFFFFFFFF));
+      ulClient3.SetAttribute ("Interval", TimeValue (MicroSeconds (1000)));
+      ulClient3.SetAttribute ("PacketSize", UintegerValue (1000));
+      clientApp.Add (ulClient3.Install (ueNodes.Get (u)));
+      PacketSinkHelper ulSinkHelper3 ("ns3::UdpSocketFactory",
+                                    InetSocketAddress (Ipv4Address::GetAny (), 1235));
+      sinkApp.Add (ulSinkHelper3.Install (remoteHost));
     }
 
   // Start applications

@@ -307,6 +307,8 @@ static ns3::GlobalValue g_e2cuUp("e2cuUp", "If true, send CU-UP reports", ns3::B
 
 static ns3::GlobalValue g_e2cuCp("e2cuCp", "If true, send CU-CP reports", ns3::BooleanValue(true),
                                  ns3::MakeBooleanChecker());
+static ns3::GlobalValue g_e2rsrp("e2rsrp", "If true, send LTE RSRP reports", ns3::BooleanValue(true),
+    ns3::MakeBooleanChecker());
 
 static ns3::GlobalValue g_reducedPmValues("reducedPmValues", "If true, use a subset of the the pm containers",
                                           ns3::BooleanValue(false), ns3::MakeBooleanChecker());
@@ -486,6 +488,8 @@ main(int argc, char *argv[]) {
     bool e2cuUp = booleanValue.Get();
     GlobalValue::GetValueByName("e2cuCp", booleanValue);
     bool e2cuCp = booleanValue.Get();
+    GlobalValue::GetValueByName("e2rsrp", booleanValue);
+    bool e2rsrp = booleanValue.Get();
 
     GlobalValue::GetValueByName("reducedPmValues", booleanValue);
     bool reducedPmValues = booleanValue.Get();
@@ -496,7 +500,7 @@ main(int argc, char *argv[]) {
     std::string controlFilename = stringValue.Get();
 
     NS_LOG_UNCOND("e2lteEnabled " << e2lteEnabled << " e2nrEnabled " << e2nrEnabled << " e2du "
-                                  << e2du << " e2cuCp " << e2cuCp << " e2cuUp " << e2cuUp
+                                  << e2du << " e2cuCp " << e2cuCp << " e2cuUp " << e2cuUp << " e2rsrp " << e2rsrp
                                   << " controlFilename " << controlFilename
                                   << " indicationPeriodicity " << indicationPeriodicity);
 
@@ -520,6 +524,7 @@ main(int argc, char *argv[]) {
 
     Config::SetDefault("ns3::MmWaveEnbNetDevice::EnableCuCpReport", BooleanValue(e2cuCp));
     Config::SetDefault("ns3::LteEnbNetDevice::EnableCuCpReport", BooleanValue(e2cuCp));
+    Config::SetDefault("ns3::LteEnbNetDevice::EnableRsrpReport", BooleanValue(e2rsrp));
 
     Config::SetDefault("ns3::MmWaveEnbNetDevice::ReducedPmValues", BooleanValue(reducedPmValues));
     Config::SetDefault("ns3::LteEnbNetDevice::ReducedPmValues", BooleanValue(reducedPmValues));
