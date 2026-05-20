@@ -1,0 +1,299 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "3GPP TR 38.901 Path Loss Model Parameters",
+  "description": "Machine-readable path loss model parameters for all scenarios in 3GPP TR 38.901 Table 7.4.1-1. Used by Gemini Code Assist to validate and generate NS-3 C++ implementations.",
+  "version": "TR 38.901 v14.3.0",
+  "constants": {
+    "speed_of_light_m_s": 3.0e8,
+    "description": "All distances in meters, frequencies in GHz, path loss in dB"
+  },
+  "scenarios": {
+    "RMa": {
+      "full_name": "Rural Macro",
+      "frequency_range_GHz": [0.5, 30],
+      "default_parameters": {
+        "hBS_m": 35,
+        "hUT_m": 1.5,
+        "W_m": 20,
+        "h_m": 5,
+        "applicability": {
+          "h_range_m": [5, 50],
+          "W_range_m": [5, 50],
+          "hBS_range_m": [10, 150],
+          "hUT_range_m": [1, 10]
+        }
+      },
+      "breakpoint": {
+        "formula": "dBP = 2 * pi * hBS * hUT * fc / c",
+        "note": "fc in Hz, c = 3e8 m/s"
+      },
+      "LOS": {
+        "conditions": [
+          {
+            "range_m": [10, "dBP"],
+            "formula": "PL1 = 20*log10(40*pi*d3D*fc/3) + min(0.03*h^1.72, 10)*log10(d3D) - min(0.044*h^1.72, 14.77) + 0.002*log10(h)*d3D",
+            "shadow_fading_std_dB": 4
+          },
+          {
+            "range_m": ["dBP", 10000],
+            "formula": "PL2 = PL1(dBP) + 40*log10(d3D/dBP)",
+            "shadow_fading_std_dB": 6
+          }
+        ]
+      },
+      "NLOS": {
+        "formula": "PLRMa-NLOS = max(PLRMa-LOS, PL_prime_NLOS)",
+        "distance_range_m": [10, 5000],
+        "shadow_fading_std_dB": 8,
+        "PL_prime_NLOS": {
+          "formula": "161.04 - 7.1*log10(W) + 7.5*log10(h) - (24.37 - 3.7*(h/hBS)^2)*log10(hBS) + (43.42 - 3.1*log10(hBS))*(log10(d3D)-3) + 20*log10(fc) - (3.2*(log10(11.75*hUT))^2 - 4.97)",
+          "coefficients": {
+            "offset": 161.04,
+            "W_coeff": -7.1,
+            "h_coeff": 7.5,
+            "hBS_dependent_term": "(24.37 - 3.7*(h/hBS)^2)",
+            "d3D_coeff_base": 43.42,
+            "d3D_hBS_correction": 3.1,
+            "fc_coeff": 20,
+            "hUT_correction": "3.2*(log10(11.75*hUT))^2 - 4.97"
+          }
+        }
+      }
+    },
+    "UMa": {
+      "full_name": "Urban Macro",
+      "frequency_range_GHz": [0.5, 100],
+      "default_parameters": {
+        "hBS_m": 25,
+        "hUT_range_m": [1.5, 22.5]
+      },
+      "effective_height": {
+        "hE_default_m": 1,
+        "hE_probability": "1 / (1 + C(d2D, hUT))",
+        "hE_alternative": "uniform(12, 15, ..., hUT-1.5)",
+        "C_function": {
+          "formula": "C(d2D, hUT) = 0 if hUT < 13m; ((hUT-13)/10)^1.5 * g(d2D) if 13 <= hUT <= 23m",
+          "g_function": {
+            "formula": "g(d2D) = 0 if d2D <= 18m; (5/4)*(d2D/100)^3*exp(-d2D/150) if d2D > 18m"
+          }
+        },
+        "h_prime_BS": "hBS - hE",
+        "h_prime_UT": "hUT - hE",
+        "d_prime_BP": "4 * h_prime_BS * h_prime_UT * fc / c"
+      },
+      "LOS": {
+        "conditions": [
+          {
+            "range_m": [10, "d_prime_BP"],
+            "formula": "PL1 = 28.0 + 22*log10(d3D) + 20*log10(fc)",
+            "coefficients": {
+              "offset": 28.0,
+              "distance_coeff": 22,
+              "frequency_coeff": 20
+            },
+            "shadow_fading_std_dB": 4
+          },
+          {
+            "range_m": ["d_prime_BP", 5000],
+            "formula": "PL2 = 28.0 + 40*log10(d3D) + 20*log10(fc) - 9*log10((d_prime_BP)^2 + (hBS-hUT)^2)",
+            "coefficients": {
+              "offset": 28.0,
+              "distance_coeff": 40,
+              "frequency_coeff": 20,
+              "breakpoint_correction_coeff": -9
+            },
+            "shadow_fading_std_dB": 4
+          }
+        ]
+      },
+      "NLOS": {
+        "formula": "PLUMa-NLOS = max(PLUMa-LOS, PL_prime_NLOS)",
+        "distance_range_m": [10, 5000],
+        "shadow_fading_std_dB": 6,
+        "PL_prime_NLOS": {
+          "formula": "13.54 + 39.08*log10(d3D) + 20*log10(fc) - 0.6*(hUT - 1.5)",
+          "coefficients": {
+            "offset": 13.54,
+            "distance_coeff": 39.08,
+            "frequency_coeff": 20,
+            "hUT_correction": -0.6,
+            "hUT_offset": 1.5
+          }
+        },
+        "optional": {
+          "formula": "32.4 + 20*log10(fc) + 30*log10(d3D)",
+          "shadow_fading_std_dB": 7.8
+        }
+      },
+      "LOS_probability": {
+        "formula_d_leq_18": "PrLOS = 1",
+        "formula_d_gt_18": "PrLOS = [18/d2D-out + exp(-d2D-out/63)*(1 - 18/d2D-out)] * [1 + C_prime(hUT)*(5/4)*(d2D-out/100)^3*exp(-d2D-out/150)]",
+        "C_prime": {
+          "formula": "C_prime(hUT) = 0 if hUT <= 13m; ((hUT-13)/10)^1.5 if 13m < hUT <= 23m"
+        }
+      }
+    },
+    "UMi_StreetCanyon": {
+      "full_name": "Urban Micro - Street Canyon",
+      "frequency_range_GHz": [0.5, 100],
+      "default_parameters": {
+        "hBS_m": 10,
+        "hUT_range_m": [1.5, 22.5],
+        "hE_m": 1.0
+      },
+      "effective_height": {
+        "hE_m": 1.0,
+        "h_prime_BS": "hBS - 1",
+        "h_prime_UT": "hUT - 1",
+        "d_prime_BP": "4 * h_prime_BS * h_prime_UT * fc / c"
+      },
+      "LOS": {
+        "conditions": [
+          {
+            "range_m": [10, "d_prime_BP"],
+            "formula": "PL1 = 32.4 + 21*log10(d3D) + 20*log10(fc)",
+            "coefficients": {
+              "offset": 32.4,
+              "distance_coeff": 21,
+              "frequency_coeff": 20
+            },
+            "shadow_fading_std_dB": 4
+          },
+          {
+            "range_m": ["d_prime_BP", 5000],
+            "formula": "PL2 = 32.4 + 40*log10(d3D) + 20*log10(fc) - 9.5*log10((d_prime_BP)^2 + (hBS-hUT)^2)",
+            "coefficients": {
+              "offset": 32.4,
+              "distance_coeff": 40,
+              "frequency_coeff": 20,
+              "breakpoint_correction_coeff": -9.5
+            },
+            "shadow_fading_std_dB": 4
+          }
+        ]
+      },
+      "NLOS": {
+        "formula": "PLUMi-NLOS = max(PLUMi-LOS, PL_prime_NLOS)",
+        "distance_range_m": [10, 5000],
+        "shadow_fading_std_dB": 7.82,
+        "PL_prime_NLOS": {
+          "formula": "35.3*log10(d3D) + 22.4 + 21.3*log10(fc) - 0.3*(hUT - 1.5)",
+          "coefficients": {
+            "distance_coeff": 35.3,
+            "offset": 22.4,
+            "frequency_coeff": 21.3,
+            "hUT_correction": -0.3,
+            "hUT_offset": 1.5
+          }
+        },
+        "optional": {
+          "formula": "32.4 + 20*log10(fc) + 31.9*log10(d3D)",
+          "shadow_fading_std_dB": 8.2
+        }
+      },
+      "LOS_probability": {
+        "formula_d_leq_18": "PrLOS = 1",
+        "formula_d_gt_18": "PrLOS = 18/d2D-out + exp(-d2D-out/36)*(1 - 18/d2D-out)"
+      }
+    },
+    "InH_Office": {
+      "full_name": "Indoor Hotspot - Office",
+      "frequency_range_GHz": [0.5, 100],
+      "default_parameters": {
+        "hBS_m": 3,
+        "hUT_m": 1,
+        "distance_range_m": [1, 150]
+      },
+      "LOS": {
+        "formula": "PLInH-LOS = 32.4 + 17.3*log10(d3D) + 20*log10(fc)",
+        "coefficients": {
+          "offset": 32.4,
+          "distance_coeff": 17.3,
+          "frequency_coeff": 20
+        },
+        "shadow_fading_std_dB": 3
+      },
+      "NLOS": {
+        "formula": "PLInH-NLOS = max(PLInH-LOS, PL_prime_NLOS)",
+        "shadow_fading_std_dB": 8.03,
+        "PL_prime_NLOS": {
+          "formula": "38.3*log10(d3D) + 17.30 + 24.9*log10(fc)",
+          "coefficients": {
+            "distance_coeff": 38.3,
+            "offset": 17.30,
+            "frequency_coeff": 24.9
+          }
+        },
+        "optional": {
+          "formula": "32.4 + 20*log10(fc) + 31.9*log10(d3D)",
+          "shadow_fading_std_dB": 8.29
+        }
+      },
+      "LOS_probability": {
+        "mixed_office": {
+          "formula": [
+            {"condition": "d2D-in <= 1.2m", "value": 1},
+            {"condition": "1.2m < d2D-in < 6.5m", "formula": "exp(-(d2D-in - 1.2) / 4.7)"},
+            {"condition": "d2D-in >= 6.5m", "formula": "exp(-(d2D-in - 6.5) / 32.6) * 0.32"}
+          ]
+        },
+        "open_office": {
+          "formula": [
+            {"condition": "d2D-in <= 5m", "value": 1},
+            {"condition": "5m < d2D-in <= 49m", "formula": "exp(-(d2D-in - 5) / 70.8)"},
+            {"condition": "d2D-in > 49m", "formula": "exp(-(d2D-in - 49) / 211.7) * 0.54"}
+          ]
+        }
+      }
+    }
+  },
+  "O2I_penetration": {
+    "building": {
+      "total_formula": "PL_total = PL_b + PL_tw + PL_in + N(0, sigma_P^2)",
+      "PL_in_formula": "0.5 * d2D_in",
+      "d2D_in_distribution": "uniform(0, 25m) for UMa/UMi; uniform(0, 10m) for RMa",
+      "material_losses": {
+        "standard_glass": "2 + 0.2*f",
+        "IRR_glass": "23 + 0.3*f",
+        "concrete": "5 + 4*f",
+        "wood": "4.85 + 0.12*f",
+        "note": "f in GHz"
+      },
+      "models": {
+        "low_loss": {
+          "PL_tw": "5 - 10*log10(0.3*10^(-Lglass/10) + 0.7*10^(-Lconcrete/10))",
+          "sigma_P_dB": 4.4
+        },
+        "high_loss": {
+          "PL_tw": "5 - 10*log10(0.7*10^(-LIRRglass/10) + 0.3*10^(-Lconcrete/10))",
+          "sigma_P_dB": 6.5
+        },
+        "legacy_sub6GHz": {
+          "PL_tw_dB": 20,
+          "PL_in": "0.5 * d2D_in (uniform 0-25m)",
+          "sigma_P_dB": 0,
+          "sigma_SF_dB": 7
+        }
+      }
+    },
+    "car": {
+      "formula": "PL = PL_b + N(mu, sigma_P^2)",
+      "mu_standard_dB": 9,
+      "mu_metallized_windows_dB": 20,
+      "sigma_P_dB": 5,
+      "frequency_range_GHz": [0.6, 60]
+    }
+  },
+  "shadow_fading": {
+    "distribution": "log-normal (Gaussian in dB)",
+    "autocorrelation": "R(Δx) = exp(-Δx / d_cor)",
+    "note": "d_cor from Table 7.5-6 (Large Scale Parameters)"
+  },
+  "ns3_class_mapping": {
+    "RMa": "ThreeGppRmaPropagationLossModel",
+    "UMa": "ThreeGppUmaPropagationLossModel",
+    "UMi_StreetCanyon": "ThreeGppUmiStreetCanyonPropagationLossModel",
+    "InH_Office": "ThreeGppIndoorOfficePropagationLossModel",
+    "source_file": "src/propagation/model/three-gpp-propagation-loss-model.cc"
+  }
+}

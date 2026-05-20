@@ -1,0 +1,32 @@
+{
+  "gemini.codeAssist.context": {
+    "files": [
+      "knowledge-base/00_GEMINI_WORKFLOW.md",
+      "knowledge-base/01_channel_models_38901.md",
+      "knowledge-base/02_lte_measurements_36214.md",
+      "knowledge-base/03_nr_measurements_38215.md",
+      "knowledge-base/04_gradfa_oran_xapp.md",
+      "knowledge-base/05_ns3_file_map.md",
+      "knowledge-base/schemas/pathloss_models.json",
+      "knowledge-base/schemas/measurements.json",
+      "knowledge-base/ns3-patterns/pathloss_template.cc",
+      "knowledge-base/ns3-patterns/kpm_measurement_template.cc",
+      "knowledge-base/ns3-patterns/channel_model_validation.cc"
+    ]
+  },
+  "files.associations": {
+    "*.cc": "cpp",
+    "*.h": "cpp"
+  },
+  "C_Cpp.default.cppStandard": "c++17",
+  "editor.formatOnSave": false,
+  "search.exclude": {
+    "**/build/**": true,
+    "**/cmake-build-*/**": true,
+    "**/.git/**": true
+  },
+  "files.watcherExclude": {
+    "**/build/**": true,
+    "**/cmake-build-*/**": true
+  }
+}

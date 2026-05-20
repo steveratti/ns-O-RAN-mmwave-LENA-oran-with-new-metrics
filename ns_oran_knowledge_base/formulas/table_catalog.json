@@ -1,0 +1,182 @@
+[
+  {
+    "id": "6.3-1",
+    "title": "Channel measurement capabilities",
+    "page": 14,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.2-1",
+    "title": "Evaluation parameters for UMi-street canyon and UMa scenarios",
+    "page": 21,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.2-2",
+    "title": "Evaluation parameters for indoor-office scenarios",
+    "page": 21,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.2-3",
+    "title": "Evaluation parameters for RMa",
+    "page": 22,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.3-1",
+    "title": "Radiation power pattern of a single antenna element",
+    "page": 23,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.4.1-1",
+    "title": "Pathloss models",
+    "page": 26,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.4.3-1",
+    "title": "Material penetration losses",
+    "page": 30,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.4.3-2",
+    "title": "O2I building penetration loss model",
+    "page": 30,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-1",
+    "title": "Notations in the global coordinate system (GCS)",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-2",
+    "title": "Scaling factors for AOA, AOD generation",
+    "page": 35,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-3",
+    "title": "Ray offset angles within a cluster, given for rms angle spread normalized to 1",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-4",
+    "title": "Scaling factors for ZOA, ZOD generation",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-5",
+    "title": "Sub-cluster information for intra cluster delay spread clusters",
+    "page": 39,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-7",
+    "title": "ZSD and ZOD offset parameters for UMa",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-8",
+    "title": "ZSD and ZOD offset parameters for UMi – Street Canyon",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-9",
+    "title": "ZSD and ZOD offset parameters for RMa",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.5-10",
+    "title": "ZSD and ZOD offset parameters for Indoor-Office",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "7.6.3.4-1",
+    "title": "Correlation type among TRPs",
+    "page": 55,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.3.4-2",
+    "title": "Conditions when parameters are not spatially correlated.",
+    "page": 55,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.4.1-1",
+    "title": "Self-blocking region parameters.",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.4.1-2",
+    "title": "Blocking region parameters.",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.4.1-3",
+    "title": "Description of signs",
+    "page": 58,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.4.1-4",
+    "title": "Spatial correlation distance for different scenarios.",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.6.4.2-5",
+    "title": "Recommended blocker parameters",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.8-1",
+    "title": "Simulation assumptions for large scale calibration",
+    "page": 78,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.8-2",
+    "title": "Simulation assumptions for full calibration",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "7.8-3",
+    "title": "Simulation assumptions for calibration for oxygen absorption",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "7.8-4",
+    "title": "Simulation assumptions for calibration for large bandwidth and large antenna array",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "7.8-5",
+    "title": "Simulation assumptions for calibration for spatial consistency",
+    "page": 81,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "7.8-6",
+    "title": "Simulation assumptions for calibration for blockage",
+    "page": 82,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  }
+]

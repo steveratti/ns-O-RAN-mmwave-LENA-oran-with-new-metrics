@@ -1,0 +1,616 @@
+[
+  {
+    "id": "CARR.PDSCHMCSDist.BinZ",
+    "category": "CARR",
+    "subcategory": "MCS Distribution",
+    "description": "Cell-specific periodic distribution of MCS from NR serving cells",
+    "unit": "count (per bin)",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "RxPacketTrace.txt",
+    "influxdb_tag_pattern": "CARR_PDSCHMCSDist_Bin{Z}_cell_{cellId}",
+    "bins": {
+      "Bin1": [
+        0,
+        4
+      ],
+      "Bin2": [
+        5,
+        9
+      ],
+      "Bin3": [
+        10,
+        14
+      ],
+      "Bin4": [
+        15,
+        19
+      ],
+      "Bin5": [
+        20,
+        24
+      ],
+      "Bin6": [
+        25,
+        29
+      ]
+    },
+    "3gpp_ref": "CARR.PDSCHMCSDist.BinX.BinY.BinZ.UEID",
+    "interface": null
+  },
+  {
+    "id": "CARR.PDSCHMCSDist.BinZ.UEID",
+    "category": "CARR",
+    "subcategory": "MCS Distribution",
+    "description": "UE-specific periodic distribution of MCS from NR serving cells",
+    "unit": "count (per bin)",
+    "granularity": [
+      "ue"
+    ],
+    "source_file": "RxPacketTrace.txt",
+    "influxdb_tag_pattern": "CARR_PDSCHMCSDist_Bin{Z}_UEID_{ueId}_du",
+    "bins": {
+      "Bin1": [
+        0,
+        4
+      ],
+      "Bin2": [
+        5,
+        9
+      ],
+      "Bin3": [
+        10,
+        14
+      ],
+      "Bin4": [
+        15,
+        19
+      ],
+      "Bin5": [
+        20,
+        24
+      ],
+      "Bin6": [
+        25,
+        29
+      ]
+    },
+    "interface": "DU"
+  },
+  {
+    "id": "DRB.BufferSize.QoS",
+    "category": "DRB",
+    "subcategory": "Buffer",
+    "description": "Data Radio Bearer buffer size \u2014 memory allocated for buffering DRB data",
+    "unit": "bytes",
+    "granularity": [
+      "ue",
+      "cell"
+    ],
+    "influxdb_tag_pattern": "DRB_BufferSize_Qos_UEID_{ueId}_du | DRB_BufferSize_Qos_cell_{cellId}",
+    "interface": "DU"
+  },
+  {
+    "id": "DRB.EstabSucc.5QI",
+    "category": "DRB",
+    "subcategory": "Setup",
+    "description": "Number of DRBs successfully established, split per 5QI and S-NSSAI",
+    "unit": "count",
+    "granularity": [
+      "ue"
+    ],
+    "source_file": "cu-cp-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "DRB_EstabSucc_5QI_UEID(numDrb)_{ueId}_cp",
+    "trigger": "RRCReconfigurationComplete",
+    "3gpp_ref": "3GPP TS 38.413, TS 38.331",
+    "interface": "CP"
+  },
+  {
+    "id": "DRB.MeanActiveUeDl",
+    "category": "DRB",
+    "subcategory": "Active UEs",
+    "description": "Cell-specific number of active UEs in DL (excludes UEs that handed over out)",
+    "unit": "count",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "RxPacketTrace.txt + UeHandoverEndStats.txt",
+    "influxdb_tag_pattern": "DRB_MeanActiveUeDl_cell_{cellId}",
+    "formula": "COUNT(DISTINCT IMSI in cell) - COUNT(DISTINCT IMSI that handed out)",
+    "interface": null
+  },
+  {
+    "id": "DRB.PdcpPduNbrDl.QoS.UEID",
+    "category": "DRB",
+    "subcategory": "PDCP PDU Count",
+    "description": "UE-specific number of PDCP PDUs transmitted via NR gNB (split bearer)",
+    "unit": "count",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_PdcpPduNbrDl_Qos_UEID(txPdcpPduNrRlc)_{ueId}_up",
+    "interface": "UP"
+  },
+  {
+    "id": "DRB.PdcpSduBitRateDl.UEID",
+    "category": "DRB",
+    "subcategory": "Throughput",
+    "description": "UE-specific DL IP combined EN-DC throughput (PDCP-layer)",
+    "unit": "kbps",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_PdcpSduBitRateDl_UEID(pdcpThroughput)_{ueId}_up",
+    "interface": "UP"
+  },
+  {
+    "id": "DRB.PdcpSduDelayDl",
+    "category": "DRB",
+    "subcategory": "Latency",
+    "description": "Cell average DL PDCP SDU delay",
+    "unit": "x0.1 ms",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "DRB_PdcpSduDelayDl(cellAverageLatency)_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "DRB.PdcpSduDelayDl.UEID",
+    "category": "DRB",
+    "subcategory": "Latency",
+    "description": "UE-specific DL PDCP SDU delay",
+    "unit": "x0.1 ms",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_PdcpSduDelayDl_UEID(pdcpLatency)_{ueId}_up",
+    "interface": "UP"
+  },
+  {
+    "id": "DRB.PdcpSduVolumeDl_Filter.UEID",
+    "category": "DRB",
+    "subcategory": "Volume",
+    "description": "UE-specific DL PDCP SDU volume from LTE eNB",
+    "unit": "kbit",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_PdcpSduVolumeDl_Filter_UEID(txBytes)_{ueId}_up",
+    "interface": "UP"
+  },
+  {
+    "id": "DRB.RelActNbr.5QI",
+    "category": "DRB",
+    "subcategory": "Release",
+    "description": "Number of released active DRBs, split per 5QI",
+    "unit": "count",
+    "granularity": [
+      "ue"
+    ],
+    "source_file": "cu-cp-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "DRB_RelActNbr_5QI_UEID(0)_{ueId}_cp",
+    "interface": "CP"
+  },
+  {
+    "id": "DRB.UEThpDl",
+    "category": "DRB",
+    "subcategory": "Throughput",
+    "description": "Average DL UE throughput at gNB. Multi-slot bursts only. Optional 5QI/S-NSSAI split.",
+    "unit": "kbps",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_UEThpDl_UEID_{ueId}_du",
+    "3gpp_ref": "DRB.UEThpDl / DRB.UEThpDl.QOS / DRB.UEThpDl.SNSSAI",
+    "interface": "DU"
+  },
+  {
+    "id": "DRB.UEThpDlPdcpBased.UEID",
+    "category": "DRB",
+    "subcategory": "Throughput",
+    "description": "Received throughput, PDCP-based measurement",
+    "unit": "kbps",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "DRB_UEThpDlPdcpBased_UEID_{ueId}_du",
+    "interface": "DU"
+  },
+  {
+    "id": "L1M.RS-SINR.BinX.UEID",
+    "category": "L1M",
+    "subcategory": "SINR Distribution",
+    "description": "UE-specific periodic distribution of L1 RS-SINR from NR serving cell",
+    "unit": "count (per bin)",
+    "granularity": [
+      "ue"
+    ],
+    "source_file": "RxPacketTrace.txt",
+    "influxdb_tag_pattern": "L1M_RS-SINR_Bin{X}_UEID_{ueId}_du",
+    "bins": {
+      "Bin34": {
+        "label": "< -6 dB",
+        "quality": "very poor"
+      },
+      "Bin46": {
+        "label": "-6 to 0 dB",
+        "quality": "poor"
+      },
+      "Bin58": {
+        "label": "0 to 6 dB",
+        "quality": "below average"
+      },
+      "Bin70": {
+        "label": "6 to 12 dB",
+        "quality": "average"
+      },
+      "Bin82": {
+        "label": "12 to 18 dB",
+        "quality": "good"
+      },
+      "Bin94": {
+        "label": "18 to 24 dB",
+        "quality": "very good"
+      },
+      "Bin127": {
+        "label": "> 24 dB",
+        "quality": "excellent"
+      }
+    },
+    "interface": "DU"
+  },
+  {
+    "id": "L1M.RS-SINR.BinX",
+    "category": "L1M",
+    "subcategory": "SINR Distribution",
+    "description": "Cell-specific periodic distribution of L1 RS-SINR",
+    "unit": "count (per bin)",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "RxPacketTrace.txt",
+    "influxdb_tag_pattern": "L1M_RS-SINR_Bin{X}_cell_{cellId}",
+    "interface": "DU"
+  },
+  {
+    "id": "L3servingSINR",
+    "category": "L3",
+    "subcategory": "RRC Measurements",
+    "description": "Serving cell SINR (raw dB) at Layer 3",
+    "unit": "dB",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "L3servingSINR_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "L3servingSINR3gpp",
+    "category": "L3",
+    "subcategory": "RRC Measurements",
+    "description": "Serving cell SINR in 3GPP encoding (TS 38.133). Formula: floor(2*SINR_dB)+46",
+    "unit": "integer [0-127]",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "L3servingSINR3gpp_cell_{cellId}",
+    "formula": "SINR_3gpp = floor(2 * SINR_dB) + 46",
+    "3gpp_ref": "TS 38.133",
+    "interface": null
+  },
+  {
+    "id": "L3servingId",
+    "category": "L3",
+    "subcategory": "Cell Identity",
+    "description": "Serving cell ID at L3",
+    "unit": "integer",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "cu-cp-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "L3servingId(m_cellId)_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "L3neighSINR",
+    "category": "L3",
+    "subcategory": "RRC Measurements",
+    "description": "Neighbour cell SINR (raw dB), indexed by neighbour rank N",
+    "unit": "dB",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "L3neighSINR{N}_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "L3neighSINR3gpp",
+    "category": "L3",
+    "subcategory": "RRC Measurements",
+    "description": "Neighbour cell SINR in 3GPP encoding",
+    "unit": "integer [0-127]",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "L3neighSINR3gpp{N}(convertedSinr)_cell_{cellId}",
+    "formula": "SINR_3gpp = floor(2 * SINR_dB) + 46",
+    "interface": null
+  },
+  {
+    "id": "L3neighId",
+    "category": "L3",
+    "subcategory": "Cell Identity",
+    "description": "Neighbour cell ID, indexed by neighbour rank N",
+    "unit": "integer",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "cu-cp-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "L3neighId{N}(cellId)_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "QosFlow.PdcpPduVolumeDL_Filter.UEID",
+    "category": "QosFlow",
+    "subcategory": "Volume",
+    "description": "UE-specific PDCP PDU volume from NR gNB (DL only, rv=0)",
+    "unit": "bytes",
+    "granularity": [
+      "ue"
+    ],
+    "source_file": "RxPacketTrace_DL.txt",
+    "influxdb_tag_pattern": "QosFlow_PdcpPduVolumeDL_Filter_UEID(txPdcpPduBytesNrRlc)_{ueId}_up",
+    "formula": "SUM(tbsize) WHERE cellId != 1 AND TTItype=DL AND rv=0",
+    "interface": "UP"
+  },
+  {
+    "id": "QosFlow.PdcpPduVolumeDL_Filter",
+    "category": "QosFlow",
+    "subcategory": "Volume",
+    "description": "Node-specific (cell-level) PDCP PDU volume from NR gNB",
+    "unit": "bytes",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "RxPacketTrace.txt",
+    "influxdb_tag_pattern": "QosFlow_PdcpPduVolumeDL_Filter_cell_{cellId}",
+    "interface": "UP"
+  },
+  {
+    "id": "RRU.PrbUsedDl.UEID",
+    "category": "RRU",
+    "subcategory": "PRB Utilization",
+    "description": "UE-specific average number of DL PRBs scheduled from NR gNB",
+    "unit": "PRBs",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "RRU_PrbUsedDl_UEID_{ueId}_du",
+    "formula": "(SUM(symbols) / (window_ms * 14)) * 139",
+    "note": "139 = total PRBs with numerology 2 (60 kHz SCS)",
+    "interface": "DU"
+  },
+  {
+    "id": "RRU.PrbUsedDl",
+    "category": "RRU",
+    "subcategory": "PRB Utilization",
+    "description": "Cell-specific average number of DL PRBs scheduled from NR gNB",
+    "unit": "PRBs",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "RRU_PrbUsedDl_cell_{cellId}",
+    "interface": "DU"
+  },
+  {
+    "id": "dlAvailablePrbs",
+    "category": "RRU",
+    "subcategory": "PRB Capacity",
+    "description": "Number of available PRBs in downlink",
+    "unit": "PRBs",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "dlAvailablePrbs_cell_{cellId}",
+    "note": "Fixed at 139 for numerology 2 (60 kHz SCS, 100 MHz BW)",
+    "interface": null
+  },
+  {
+    "id": "dlPrbUsage",
+    "category": "RRU",
+    "subcategory": "PRB Utilization",
+    "description": "DL PRB usage percentage (capped at 100)",
+    "unit": "% [0-100]",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "dlPrbUsage_cell_{cellId}",
+    "formula": "min(100, round(usedPRBs / 139 * 100))",
+    "interface": null
+  },
+  {
+    "id": "ulAvailablePrbs",
+    "category": "RRU",
+    "subcategory": "PRB Capacity",
+    "description": "Number of available PRBs in uplink",
+    "unit": "PRBs",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "ulAvailablePrbs_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "ulPrbUsage",
+    "category": "RRU",
+    "subcategory": "PRB Utilization",
+    "description": "UL PRB usage percentage (capped at 100)",
+    "unit": "% [0-100]",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "ulPrbUsage_cell_{cellId}",
+    "formula": "min(100, round(usedPRBs / 139 * 100))",
+    "interface": null
+  },
+  {
+    "id": "TB.ErrTotalNbrDl.1",
+    "category": "TB",
+    "subcategory": "Error Count",
+    "description": "Total number of DL transport block errors (all HARQ attempts)",
+    "unit": "count",
+    "granularity": [
+      "ue",
+      "cell"
+    ],
+    "influxdb_tag_pattern": "TB_ErrTotalNbrDl_1_UEID_{ueId}_du | TB_ErrTotalNbrDl_1_cell_{cellId}",
+    "derived_kpi": "BLER = TB.ErrTotalNbrDl / TB.TotNbrDl",
+    "interface": "DU"
+  },
+  {
+    "id": "TB.TotNbrDlInitial",
+    "category": "TB",
+    "subcategory": "Transmission Count",
+    "description": "Total initial DL TB transmissions (rv=0, HARQ retransmissions excluded)",
+    "unit": "count",
+    "granularity": [
+      "ue",
+      "cell"
+    ],
+    "influxdb_tag_pattern": "TB_TotNbrDlInitial_{[UEID|cell]}",
+    "modulation_split": {
+      "QPSK": "mcs in [0, 9]",
+      "16QAM": "mcs in [10, 16]",
+      "64QAM": "mcs in [17, 28]"
+    },
+    "3gpp_ref": "TB.TotNbrDlInitial / TB.TotNbrDlInitial.Qpsk / TB.TotNbrDlInitial.16Qam / TB.TotNbrDlInitial.64Qam / TB.TotNbrDlInitial.256Qam",
+    "interface": "DU"
+  },
+  {
+    "id": "TB.TotNbrDl.1",
+    "category": "TB",
+    "subcategory": "Transmission Count",
+    "description": "Total DL MAC (HARQ) / RLC PDU count including all retransmissions",
+    "unit": "count",
+    "granularity": [
+      "ue",
+      "cell"
+    ],
+    "source_file": "RxPacketTrace_DL.txt",
+    "influxdb_tag_pattern": "TB_TotNbrDl_1_UEID_{ueId}_du | TB_TotNbrDl_1_cell_{cellId}",
+    "formula": "COUNT(rows) WHERE TTItype=DL",
+    "interface": "DU"
+  },
+  {
+    "id": "m_pDCPBytesDL",
+    "category": "PDCP",
+    "subcategory": "Volume",
+    "description": "DL PDCP byte volume per cell (eNB and gNB)",
+    "unit": "bytes",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "cu-up-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "m_pDCPBytesDL(cellDlTxVolume)_cell_{cellId}",
+    "interface": "UP"
+  },
+  {
+    "id": "m_pDCPBytesUL",
+    "category": "PDCP",
+    "subcategory": "Volume",
+    "description": "UL PDCP byte volume per cell (eNB and gNB)",
+    "unit": "bytes",
+    "granularity": [
+      "cell"
+    ],
+    "source_file": "cu-up-cell-m_cellId.txt",
+    "influxdb_tag_pattern": "m_pDCPBytesUL(0)_cell_{cellId}",
+    "interface": "UP"
+  },
+  {
+    "id": "Tot.PdcpSduNbrDl.UEID",
+    "category": "PDCP",
+    "subcategory": "Packet Count",
+    "description": "UE-specific number of DL PDCP SDUs from LTE eNB",
+    "unit": "count",
+    "granularity": [
+      "ue"
+    ],
+    "influxdb_tag_pattern": "Tot_PdcpSduNbrDl_UEID(txDlPackets)_{ueId}_up",
+    "interface": "UP"
+  },
+  {
+    "id": "nrCellId",
+    "category": "Meta",
+    "subcategory": "Identity",
+    "description": "NR cell ID (equals m_cellId). Included for ASN1.C consistency.",
+    "unit": "integer",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "nrCellId_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "plmId",
+    "category": "Meta",
+    "subcategory": "Identity",
+    "description": "PLMN ID. Always 111 in NS-O-RAN.",
+    "unit": "integer",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "plmId_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "qci",
+    "category": "Meta",
+    "subcategory": "QoS",
+    "description": "QoS Class Identifier. Always 1 in NS-O-RAN.",
+    "unit": "integer",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "qci_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "numActiveUes",
+    "category": "Meta",
+    "subcategory": "Active UEs",
+    "description": "Number of UEs active in the cell at the reporting instant",
+    "unit": "count",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "numActiveUes_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "ueImsiComplete",
+    "category": "Meta",
+    "subcategory": "Identity",
+    "description": "Full IMSI of the UE for cross-file trace correlation",
+    "unit": "string",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "ueImsiComplete_cell_{cellId}",
+    "interface": null
+  },
+  {
+    "id": "timestamp",
+    "category": "Meta",
+    "subcategory": "Timing",
+    "description": "Unix timestamp in milliseconds of the measurement window",
+    "unit": "ms (Unix epoch)",
+    "granularity": [
+      "cell"
+    ],
+    "influxdb_tag_pattern": "timestamp_cell_{cellId}",
+    "interface": null
+  }
+]

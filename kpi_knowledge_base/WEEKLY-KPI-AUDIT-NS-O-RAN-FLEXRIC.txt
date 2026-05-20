@@ -1,0 +1,62 @@
+WEEKLY KPI AUDIT — NS-O-RAN FLEXRIC
+
+All 7 files are open SESSION_START.txt, GEMINI.md, KPI_SOURCE_MAP.md,
+KPI_BUG_LIST.md, KPI_FIX_PATCHES.md, KPI_VALIDATION_LOG.md, KPI_QUICK_CHEATSHEET.txt
+
+Do all 5 checks below and produce an updated report.
+
+CHECK 1 — BUG STATUS REVIEW
+  Read KPI_BUG_LIST.md.
+  For every bug marked OPEN, check if a PASS entry exists in KPI_VALIDATION_LOG.md.
+  If yes, mark it FIXED in KPI_BUG_LIST.md.
+  If still OPEN, state why it is still blocked.
+
+CHECK 2 — NEW FAKE VALUE SCAN
+  Search the codebase for any new fake or zero KPIs introduced since last session
+    grep -rn _Fake= 0.0breturn 0;dummyplaceholderhardcoded 
+      contrib --include=.cc --include=.h  grep -iv testexamplecomment
+  For each new result found
+    - Add it to KPI_BUG_LIST.md with STATUS = OPEN
+    - Add it to KPI_SOURCE_MAP.md with STATUS = FAKE or ZERO-BUG
+    - Add a patch record to KPI_FIX_PATCHES.md
+
+CHECK 3 — WORKING KPI REGRESSION CHECK
+  For every KPI marked WORKING in KPI_SOURCE_MAP.md, confirm its source method
+  still exists in the file listed. If a method or variable has been renamed or
+  removed, flag it as REGRESSION and add to KPI_BUG_LIST.md.
+
+CHECK 4 — VALIDATION LOG REVIEW
+  Read KPI_VALIDATION_LOG.md.
+  List any KPI showing
+    - FAIL result
+    - SUSPICIOUS result
+    - Value outside expected range from KPI_QUICK_CHEATSHEET.txt
+  For each one, state the most likely root cause and the recommended next action.
+
+CHECK 5 — PROGRESS SUMMARY
+  Print this summary block
+
+  WEEK ENDING          [date]
+  ─────────────────────────────────────────────
+  TOTAL KPIS TRACKED   [N]
+  WORKING              [N]
+  FIXED THIS WEEK      [N]
+  STILL OPEN           [N]
+  NEW BUGS FOUND       [N]
+  REGRESSIONS          [N]
+  ─────────────────────────────────────────────
+  NEXT PRIORITY BUG    [KPI name + file + line]
+  RECOMMENDED ACTION   [one sentence]
+  ─────────────────────────────────────────────
+
+Then produce updated versions of
+  KPI_BUG_LIST.md       with new status for each bug
+  KPI_SOURCE_MAP.md     with any new entries added
+  KPI_QUICK_CHEATSHEET.txt  with updated status column
+
+RULES
+  - C++ only. No Python.
+  - Do not mark a bug FIXED unless KPI_VALIDATION_LOG.md shows PASS.
+  - Do not remove any bug record — only change its STATUS field.
+  - New bugs found in CHECK 2 go to the bottom of the priority queue
+    unless they are FAKE type, which goes to the top.

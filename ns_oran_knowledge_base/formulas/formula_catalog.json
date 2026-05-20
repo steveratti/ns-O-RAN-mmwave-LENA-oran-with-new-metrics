@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "EQ-0001",
+    "text": "F rx,u, θ",
+    "page": 8,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0002",
+    "text": "F tx,s, θ",
+    "page": 8,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0003",
+    "text": "μ lgASA",
+    "page": 8,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0004",
+    "text": "μ lgASD",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0005",
+    "text": "μ lgDS",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0006",
+    "text": "μ lgZSA",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0007",
+    "text": "μ lgZSD",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0008",
+    "text": "σ lgASA",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0009",
+    "text": "σ lgASD",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0010",
+    "text": "σ lgDS",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0011",
+    "text": "σ lgZSA",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0012",
+    "text": "σ lgZSD",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0013",
+    "text": "φ′ ˆ",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0014",
+    "text": "θ ′ ˆ",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0015",
+    "text": "φ′ ˆ",
+    "page": 9,
+    "section": "3 or greater indicates TSG approved document under change control."
+  },
+  {
+    "id": "EQ-0016",
+    "text": "7.1.1. Figure 7.1.1 defines the zenith angle  θ   and the azimuth angle φ   in a Cartesian coordinate system. Note that",
+    "page": 15,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0017",
+    "text": "points to the horizon. The field component in the direction of  θ ˆ  is given by",
+    "page": 15,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0018",
+    "text": "and the field component in the direction of  φ ˆ  is given by",
+    "page": 15,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0019",
+    "text": "system, where  n ˆ  is the given direction,  θ ˆ  and  φ ˆ are the spherical basis vectors",
+    "page": 15,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0020",
+    "text": "A GCS with coordinates ( x ,  y ,  z ,  θ  ,  φ  ) and unit vectors ( θ ˆ ,  φ ˆ ) and an LCS with \"primed\" coordinates ( x' ,  y' ,  z' ,  '",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0021",
+    "text": "θ   ,  ' φ",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0022",
+    "text": ") and \"primed\" unit vectors (   ' ˆ θ   ,  ' ˆ φ   ) are defined with a common origins in Figures 7.1.3-1 and 7.1.3-2. Figure 7.1.3-1",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0023",
+    "text": "GCS given by the angles  α ,  β ,  γ . The set of angles  α ,  β ,  γ  can also be termed as the orientation of the array antenna with",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0024",
+    "text": "Note that the transformation from a LCS to a GCS depends only on the angles  α ,  β ,  γ . The angle  α  is called the bearing",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0025",
+    "text": "angle,  β  is called the downtilt angle and  γ  is called the slant angle.",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0026",
+    "text": "rotations:  α ,  β ,  γ .",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0027",
+    "text": "θ    and  ' φ    given by (7.1-7) and (7.1-8).",
+    "page": 16,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0028",
+    "text": "the original x axis after the first rotation about z and the second rotation about  y &   . A first rotation of  α  about  z  sets the",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0029",
+    "text": "antenna bearing angle (i.e. the sector pointing direction for a BS antenna element). The second rotation of  β  about  y &",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0030",
+    "text": "sets the antenna downtilt angle. Finally, the third rotation of  γ  about  x &&    sets the antenna slant angle. The orientation of",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0031",
+    "text": "α ,  β  and  γ   respectively and in that order is defined as",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0032",
+    "text": "coordinates ( ρ =1,  θ ,  φ ), where  ρ  is the unit radius,  θ  is the zenith angle measured from the + z -axis, and  φ  is the azimuth",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0033",
+    "text": "are the Cartesian unit vectors. If this point represents a location in the GCS defined by  θ  and  φ , the corresponding",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0034",
+    "text": ", from which local angles  θ '  and  φ '  can be computed. The results are given in",
+    "page": 17,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0035",
+    "text": "These formulae relate the spherical angles ( θ ,  φ ) of the GCS to the spherical angles ( θ ' ,  φ ' ) of the LCS given the rotation",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0036",
+    "text": "operation defined by the angles ( α ,  β ,  γ ).",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0037",
+    "text": "θ F ′",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0038",
+    "text": "φ F ′",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0039",
+    "text": "In this equation,  θ ˆ    and  φ ˆ    represent the spherical unit vectors of the GCS, and  θ ′ ˆ    and  φ ′ ˆ   are the representations in the",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0040",
+    "text": "Assuming an angular displacement of  ψ  between the two pairs of unit vectors, the rotation matrix of equation (7.1-9)",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0041",
+    "text": "The angle  ψ  can be computed in numerous ways from equation (7.1-10), with one such way approach being",
+    "page": 18,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0042",
+    "text": "The angle  ψ  can be expressed as a function of mechanical orientation ( α ,  β ,  γ ) and spherical position ( θ ,  φ ), and is given",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0043",
+    "text": "LCS (with respect to the GCS) is such that the bearing angle  α =0, the downtilt angle  β  is non-zero and the slant angle",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0044",
+    "text": "γ =0. In other words the  y' -axis of the LCS is parallel to the  y -axis of the GCS. Considering a BS antenna element the  x -",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0045",
+    "text": "This transformation relates the spherical angles ( θ   , φ  ) in the global coordinate system to spherical angles (   '",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0046",
+    "text": "θ   ,   ' φ   ) in",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0047",
+    "text": "where  β   is the mechanical tilt angle around the  y -axis as defined in Figure 7.1.4. Note that the equations (7.1-7), (7.1-",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0048",
+    "text": "8) reduce to equations (7.1-18), (7.1-19) if both  α  and  γ  are zero.",
+    "page": 19,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0049",
+    "text": "θ    and  ' φ   given by (7.1-18) and (7.1-19).",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0050",
+    "text": "' ˆ φ",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0051",
+    "text": "' ˆ θ",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0052",
+    "text": "' ˆ φ",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0053",
+    "text": "' ˆ θ",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0054",
+    "text": "For a mechanical tilt angle  β  , the global coordinate system field components",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0055",
+    "text": "θ F ′",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0056",
+    "text": "φ F ′",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0057",
+    "text": "θ    and  ' φ    are defined as in (7.1-18) and (7.1-19), and  ψ    is defined as:",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0058",
+    "text": "Note that the equation (7.1-15) is reduced to equation (7.1-23) if both  α  and  γ  are zero.",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0059",
+    "text": "=  90",
+    "page": 20,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0060",
+    "text": "per site (ISD = 200m)",
+    "page": 21,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0061",
+    "text": "sectors per site (ISD = 500m)",
+    "page": 21,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0062",
+    "text": "Hexagonal grid, 19 Macro sites, 3sectors per site, ISD = 1732m or 5000m",
+    "page": 22,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0063",
+    "text": "The antenna panel is either single polarized ( P  =1) or dual polarized ( P  =2).",
+    "page": 23,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0064",
+    "text": "where  m = 1, …, M ,",
+    "page": 23,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0065",
+    "text": "perpendicular to the array).  λ    denotes the wavelength and",
+    "page": 23,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0066",
+    "text": "elements. Then the antenna element field components in  θ′  and  φ′   direction are given by",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0067",
+    "text": "φ ′′",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0068",
+    "text": "θ ′′",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0069",
+    "text": "θ′ ˆ",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0070",
+    "text": "φ′ ˆ",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0071",
+    "text": "θ ′′",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0072",
+    "text": "φ ′′",
+    "page": 24,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0073",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0074",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0075",
+    "text": "BS   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0076",
+    "text": "UT   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0077",
+    "text": "h = avg. building height",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0078",
+    "text": "W = avg. street width",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0079",
+    "text": "BS   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0080",
+    "text": "UT   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0081",
+    "text": "2D   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0082",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0083",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0084",
+    "text": "UT   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0085",
+    "text": "BS   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0086",
+    "text": "2D   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0087",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0088",
+    "text": "UT   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0089",
+    "text": "BS   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0090",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0091",
+    "text": "SF   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0092",
+    "text": "UT   ≤",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0093",
+    "text": "BS   =",
+    "page": 27,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0094",
+    "text": "2D   ≤",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0095",
+    "text": "SF   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0096",
+    "text": "UT   ≤",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0097",
+    "text": "BS   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0098",
+    "text": "SF   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0099",
+    "text": "SF   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0100",
+    "text": "3D   ≤",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0101",
+    "text": "SF   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0102",
+    "text": "3D   ≤",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0103",
+    "text": "SF   =",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0104",
+    "text": "3D   ≤",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0105",
+    "text": "Breakpoint distance  d ' BP  = 4  h ' BS   h ' UT   f c / c , where  f c  is the centre frequency in Hz,  c  = 3.0 × 10 8  m/s is the",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0106",
+    "text": "respectively. The effective antenna heights  h ' BS  and  h ' UT  are computed as follows:  h ' BS  =  h BS  –  h E ,  h ' UT  =  h UT  –  h E ,",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0107",
+    "text": "where  h BS  and  h UT  are the actual antenna heights, and h E  is the effective environment height. For UMi  h E  = 1.0m.",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0108",
+    "text": "For UMa  h E =1m with a probability equal to 1/(1+C( d 2D ,  h UT )) and chosen from a discrete uniform distribution",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0109",
+    "text": "The applicable frequency range of the PL formula in this table is 0.5 <  f c  <  f H  GHz, where  f H  = 30 GHz for RMa",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0110",
+    "text": "and  f H  = 100 GHz for all the other scenarios. It is noted that RMa pathloss model for >7 GHz is validated based",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0111",
+    "text": "UMa NLOS pathloss is from TR36.873 with simplified format and PL UMa-LOS  = Pathloss of UMa LOS outdoor",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0112",
+    "text": "PL UMi-LOS  = Pathloss of UMi-Street Canyon LOS outdoor scenario.",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0113",
+    "text": "Break point distance  d BP  = 2 π   h BS   h UT   f c / c , where  f c  is the centre frequency in Hz,  c  = 3.0  ×  10 8  m/s is the",
+    "page": 28,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0114",
+    "text": "building, and  σ P  is the standard deviation for the penetration loss.",
+    "page": 29,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0115",
+    "text": "PL    and  σ P  for two O2I penetration loss models. The O2I penetration is UT-specifically",
+    "page": 30,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0116",
+    "text": "σ P  in [dB]",
+    "page": 30,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0117",
+    "text": "μ , σ",
+    "page": 31,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0118",
+    "text": "PL    is the basic outdoor path loss given in Subclause 7.4.1.  μ  = 9, and  σ P  = 5. The car penetration loss shall be",
+    "page": 31,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0119",
+    "text": "UT-specifically generated. Optionally, for metallized car windows,  μ  = 20 can be used. The O2I car penetration loss",
+    "page": 31,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0120",
+    "text": "Gaussian distribution with zero mean and standard deviation. Due to the slow fading process versus distance  Δ x",
+    "page": 31,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0121",
+    "text": "( Δ x  is in the horizontal plane), adjacent fading values are correlated. Its normalized autocorrelation function  R ( Δ x ) can",
+    "page": 31,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0122",
+    "text": "angle  ϕ .  θ = 0°  points to zenith and  θ = +90°  points to the horizon.",
+    "page": 32,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0123",
+    "text": "The spherical basis vectors  θ ˆ    and  φ ˆ  shown above are defined based on the direction of propagation",
+    "page": 32,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0124",
+    "text": "θ LOS,ZOD",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0125",
+    "text": "θ LOS,ZOA",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0126",
+    "text": "θ n,ZOA",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0127",
+    "text": "θ n,ZOD",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0128",
+    "text": "θ n,m,ZOA",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0129",
+    "text": "θ n,m,ZOD",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0130",
+    "text": "Receive antenna element  u  field pattern in the direction of the spherical basis vector  θ ˆ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0131",
+    "text": "F rx,u, θ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0132",
+    "text": "Receive antenna element  u  field pattern in the direction of the spherical basis vector  φ ˆ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0133",
+    "text": "Transmit antenna element  s  field pattern in the direction of the spherical basis vector  θ ˆ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0134",
+    "text": "F tx,s, θ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0135",
+    "text": "Transmit antenna element  s  field pattern in the direction of the spherical basis vector  φ ˆ",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0136",
+    "text": "system and define zenith angle  θ , azimuth angle  ϕ , and spherical basis vectors  θ ˆ   ,  φ ˆ  as shown in Figure 7.3-2.",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0137",
+    "text": "c) Give 3D locations of BS and UT, and determine LOS AOD ( ϕ LOS,AOD ), LOS ZOD ( θ LOS,ZOD ), LOS AOA",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0138",
+    "text": "( ϕ LOS,AOA ), and LOS ZOA ( θ LOS,ZOA ) of each BS and UT in the global coordinate system",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0139",
+    "text": "by three angles  Ω BS, α  (BS bearing angle),  Ω BS, β  (BS downtilt angle) and  Ω BS, γ  (BS slant angle). UT array",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0140",
+    "text": "orientation is defined by three angles  Ω UT, α  (UT bearing angle),  Ω UT, β  (UT downtilt angle) and  Ω UT, γ  (UT slant",
+    "page": 33,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0141",
+    "text": "Cholesky decomposition and the following order of the large scale parameter vector:  s M  = [ s SF , s K,  s DS , s ASD , s ASA,  s ZSD,",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0142",
+    "text": "Limit random RMS azimuth arrival and azimuth departure spread values to 104 degrees, i.e., ASA= min(ASA, 104 ° ),",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0143",
+    "text": "ASD   = min(ASD, 104 ° ). Limit random RMS zenith arrival and zenith departure spread values to 52 degrees, i.e., ZSA   =",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0144",
+    "text": "min(ZSA, 52 ° ), ZSD   = min(ZSD, 52 ° ).",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0145",
+    "text": "τ   .",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0146",
+    "text": "Where  r τ  is the delay distribution proportionality factor,  X n  ~ uniform(0,1), and cluster index  n  = 1,…, N . With uniform",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0147",
+    "text": "τ′    are drawn from the corresponding range. Normalise the delays by subtracting the",
+    "page": 34,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0148",
+    "text": "where  δ (.) is Dirac's delta function and  K R  is the Ricean  K -factor as generated in Step 4 converted to linear scale. These",
+    "page": 35,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0149",
+    "text": "Finally add offset angles  α m   from Table 7.5-3 to the cluster angles",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0150",
+    "text": "Basis vector of offset angles  α m",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0151",
+    "text": "± 0.0447",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0152",
+    "text": "± 0.1413",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0153",
+    "text": "± 0.2492",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0154",
+    "text": "± 0.3715",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0155",
+    "text": "± 0.5129",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0156",
+    "text": "± 0.6797",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0157",
+    "text": "± 0.8844",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0158",
+    "text": "± 1.1481",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0159",
+    "text": "± 1.5195",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0160",
+    "text": "± 2.1551",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0161",
+    "text": "=  90",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0162",
+    "text": "In the LOS case,  substitute (7.5-16) by (7.5-17) to enforce the first cluster to the LOS direction  θ LOS,ZOA",
+    "page": 36,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0163",
+    "text": "Finally add offset angles  α m   from Table 7.5-3 to the cluster angles",
+    "page": 37,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0164",
+    "text": "Couple randomly AOD angles  φ n,m,AOD  to AOA angles  φ n,m,AOA  within a cluster  n , or within a sub-cluster in the case of",
+    "page": 37,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0165",
+    "text": "using the same procedure. Couple randomly AOD angles  φ n,m,AOD  with ZOD angles",
+    "page": 37,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0166",
+    "text": "combinations ( θθ ,  θϕ ,   ϕθ ,   ϕϕ ). The distribution for initial phases is uniform within (- π,π ).",
+    "page": 37,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0167",
+    "text": "For the N – 2 weakest clusters , say  n  = 3, 4,…,  N , the channel coefficients are given by:",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0168",
+    "text": "where  F rx,u, θ  and  F rx,u, ϕ  are the field patterns of receive antenna element  u  according to (7.1-11) and in the direction of",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0169",
+    "text": "respectively,  F tx,s, θ  and  F tx,s, ϕ  are the field patterns of transmit antenna element  s  in",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0170",
+    "text": "spherical unit vector with azimuth arrival angle  ϕ n,m,AOA  and elevation arrival angle  θ n,m,ZOA , given by",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0171",
+    "text": "angle  ϕ n,m,AOD  and elevation departure angle  θ n,m,ZOD , given by",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0172",
+    "text": "linear scale, and  λ 0  is the wavelength of the carrier frequency. If polarisation is not considered, the 2x2 polarisation",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0173",
+    "text": "speed  v , travel azimuth angle  ϕ v , elevation angle  θ v  and is given by",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0174",
+    "text": "For the two strongest clusters , say  n  = 1 and 2, rays are spread in delay to three sub-clusters (per cluster), with fixed",
+    "page": 38,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0175",
+    "text": "where  δ ( . ) is the Dirac's delta function and  K R  is the Ricean K-factor as generated in Step 4 converted to linear scale.",
+    "page": 39,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0176",
+    "text": "lgDS=log 10 (DS/1s)",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0177",
+    "text": "μ lgDS",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0178",
+    "text": "σ lgDS",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0179",
+    "text": "lgASD=log 10 (ASD/1 ° )",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0180",
+    "text": "μ lgASD",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0181",
+    "text": "σ lgASD",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0182",
+    "text": "lgASA=log 10 (ASA/1 ° )",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0183",
+    "text": "μ lgASA",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0184",
+    "text": "σ lgASA",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0185",
+    "text": "lgZSA=log 10 (ZSA/1 ° )",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0186",
+    "text": "μ lgZSA",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0187",
+    "text": "σ lgZSA",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0188",
+    "text": "σ SF",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0189",
+    "text": "Delay scaling parameter  r τ",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0190",
+    "text": "μ XPR",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0191",
+    "text": "σ XPR",
+    "page": 41,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0192",
+    "text": "Per cluster shadowing std  ζ  [dB]",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0193",
+    "text": "NOTE 1:  DS  = rms delay spread,  ASD  = rms azimuth spread of departure angles,  ASA  = rms azimuth spread of arrival angles,  ZSD  = rms zenith spread of departure angles,",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0194",
+    "text": "ZSA  = rms zenith spread of arrival angles,  SF  = shadow fading, and  K  = Ricean K-factor.",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0195",
+    "text": "NOTE 4: The following notation for mean ( μ lgX =mean{log 10 (X) }) and standard deviation ( σ lgX =std{log 10 (X) }) is used for logarithmized parameters X.",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0196",
+    "text": "NOTE 6: For UMa and frequencies below 6 GHz, use  f c  = 6 when determining the values of the frequency-dependent LSP values",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0197",
+    "text": "NOTE 7: For UMi and frequencies below 2 GHz, use  f c  = 2 when determining the values of the frequency-dependent LSP values",
+    "page": 42,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0198",
+    "text": "lgDS=log 10 (DS/1s)",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0199",
+    "text": "μ lgDS",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0200",
+    "text": "σ lgDS",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0201",
+    "text": "lgASD=log 10 (ASD/1 ° )",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0202",
+    "text": "μ lgASD",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0203",
+    "text": "σ lgASD",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0204",
+    "text": "lgASA=log 10 (ASA/1 ° )",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0205",
+    "text": "μ lgASA",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0206",
+    "text": "σ lgASA",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0207",
+    "text": "lgZSA=log 10 (ZSA/1 ° )",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0208",
+    "text": "μ lgZSA",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0209",
+    "text": "σ lgZSA",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0210",
+    "text": "σ SF",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0211",
+    "text": "Delay scaling parameter  r τ",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0212",
+    "text": "μ XPR",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0213",
+    "text": "σ XPR",
+    "page": 44,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0214",
+    "text": "Per cluster shadowing std  ζ  [dB]",
+    "page": 45,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0215",
+    "text": "NOTE 1:  DS  = rms delay spread,  ASD  = rms azimuth spread of departure angles,  ASA  = rms azimuth spread of arrival angles,  ZSD  = rms zenith spread of departure angles,  ZSA  =",
+    "page": 45,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0216",
+    "text": "rms zenith spread of arrival angles,  SF  = shadow fading, and  K  = Ricean K-factor.",
+    "page": 45,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0217",
+    "text": "NOTE 3: The following notation for mean ( μ lgX =mean{log 10 (X) }) and standard deviation ( σ lgX =std{log 10 (X) }) is used for logarithmized parameters X.",
+    "page": 45,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0218",
+    "text": "NOTE 6: For InH and frequencies below 6 GHz, use  f c  = 6 when determining the values of the frequency-dependent LSP values",
+    "page": 45,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0219",
+    "text": "lgZSD=log 10 (ZSD/1 ° )",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0220",
+    "text": "μ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0221",
+    "text": "σ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0222",
+    "text": "a ( f c ) = 0.208log 10 ( f c )- 0.782;",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0223",
+    "text": "b ( f c ) = 25;",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0224",
+    "text": "c ( f c ) = -0.13log 10 ( f c )+2.03;",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0225",
+    "text": "e ( f c ) = 7.66log 10 ( f c )-5.96.",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0226",
+    "text": "lgZSD=log 10 (ZSD/1 ° )",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0227",
+    "text": "μ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0228",
+    "text": "σ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0229",
+    "text": "lgZSD=log 10 (ZSD/1 ° )",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0230",
+    "text": "μ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0231",
+    "text": "σ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0232",
+    "text": "lgZSD=log 10 (ZSD/1 ° )",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0233",
+    "text": "μ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0234",
+    "text": "σ lgZSD",
+    "page": 46,
+    "section": "802.11 ad/ay Channel Models:"
+  },
+  {
+    "id": "EQ-0235",
+    "text": "NOTE 3: The following notation for mean ( μ lgX =mean{log 10 (X) }) and standard deviation ( σ lgX =std{log 10 (X) }) is",
+    "page": 46,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0236",
+    "text": "NOTE 4: For frequencies below 6 GHz, use  f c  = 6 when determining the values of the frequency-dependent ZSD",
+    "page": 46,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0237",
+    "text": "α ( f c ) is frequency dependent oxygen loss [dB/km] characterized in Table 7.6.1-1;",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0238",
+    "text": "τ n  is the  n -th cluster delay [s] in Step 11 in Subclause 7.5;",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0239",
+    "text": "τ ∆  is 0 in the LOS case and min(",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0240",
+    "text": "τ′  ) otherwise, where min(",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0241",
+    "text": "τ′  ) is the minimum delay in Step 5.",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0242",
+    "text": "For centre frequencies not specified in this table, the frequency dependent oxygen loss  α ( f c ) is obtained from a linear",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0243",
+    "text": "Table 7.6.1-1 Frequency dependent oxygen loss  α ( f ) [dB/km]",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0244",
+    "text": "α (f) in [dB/km]",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0245",
+    "text": "oxygen absorption loss to the cluster's frequency-domain channel response for frequency  f c  +  Δ f  within the considered",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0246",
+    "text": "bandwidth. The oxygen loss, OL n ( f c +  Δ f ) for cluster  n  at frequency  f c +  Δ f  is modelled as:",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0247",
+    "text": "τ  Δ",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0248",
+    "text": "α ( f c +  Δ f ) is the oxygen loss (dB/km) at frequency  f c +  Δ f  characterized in Table 7.6.1-1. Note that  Δ f  is in [-B/2,",
+    "page": 47,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0249",
+    "text": "m  in cluster  n  for a link between Rx antenna  u  and Tx antenna  s  at delay  τ    at time  t  is given by:",
+    "page": 48,
+    "section": "0.13 log 10 (1+ f c )+0.30"
+  },
+  {
+    "id": "EQ-0250",
+    "text": "1. The offset angles  α m  in (7.5-13), (7.5-18) and (7.5-20) are generated independently per cluster and ray using:",
+    "page": 48,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0251",
+    "text": "τ ′′",
+    "page": 48,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0252",
+    "text": "for  m  = 1,…, M , where",
+    "page": 48,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0253",
+    "text": "are the cluster spreads in degrees, and  λ    is the wavelength.",
+    "page": 49,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0254",
+    "text": "⋅Δ   <",
+    "page": 50,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0255",
+    "text": "τ′   are the delays from Equation (7.5-1).",
+    "page": 51,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0256",
+    "text": "=  ⎢",
+    "page": 51,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0257",
+    "text": "τ   , with",
+    "page": 52,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0258",
+    "text": "τ′   is",
+    "page": 52,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0259",
+    "text": "τ    to 0.",
+    "page": 52,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0260",
+    "text": ",1 φ′",
+    "page": 52,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0261",
+    "text": "where  δ (.) is Dirac's delta function.",
+    "page": 53,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0262",
+    "text": "in Subclause 7.4.3, the penetration loss deviation  σ p  represents variations within and between buildings of the same",
+    "page": 54,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0263",
+    "text": "generated around the UT. There is one self-blocking region, and  K  = 4 non-self-blocking regions, where  K   may be",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0264",
+    "text": "sb ' φ",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0265",
+    "text": "For non-self-blocking  k  = 1, …, 4, the blocking region in GCS is defined by",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0266",
+    "text": "Blocker index ( k  = 1, …, 4)",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0267",
+    "text": "sb ' φ",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0268",
+    "text": "The attenuation of each cluster due to the non-self-blocking regions ( k =1, …, 4) is given by",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0269",
+    "text": "φ AOA",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0270",
+    "text": "θ ZOA",
+    "page": 57,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0271",
+    "text": ",  λ    is the wavelength. The appropriate signs (  ±   )within the",
+    "page": 58,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0272",
+    "text": "θ  ZOA",
+    "page": 58,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0273",
+    "text": "φ AOA",
+    "page": 58,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0274",
+    "text": "Δ   ,",
+    "page": 58,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0275",
+    "text": "corr   =",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0276",
+    "text": "sb ' φ",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0277",
+    "text": "Cartesian: w=0.3m; h=1.7m",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0278",
+    "text": "Cartesian: w=4.8m; h=1.4m",
+    "page": 59,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0279",
+    "text": "where  λ    is the wave length. As shown in Figure 7.6.4.2-2,",
+    "page": 60,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0280",
+    "text": "drawn from a Gaussian distribution: x ~ N(0,1). Then the delay spread at frequency f is DS(f)= 10^( μ lgDS (f) +",
+    "page": 61,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0281",
+    "text": "σ lgDS (f) ⋅ x), where the same value of x is used for all frequencies. A corresponding procedure applies to each of",
+    "page": 61,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0282",
+    "text": "τ′   and angles",
+    "page": 61,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0283",
+    "text": "r  is a proportionality factor, r=1.5. The principal value of the arg function should be used, e.g. (-180,180).",
+    "page": 62,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0284",
+    "text": "AOD   =",
+    "page": 62,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0285",
+    "text": "AOA   =",
+    "page": 62,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0286",
+    "text": "ZOD   =",
+    "page": 62,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0287",
+    "text": "ZOA   =",
+    "page": 62,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0288",
+    "text": "τ    and angles",
+    "page": 63,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0289",
+    "text": "ε    is given by 8.854187817... × 10 −12  F·m −1 .",
+    "page": 65,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0290",
+    "text": "Where  φ n, AOA  is the cluster AOA and  c ASA  is the cluster-wise rms azimuth spread of arrival angles (cluster ASA) in",
+    "page": 68,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0291",
+    "text": "Tables 7.7.1.1 – 7.7.1.5 below, and  α m  denotes the ray offset angles within a cluster given by Table 7.5-3. If angular",
+    "page": 68,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0292",
+    "text": "f  D   =",
+    "page": 71,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0293",
+    "text": "distribution. For those taps the Doppler spectrum additionally contains a peak at the Doppler shift  f S  = 0.7  f D  with an",
+    "page": 71,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0294",
+    "text": "The first tap follows a Ricean distribution with a K-factor of K 1  = 13.3 dB and a mean power of 0dB.",
+    "page": 73,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0295",
+    "text": "The first tap follows a Ricean distribution with a K-factor of K 1  = 22 dB and a mean power of 0dB.",
+    "page": 74,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0296",
+    "text": "p   φ",
+    "page": 76,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0297",
+    "text": "θ   ,",
+    "page": 76,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0298",
+    "text": "i  =",
+    "page": 76,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0299",
+    "text": "Other correlation parameters  α ,  β ,  γ  than those specified in 3GPP TS36.101/104 [15][16] and extensions to",
+    "page": 77,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0300",
+    "text": "larger antenna arrays can be considered. For typical scenarios,  α  and  β  will be in the range 0-1",
+    "page": 77,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0301",
+    "text": "2) Divide the delays by that value to obtain DS = 1.",
+    "page": 78,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0302",
+    "text": "M g  = N g  = 1; (M,N,P) = (10, 1, 1), d V  = 0.5 λ",
+    "page": 78,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0303",
+    "text": "Unspecified parameters in Table 7.8-2 are the same as those in Table 7.8-1. When P=2, X-pol (+/-45 degree) is used for",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0304",
+    "text": "Config 1: M = 4,N = 4,P = 2, M g  = 1, N g  = 2, d H  = d V  = 0.5 λ , d H,g  = d V,g  = 2.5 λ  … calibration",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0305",
+    "text": "Config 2: M g  = N g  = 1, M = N = 2, P = 1 … calibration metrics 1), 2), 4) are calibrated",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0306",
+    "text": "M g  = N g  = 1, M = N = 1, P = 2",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0307",
+    "text": "Ω UT, α    uniformly distributed on [0,360] degree,  Ω UT, β   = 90 degree,  Ω UT, γ   = 0 degree",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0308",
+    "text": "CDF of largest (1 st ) PRB singular values (serving cell) at t=0 plotted in 10*log10 scale.",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0309",
+    "text": "CDF of smallest (2 nd ) PRB singular values (serving cell) at t=0 plotted in 10*log10 scale.",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0310",
+    "text": "(serving cell) at t=0 plotted in 10*log10 scale.",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0311",
+    "text": "these tables are the same as those in Tables 7.8-1 and 7.8-2. When P=2, X-pol (+/-45 degree) is used for BS antenna",
+    "page": 79,
+    "section": "7.5 can be optionally used."
+  },
+  {
+    "id": "EQ-0312",
+    "text": "M = 4, N = 4, P = 2, M g  = 1, N g  = 2, d H  = d V  = 0.5 λ , d H,g  = d V,g  = 2.5 λ",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0313",
+    "text": "M = 8, N = 8, P = 2, M g  = 1, N g  = 4, d H  = d V  = 0.5 λ , d H,g  = d V,g  = 4 λ",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0314",
+    "text": "N MPC  = 40",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0315",
+    "text": "3) CDF of largest (1 st ) PRB singular values (serving cell) at t=0 plotted in 10*log10 scale",
+    "page": 80,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0316",
+    "text": "M = 4, N = 4, P = 2, M g  = 1, N g  = 2, d H  = d V  = 0.5 λ , d H,g  = d V,g  = 2.5 λ",
+    "page": 81,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0317",
+    "text": "M = 4, N = 4, P = 2, M g  = 1, N g  = 2, d H  = d V  = 0.5 λ , d H,g  = d V,g  = 2.5 λ",
+    "page": 82,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0318",
+    "text": "Drop a blocking screen of size h=10m, w = 2m in (80,10,1.5)",
+    "page": 82,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0319",
+    "text": "a) Choose scenario. Choose a global coordinate system and define zenith angle  θ , azimuth angle  ϕ , and spherical",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0320",
+    "text": "basis vectors  θ ˆ ,  φ ˆ  as shown in Figure 7.5-2.",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0321",
+    "text": "b) Give 3D locations of BS and UT, and calculate LOS AOD ( ϕ LOS,AOD ), LOS ZOD ( θ LOS,ZOD ), LOS AOA ( ϕ LOS,AOA ),",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0322",
+    "text": "LOS ZOA ( θ LOS,ZOA ) of each BS and UT in the global coordinate system",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0323",
+    "text": "by three angles  Ω BS, α  (BS bearing angle),  Ω BS, β  (BS downtilt angle) and  Ω BS, γ  (BS slant angle). UT array",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0324",
+    "text": "orientation is defined by three angles  Ω UT, α  (UT bearing angle),  Ω UT, β  (UT downtilt angle) and  Ω UT, γ  (UT slant",
+    "page": 83,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0325",
+    "text": "B  =",
+    "page": 84,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0326",
+    "text": "k  ≤",
+    "page": 84,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0327",
+    "text": "l τ′    to",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0328",
+    "text": "= 0.",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0329",
+    "text": "=0 for a pair of link ends, the channel gain for this pair of link ends is assumed to be zero and the",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0330",
+    "text": "the Cholesky decomposition and the following order of the large scale parameter vector:  s M  = [ s K,  s DS , s ASD , s ASA,",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0331",
+    "text": "s ZSD,  s ZSA ] T . Limit random RMS azimuth arrival and azimuth departure spread values to 104 degrees, i.e., ASA=",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0332",
+    "text": "min(ASA   ,104 ° ), ASD   = min(ASD   ,104 ° ). Limit random RMS zenith arrival and zenith departure spread values",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0333",
+    "text": "to 52 degrees, i.e., ZSA   = min(ZSA,52 ° ), ZSD   = min(ZSD,52 ° ). For the parameter selection from Table 7.5-6,",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0334",
+    "text": ",  X n  ~ uniform(0,1), and cluster index  n  = 0,…,",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0335",
+    "text": ", where  r τ  is the delay distribution proportionality factor given",
+    "page": 85,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0336",
+    "text": "The  n -th random cluster is removed if  n=0  or",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0337",
+    "text": "for any of  1 ≤ l RT ≤ L RT , where  τ th  is given by",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0338",
+    "text": "τ th . For example, set",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0339",
+    "text": "for  1 ≤ n ≤ L RC  as the delays of the  L RC  random clusters that remain after the cluster removal.",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0340",
+    "text": "for  1 ≤ i ≤ L RC ) for random clusters.",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0341",
+    "text": "for  1 ≤ i ≤ L RC ) of random clusters and virtual powers (denoted as",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0342",
+    "text": "for  1 ≤ j ≤ L RT ) of deterministic clusters are calculated as following.",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0343",
+    "text": "where  Ζ i,RC  and  Ζ j,RT  are the per cluster shadowing terms in [dB] and meet distribution of  N(0,  ζ 2",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0344",
+    "text": "In the case of LOS condition ,  A=K R  with  K R  being the Ricean  K -factor obtained in Step 4 and converted to linear",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0345",
+    "text": "scale; otherwise,  A=0 . The real power (including effects of pathloss) per random cluster in  k -th frequency bin is",
+    "page": 86,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0346",
+    "text": "for  1 ≤ i ≤ L RC  and",
+    "page": 87,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0347",
+    "text": "k   ≤",
+    "page": 87,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0348",
+    "text": "The generation of AOD  ( φ n,AOD ) follows a procedure similar to AOA as described above.",
+    "page": 87,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0349",
+    "text": "} for all  1 ≤ j ≤ L RT  and  1 ≤ i ≤ L RC . Then, simply put the remaining deterministic clusters and random",
+    "page": 88,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0350",
+    "text": "Denote  M  as the number of rays per cluster, where  M=1  if the cluster corresponds to n=1 in the LOS case,",
+    "page": 88,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0351",
+    "text": ",   =",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0352",
+    "text": "for  m  = 1,…, M .",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0353",
+    "text": "angle  α m   is given in Table 7.5-3.",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0354",
+    "text": "The generation of AOD ( φ n,m,AOD ) follows a procedure similar to AOA as described above.",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0355",
+    "text": "is the cluster-wise rms spread of ZOA (cluster ZOA) in Table 7.5-6, and offset angle  α m   is given in",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0356",
+    "text": "τ ′′",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0357",
+    "text": "τ ′′",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0358",
+    "text": "for  m  = 1,…, M , where",
+    "page": 89,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0359",
+    "text": "Couple randomly AOD angles  φ n,m,AOD  to AOA angles  φ n,m,AOA  within a cluster  n . Couple randomly ZOD angles",
+    "page": 90,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0360",
+    "text": "using the same procedure. Couple randomly AOD angles  φ n,m,AOD  with",
+    "page": 90,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0361",
+    "text": "for  m  = 1,…, M .",
+    "page": 90,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0362",
+    "text": "m  = 1,…, M , where",
+    "page": 90,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0363",
+    "text": "polarisation combinations ( θθ ,  θϕ ,   ϕθ ,   ϕϕ ). The distribution for initial phases is uniform within (- π,π ).",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0364",
+    "text": "for both  θθ  and  ϕϕ  polarisations, where  d 3D  is",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0365",
+    "text": "the 3D distance between transmitter and receiver and  λ 0 =c/f c  is the wavelength of the modelled propagation",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0366",
+    "text": "where  F rx,u, θ  and  F rx,u, ϕ  are the receive antenna element  u  field patterns in the direction of the spherical basis",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0367",
+    "text": "vectors,  θ ˆ    and  φ ˆ    respectively,  F tx,s, θ  and  F tx,s, ϕ  are the transmit antenna element  s  field patterns in the direction",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0368",
+    "text": "of the spherical basis vectors,  θ ˆ    and  φ ˆ    respectively. The delay (TOA) for ray  m  in cluster  n  for a link between",
+    "page": 91,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0369",
+    "text": "vector  v    with speed  v , travel azimuth angle  ϕ v , elevation angle  θ v  and is given by",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0370",
+    "text": "In case of LOS,  the channel coefficient is calculated in the same way as in (8.4-27) except for n=1:",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0371",
+    "text": "where the corresponding delay (TOA) for cluster  n =1 for a link between Rx antenna  u  and Tx antenna  s  is",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0372",
+    "text": "OL n,m ( f ) =  α ( f )/1000 ·  c  ·",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0373",
+    "text": "α ( f ) is the frequency dependent oxygen loss per distance (dB/km) characterized in Subclause 7.6.1;",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0374",
+    "text": "τ    is the delay (s) obtained from Step 3 for deterministic clusters and from Step 5 for random clusters.",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  },
+  {
+    "id": "EQ-0375",
+    "text": "way as given in Subclause 7.6.4; otherwise BL n,m ( f,t )=0dB for all  f  and  t .",
+    "page": 92,
+    "section": "38.900 V14.0.0 can be found in R1-1700990."
+  }
+]
