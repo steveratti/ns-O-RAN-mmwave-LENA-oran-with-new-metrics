@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "k2",
+			"uri": "vscode-remote://wsl+ubuntu-22.04/home/k2"
+		}
+	],
+	"settings": {
+		"cmake.sourceDirectory": "/home/k2/flexric/src"
+	}
+}
