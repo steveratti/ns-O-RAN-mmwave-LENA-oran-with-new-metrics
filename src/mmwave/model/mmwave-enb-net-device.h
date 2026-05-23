@@ -207,8 +207,12 @@ namespace ns3 {
   std::map<uint16_t, std::map<uint16_t, double>> m_l3rsrpMap;
             uint64_t m_startTime;
             std::map <uint64_t, uint32_t> m_drbThrDlPdcpBasedComputationUeid;
+  std::map<uint64_t, double> m_drbThrUlPdcpBasedComputationUeid; //!< UL PDCP throughput accumulator per UE (kbps)
             std::map <uint64_t, uint32_t> m_drbThrDlUeid;
   std::map<uint64_t, double> m_drbThrUlUeid;
+  std::map<uint64_t, uint64_t> m_ulTxBytesPrev;
+  std::map<uint64_t, uint64_t> m_dlTxBytesPrev;
+  std::map<uint64_t, double> m_drbRlcSduDelayDlUeid; //!< RLC SDU delay DL per UE (ms) //!< DL TX bytes for delta throughput //!< UL TX byte counter for delta-window throughput
             bool m_isReportingEnabled; //! true is KPM reporting cycle is active, false otherwise
             bool m_reducedPmValues; //< if true use a reduced subset of pmvalues
 

@@ -32,3 +32,11 @@ class Ue:
     L3neighSINR_dB: Optional[float] = None
     L3neighSINR_CellId: Optional[float] = None
     DRB_Estab_Succ_5QI: Optional[float] = None
+    NR_RSRP: Optional[float] = None
+    NR_RSRQ: Optional[float] = None
+    NR_RSSI: Optional[float] = None
+    BLER: Optional[float] = None
+    SpecEffDl: Optional[float] = None
+    HarqErrRateDl: Optional[float] = None
+    UEThpUl: Optional[float] = None
+    UEThpDl: Optional[float] = None

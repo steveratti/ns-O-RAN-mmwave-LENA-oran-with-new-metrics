@@ -7,7 +7,7 @@ services:
       context: .
       dockerfile: Dockerfile
     ports:
-      - '8000:8000'
+      - '8088:8000'
     depends_on:
       - influxdb
     environment:
@@ -16,7 +16,9 @@ services:
       - INFLUXDB_PASSWORD=admin
       - INFLUXDB_PORT=8086
       - INFLUXDB_USERNAME=admin
-      - NS3_HOST=10.237.71.110
+      - NS3_HOST=172.30.100.95
+    volumes:
+      - /home/k2/flexric/build/examples/xApp/c/monitor:/home/k2/flexric/build/examples/xApp/c/monitor:ro
 
   influxdb:
     image: influxdb:1.8-alpine

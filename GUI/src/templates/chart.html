@@ -477,8 +477,90 @@
     <div id="form-buttons">
         <button id="form-toggle-button">Show simulation setup</button>
         <button id="toggleButton">Show A1 policy manager</button>
+        <button id="sysControlBtn" onclick="togglePanel('sysControlPanel')" style="background:#1a3a5c;color:#7ecfff;border:1px solid #2a6496;border-radius:4px;padding:6px 14px;cursor:pointer;font-size:13px;">&#128640; System Control</button>
+        <button onclick="exportKPIs()" style="background:#145214;color:#7fff7f;border:1px solid #2a8a2a;border-radius:4px;padding:6px 14px;cursor:pointer;font-size:13px;">&#128202; Export KPIs CSV</button>
     </div>
-    <div id="form-container">
+    <div id="sysControlPanel" style="display:none;background:#0d1f30;border:1px solid #2a5580;border-radius:8px;padding:18px 22px;margin:8px 16px;color:#cce6ff;font-family:monospace;">
+  <h3 style="margin:0 0 14px;color:#7ecfff;font-size:15px;">&#128640; System Control</h3>
+  <div style="display:flex;gap:24px;flex-wrap:wrap;">
+
+    <!-- FlexRIC + xApp Launch -->
+    <div style="background:#0a1820;border-radius:6px;padding:14px;min-width:260px;">
+      <b style="color:#ffcc44;">&#9889; One-Button Launch</b><br><br>
+      <label style="font-size:12px;">xApp Type:&nbsp;
+        <select id="xappTypeSelect" style="background:#1a3a5c;color:#cce6ff;border:1px solid #2a6496;border-radius:3px;padding:3px;">
+          <option value="monitor">KPM Monitor</option>
+          <option value="handover">RC Handover Control</option>
+        </select>
+      </label><br><br>
+      <button onclick="launchAll()" style="background:#cc5500;color:#fff;border:none;border-radius:4px;padding:8px 18px;cursor:pointer;font-size:13px;width:100%;">
+        &#128640; Launch nearRT-RIC + xApp + Log Viewer
+      </button>
+      <div id="launchStatus" style="margin-top:10px;font-size:11px;color:#aaa;white-space:pre-wrap;max-height:80px;overflow:auto;"></div>
+    </div>
+
+    <!-- xApp Control -->
+    <div style="background:#0a1820;border-radius:6px;padding:14px;min-width:220px;">
+      <b style="color:#ffcc44;">&#128268; xApp Control</b><br><br>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <span id="xappDot" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#555;margin-top:3px;"></span>
+        <span id="xappStatusLabel" style="font-size:12px;color:#aaa;">checking...</span>
+      </div>
+      <button onclick="xappControl('start')" style="background:#1a6b1a;color:#fff;border:none;border-radius:4px;padding:6px 14px;cursor:pointer;margin-right:6px;font-size:12px;">&#9654; Start</button>
+      <button onclick="xappControl('stop')"  style="background:#6b1a1a;color:#fff;border:none;border-radius:4px;padding:6px 14px;cursor:pointer;font-size:12px;">&#9632; Stop</button>
+      <div id="xappCtrlMsg" style="margin-top:8px;font-size:11px;color:#aaa;"></div>
+    </div>
+
+    <!-- Scenario Parameter Scanner -->
+    <div style="background:#0a1820;border-radius:6px;padding:14px;min-width:280px;">
+      <b style="color:#ffcc44;">&#128270; Scenario Parameter Scanner</b><br><br>
+      <select id="scenarioScanSelect" style="background:#1a3a5c;color:#cce6ff;border:1px solid #2a6496;border-radius:3px;padding:3px;width:100%;margin-bottom:8px;">
+        <option value="">-- select scenario --</option>
+      </select>
+      <button onclick="scanScenario()" style="background:#1a3a5c;color:#cce6ff;border:1px solid #2a6496;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:12px;width:100%;">&#128270; Scan Parameters</button>
+      <div id="scanResults" style="margin-top:10px;font-size:11px;color:#aaa;max-height:120px;overflow:auto;white-space:pre-wrap;"></div>
+    </div>
+
+
+    <!-- Use-Case Presets -->
+    <div style="background:#0a1820;border-radius:6px;padding:14px;min-width:260px;">
+      <b style="color:#ffcc44;">&#127919; Use-Case Preset</b><br><br>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button onclick="applyPreset('handover')"
+          style="background:#1a2a4a;color:#7ecfff;border:1px solid #2a5580;border-radius:4px;padding:7px 10px;cursor:pointer;text-align:left;font-size:12px;">
+          &#128257; Handover Control &nbsp;<span style="color:#aaa;font-size:10px;">RSRP · RSRQ · SINR focus</span>
+        </button>
+        <button onclick="applyPreset('speceff')"
+          style="background:#1a2a4a;color:#7ecfff;border:1px solid #2a5580;border-radius:4px;padding:7px 10px;cursor:pointer;text-align:left;font-size:12px;">
+          &#128200; Spectral Efficiency &nbsp;<span style="color:#aaa;font-size:10px;">SpecEff · BLER · HARQ focus</span>
+        </button>
+        <button onclick="applyPreset('throughput')"
+          style="background:#1a2a4a;color:#7ecfff;border:1px solid #2a5580;border-radius:4px;padding:7px 10px;cursor:pointer;text-align:left;font-size:12px;">
+          &#128640; Throughput &nbsp;<span style="color:#aaa;font-size:10px;">UL/DL Thp · PRB usage focus</span>
+        </button>
+        <button onclick="applyPreset('custom')"
+          style="background:#1a2a4a;color:#7ecfff;border:1px solid #2a5580;border-radius:4px;padding:7px 10px;cursor:pointer;text-align:left;font-size:12px;">
+          &#9881;&#65039; Custom xApp &nbsp;<span style="color:#aaa;font-size:10px;">All KPIs · no filter</span>
+        </button>
+      </div>
+      <div id="presetBadge" style="margin-top:10px;font-size:11px;color:#aaa;"></div>
+    </div>
+
+    <!-- FlexRIC Status -->
+    <div style="background:#0a1820;border-radius:6px;padding:14px;min-width:200px;">
+      <b style="color:#ffcc44;">&#127970; FlexRIC RIC Status</b><br><br>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <span id="ricDot" style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#555;"></span>
+        <span id="ricStatusLabel" style="font-size:12px;color:#aaa;">checking...</span>
+      </div>
+      <details style="font-size:11px;">
+        <summary style="cursor:pointer;color:#7ecfff;">Log tail</summary>
+        <pre id="ricLog" style="color:#888;margin:6px 0 0;max-height:80px;overflow:auto;font-size:10px;"></pre>
+      </details>
+    </div>
+  </div>
+</div>
+<div id="form-container">
         <form id="simulationForm">
             <div>
                 <div style="display: flex; flex-direction: column;">
@@ -719,11 +801,23 @@
                 <div class="es_subchart_div">
                     <canvas id="sinr-chart"></canvas>
                 </div>
+                <div style="flex:1;min-width:0">
+                    <h4 style="text-align:center;color:#ff8c00;margin:4px 0">NR RSRP (dBm)</h4>
+                    <canvas id="rsrp-chart"></canvas>
+                </div>
                 <div class="es_subchart_div">
                     <canvas id="retx-chart"></canvas>
                 </div>
+                <div style="flex:1;min-width:0">
+                    <h4 style="text-align:center;color:#ff8c00;margin:4px 0">BLER / HARQ Err Rate</h4>
+                    <canvas id="bler-chart"></canvas>
+                </div>
                 <div class="es_subchart_div">
                     <canvas id="prb-usage-chart"></canvas>
+                </div>
+                <div style="flex:1;min-width:0">
+                    <h4 style="text-align:center;color:#ff8c00;margin:4px 0">Spec Eff (bits/s/Hz)</h4>
+                    <canvas id="speceff-chart"></canvas>
                 </div>
                 <div style="display: flex; justify-content: center; align-items: center; text-align: center;">
                     <label style="font-size: 20px; font-weight: bold; color: white;">
@@ -943,9 +1037,37 @@
 
 
     const ctx3 = document.getElementById('es-mode-chart').getContext('2d');
+    // ── xApp status polling ────────────────────────────────────────────
+    const xappPanel = document.createElement('div');
+    xappPanel.id = 'xapp-panel';
+    xappPanel.style.cssText = 'position:fixed;bottom:10px;right:10px;width:340px;max-height:220px;overflow-y:auto;background:#1a1a1a;border:1px solid #ff8c00;border-radius:8px;padding:8px;font-size:11px;color:#ccc;z-index:999';
+    xappPanel.innerHTML = '<b style="color:#ff8c00">xApp KPM Monitor</b> <span id="xapp-dot" style="color:grey">●</span><br><div id="xapp-feed" style="margin-top:4px"></div>';
+    document.body.appendChild(xappPanel);
+    function pollXapp() {
+        fetch('/xapp-status').then(r=>r.json()).then(d=>{
+            document.getElementById('xapp-dot').style.color = d.connected ? '#00ff88' : 'grey';
+            const feed = document.getElementById('xapp-feed');
+            if (d.last_kpis && d.last_kpis.length) {
+                feed.innerHTML = d.last_kpis.slice(-8).map(r=>
+                    `<div style="border-bottom:1px solid #333;padding:2px 0">UE ${r.ue_id||r.ue||''} | Cell ${r.cell_id||r.serving_cell||''} | <b>${r.param||r.metric_name||''}</b>: ${parseFloat(r.value||r.metric_value||0).toFixed(3)} ${r.unit||''}</div>`
+                ).join('');
+            }
+            if (d.handovers && d.handovers.length) {
+                feed.innerHTML += '<b style="color:#ff8c00">Handovers:</b>' + d.handovers.slice(-3).map(r=>
+                    `<div style="color:#ff8c00">HO: UE ${r.ue_id||''} → Cell ${r.target_cell||r.best_cell||''}</div>`
+                ).join('');
+            }
+        }).catch(()=>{});
+    }
+    setInterval(pollXapp, 2000);
+    pollXapp();
+
     const ctx4 = document.getElementById('sinr-chart').getContext('2d');
     const ctx5 = document.getElementById('retx-chart').getContext('2d');
     const ctx6 = document.getElementById('prb-usage-chart').getContext('2d');
+    const ctx7 = document.getElementById('rsrp-chart').getContext('2d');
+    const ctx8 = document.getElementById('bler-chart').getContext('2d');
+    const ctx9 = document.getElementById('speceff-chart').getContext('2d');
 
     const es_mode_chart = new Chart(ctx3, {
         type: 'line',
@@ -1334,7 +1456,23 @@
                     });
                     es_mode_chart.update();
 
-                    const sinr = data.sinr;
+                
+    const CHART_OPTS = (title, yLabel, yMin, yMax) => ({
+        type: 'line',
+        data: { labels: Array(60).fill(''), datasets: [] },
+        options: {
+            animation: false, responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: '#ff8c00', font: { size: 9 } } } },
+            scales: {
+                x: { ticks: { color: '#888', font: { size: 8 } }, grid: { color: '#333' } },
+                y: { min: yMin, max: yMax, ticks: { color: '#ff8c00', font: { size: 9 } }, grid: { color: '#333' }, title: { display: true, text: yLabel, color: '#ff8c00', font: { size: 9 } } }
+            }
+        }
+    });
+    const rsrp_chart  = new Chart(ctx7, CHART_OPTS('RSRP', 'dBm', -120, -50));
+    const bler_chart  = new Chart(ctx8, CHART_OPTS('BLER', '0-1', 0, 0.5));
+    const speceff_chart = new Chart(ctx9, CHART_OPTS('SpecEff', 'bits/s/Hz', 0, 8));
+    const sinr = data.sinr;
                     Object.keys(sinr).forEach(ueId => {
                         const intUeId = parseInt(ueId, 10);
                         let dataset = sinr_chart.data.datasets.find(d => d.label === `Ue ${ueId}`);
@@ -1370,6 +1508,59 @@
                     });
 
                     sinr_chart.update();
+
+                    // ── RSRP chart update ───────────────────────────────────
+                    const rsrp = data.rsrp || {};
+                    Object.keys(rsrp).forEach(ueId => {
+                        const intUeId = parseInt(ueId, 10);
+                        const ue = data.ues.find(u => parseInt(u.ue_id, 10) === intUeId);
+                        const cellColor = ue ? (cellColorMap.get(parseInt(ue.L3servingSINR_CellID, 10)) || '#00aaff') : '#00aaff';
+                        let ds = rsrp_chart.data.datasets.find(d => d.label === `UE ${ueId}`);
+                        if (!ds) {
+                            ds = { label: `UE ${ueId}`, data: Array(60).fill(null), borderColor: cellColor, backgroundColor: 'transparent', borderWidth: 1.5, pointRadius: 0, fill: false };
+                            rsrp_chart.data.datasets.push(ds);
+                        }
+                        const v = rsrp[ueId] !== null && rsrp[ueId] !== undefined ? parseFloat(rsrp[ueId]) : null;
+                        ds.data.push(v); ds.data.shift(); ds.borderColor = cellColor;
+                    });
+                    rsrp_chart.update();
+
+                    // ── BLER chart update ────────────────────────────────────
+                    const bler = data.bler || {};
+                    const harq = data.harq || {};
+                    Object.keys(bler).forEach(ueId => {
+                        let ds = bler_chart.data.datasets.find(d => d.label === `BLER UE${ueId}`);
+                        if (!ds) {
+                            ds = { label: `BLER UE${ueId}`, data: Array(60).fill(null), borderColor: '#ff4444', backgroundColor: 'transparent', borderWidth: 1.2, pointRadius: 0, fill: false };
+                            bler_chart.data.datasets.push(ds);
+                        }
+                        const v = bler[ueId] !== null ? parseFloat(bler[ueId]) : null;
+                        ds.data.push(v); ds.data.shift();
+                    });
+                    Object.keys(harq).forEach(ueId => {
+                        let ds = bler_chart.data.datasets.find(d => d.label === `HARQ UE${ueId}`);
+                        if (!ds) {
+                            ds = { label: `HARQ UE${ueId}`, data: Array(60).fill(null), borderColor: '#ffaa00', backgroundColor: 'transparent', borderWidth: 1.2, pointRadius: 0, borderDash: [4,2], fill: false };
+                            bler_chart.data.datasets.push(ds);
+                        }
+                        const v = harq[ueId] !== null ? parseFloat(harq[ueId]) : null;
+                        ds.data.push(v); ds.data.shift();
+                    });
+                    bler_chart.update();
+
+                    // ── Spectral Efficiency chart update ─────────────────────
+                    const spec_eff = data.spec_eff || {};
+                    Object.keys(spec_eff).forEach(ueId => {
+                        let ds = speceff_chart.data.datasets.find(d => d.label === `SE UE${ueId}`);
+                        if (!ds) {
+                            ds = { label: `SE UE${ueId}`, data: Array(60).fill(null), borderColor: '#00ff88', backgroundColor: 'transparent', borderWidth: 1.2, pointRadius: 0, fill: false };
+                            speceff_chart.data.datasets.push(ds);
+                        }
+                        const v = spec_eff[ueId] !== null ? parseFloat(spec_eff[ueId]) : null;
+                        ds.data.push(v); ds.data.shift();
+                    });
+                    speceff_chart.update();
+
 
                     const retx = data.retx;
                     Object.keys(retx).forEach(ueId => {
@@ -1980,6 +2171,205 @@
         `;
                     }).join("");
                 }
+</script>
+
+<script>
+// Toggle any panel by id
+function togglePanel(id) {
+  var p = document.getElementById(id);
+  if (p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+
+// Export KPIs as CSV download
+function exportKPIs() {
+  var a = document.createElement('a');
+  a.href = '/export-kpis';
+  a.download = 'ns_oran_kpis.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+// Launch nearRT-RIC + xApp + log viewer
+function launchAll() {
+  var xtype = document.getElementById('xappTypeSelect').value;
+  var status = document.getElementById('launchStatus');
+  status.textContent = 'Launching...';
+  fetch('/launch-all', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({xapp_type: xtype, use_xterm: true})
+  }).then(r => r.json()).then(d => {
+    var lines = [];
+    for (var k in d.results) {
+      lines.push(k + ': ' + (d.results[k].status || JSON.stringify(d.results[k])));
+    }
+    status.textContent = lines.join('\n');
+    status.style.color = '#7fff7f';
+  }).catch(e => { status.textContent = 'Error: ' + e; status.style.color = '#ff6666'; });
+}
+
+// xApp start / stop
+function xappControl(action) {
+  var xtype = document.getElementById('xappTypeSelect').value;
+  var msg = document.getElementById('xappCtrlMsg');
+  msg.textContent = action + 'ing...';
+  fetch('/xapp-control', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({action: action, xapp_type: xtype})
+  }).then(r => r.json()).then(d => {
+    msg.textContent = JSON.stringify(d);
+    msg.style.color = d.status === 'error' ? '#ff6666' : '#7fff7f';
+    updateXappStatus();
+  });
+}
+
+// Scan scenario parameters
+function scanScenario() {
+  var sel = document.getElementById('scenarioScanSelect').value;
+  var out = document.getElementById('scanResults');
+  if (!sel) { out.textContent = 'Select a scenario first.'; return; }
+  out.textContent = 'Scanning...';
+  fetch('/scan-scenario-params?scenario=' + encodeURIComponent(sel))
+    .then(r => r.json()).then(d => {
+      if (d.error) { out.textContent = d.error; return; }
+      if (!d.params.length) { out.textContent = 'No CommandLine params found.'; return; }
+      out.textContent = d.params.map(p =>
+        p.name + (p.default ? ' [' + p.default + ']' : '') + '\n  ' + p.description
+      ).join('\n\n');
+    });
+}
+
+// Poll status (xApp, FlexRIC)
+function updateXappStatus() {
+  fetch('/xapp-control', {
+    method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({action:'status'})
+  }).then(r=>r.json()).then(d=>{
+    var dot = document.getElementById('xappDot');
+    var lbl = document.getElementById('xappStatusLabel');
+    if (dot && lbl) {
+      dot.style.background = d.status==='running' ? '#00ff88' : '#555';
+      lbl.textContent = d.status + (d.pids ? ' (pid '+d.pids.split('\n')[0]+')' : '');
+    }
+  }).catch(()=>{});
+}
+
+function updateRicStatus() {
+  fetch('/flexric-status').then(r=>r.json()).then(d=>{
+    var dot = document.getElementById('ricDot');
+    var lbl = document.getElementById('ricStatusLabel');
+    var log = document.getElementById('ricLog');
+    if (dot) dot.style.background = d.running ? '#00ff88' : '#555';
+    if (lbl) lbl.textContent = d.running ? 'Running (pid '+d.pid+')' : 'Stopped';
+    if (log)  log.textContent  = d.log_tail || '';
+  }).catch(()=>{});
+}
+
+// Load scenario list once on page load
+function loadScenarioList() {
+  fetch('/scan-scenario-params').then(r=>r.json()).then(d=>{
+    var sel = document.getElementById('scenarioScanSelect');
+    if (!sel) return;
+    (d.scenarios||[]).forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s; o.textContent = s;
+      sel.appendChild(o);
+    });
+  }).catch(()=>{});
+}
+
+
+// ── Use-Case Presets ─────────────────────────────────────────────────────────
+var PRESETS = {
+  handover: {
+    label: "Handover Control",
+    xapp_type: "handover",
+    params: {hoSinrDifference: "3", simTime: "60", N_Ues: "4",
+             N_MmWaveEnbNodes: "2", indicationPeriodicity: "0.5"},
+    highlight: ["rsrp","rsrq","sinr"],
+    dim:       ["spec_eff","harq","bler","ul_thp","dl_thp"]
+  },
+  speceff: {
+    label: "Spectral Efficiency",
+    xapp_type: "monitor",
+    params: {simTime: "100", N_Ues: "2", N_MmWaveEnbNodes: "4",
+             Bandwidth: "100e6", indicationPeriodicity: "1"},
+    highlight: ["bler","spec_eff","harq"],
+    dim:       ["rsrp","rsrq","sinr","ul_thp","dl_thp"]
+  },
+  throughput: {
+    label: "Throughput Analysis",
+    xapp_type: "monitor",
+    params: {simTime: "120", N_Ues: "6", N_MmWaveEnbNodes: "4",
+             CenterFrequency: "28e9", Bandwidth: "200e6"},
+    highlight: ["ul_thp","dl_thp","bler"],
+    dim:       ["rsrp","rsrq","harq","spec_eff"]
+  },
+  custom: {
+    label: "Custom xApp (All KPIs)",
+    xapp_type: "monitor",
+    params: {},
+    highlight: [],
+    dim: []
+  }
+};
+
+function applyPreset(name) {
+  var p = PRESETS[name];
+  if (!p) return;
+
+  // 1. Fill simulation form fields
+  Object.keys(p.params).forEach(function(field) {
+    var el = document.getElementById(field) ||
+             document.querySelector('[name="'+field+'"]') ||
+             document.querySelector('input[id*="'+field+'"]');
+    if (el) el.value = p.params[field];
+  });
+
+  // 2. Set xApp type selector
+  var xsel = document.getElementById('xappTypeSelect');
+  if (xsel) xsel.value = p.xapp_type;
+
+  // 3. Highlight / dim KPI stat boxes
+  var allKpis = ["rsrp","rsrq","rssi","sinr","bler","spec_eff","harq","ul_thp","dl_thp","retx"];
+  allKpis.forEach(function(k) {
+    var els = document.querySelectorAll('[data-kpi="'+k+'"], .kpi-'+k);
+    var isHigh = p.highlight.indexOf(k) >= 0;
+    var isDim  = p.dim.indexOf(k) >= 0;
+    els.forEach(function(el) {
+      el.style.outline = isHigh ? "2px solid #ffcc44" : "none";
+      el.style.opacity = isDim ? "0.35" : "1";
+    });
+  });
+
+  // 4. Badge + scroll sim form into view
+  var badge = document.getElementById('presetBadge');
+  if (badge) {
+    badge.innerHTML = "&#9989; Active: <b style=\"color:#ffcc44;\">" + p.label + "</b>";
+  }
+
+  // 5. Auto-open simulation form so user can review/edit params
+  if (Object.keys(p.params).length > 0) {
+    var formCont = document.getElementById('form-container');
+    if (formCont) {
+      formCont.style.display = 'block';
+      formCont.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  console.log("Preset applied:", name, p.params);
+}
+
+// Auto-poll every 10 s
+document.addEventListener('DOMContentLoaded', function(){
+  loadScenarioList();
+  updateXappStatus();
+  updateRicStatus();
+  setInterval(updateXappStatus, 10000);
+  setInterval(updateRicStatus, 15000);
+});
 </script>
 </body>
 </html>

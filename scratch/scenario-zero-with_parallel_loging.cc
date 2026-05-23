@@ -791,6 +791,13 @@ main(int argc, char *argv[]) {
         dlClient.SetAttribute("MaxPackets", UintegerValue(UINT32_MAX));
         dlClient.SetAttribute("PacketSize", UintegerValue(200)); //defult 1280
         clientApp.Add(dlClient.Install(remoteHost));
+
+        // [P22] UL source: UE -> remoteHost (fills GetUlRxData on eNB PDCP stats)
+        UdpClientHelper ulClient(remoteHostAddr, portUdp);
+        ulClient.SetAttribute("Interval", TimeValue(MicroSeconds(500)));
+        ulClient.SetAttribute("MaxPackets", UintegerValue(UINT32_MAX));
+        ulClient.SetAttribute("PacketSize", UintegerValue(200));
+        clientApp.Add(ulClient.Install(ueNodes.Get(u)));
     }
 
     // Start applications
