@@ -1068,6 +1068,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
       //
       return indicationMessageHelper->CreateIndicationMessage ();
     }
+  return nullptr;  /* [RETFIX] fallback — should not reach here */
 }
 
 }

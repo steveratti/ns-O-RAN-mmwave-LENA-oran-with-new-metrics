@@ -449,6 +449,13 @@ main (int argc, char *argv[])
   // Install mmWave, lte, mc Devices to the nodes
   NetDeviceContainer lteEnbDevs = mmwaveHelper->InstallLteEnbDevice (lteEnbNodes);
   NetDeviceContainer mmWaveEnbDevs = mmwaveHelper->InstallEnbDevice (mmWaveEnbNodes);
+
+  /* [BN-2-SCENARIO-FIX] Connect mmwave PHY trace sources to m_phyStats/m_e2DuCalculator.
+     Without these calls, all KPM MAC/MCS/SINR counters remain permanently zero.
+     EnableUlPhyTrace() wires RxPacketTraceEnbCallback → UpdateTraces → macPdu/macSinr/macMcs maps.
+     EnableDlPhyTrace() wires ReportDlPhyTransmissionCallback → DL TX file + per-device maps. */
+  mmwaveHelper->EnableDlPhyTrace ();
+  mmwaveHelper->EnableUlPhyTrace ();
   NetDeviceContainer mcUeDevs = mmwaveHelper->InstallMcUeDevice (ueNodes);
 
   // Install the IP stack on the UEs

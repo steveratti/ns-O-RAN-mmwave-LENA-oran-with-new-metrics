@@ -33,6 +33,8 @@
  */
 
 #include "mmwave-helper.h"
+#include "ns3/mmwave-enb-net-device.h"
+#include "ns3/node-list.h"
 
 #include <ns3/abort.h>
 #include <ns3/cc-helper.h>
@@ -850,6 +852,16 @@ MmWaveHelper::InstallEnbDevice(NodeContainer c)
         Ptr<NetDevice> device = InstallSingleEnbDevice(node);
         device->SetAddress(Mac64Address::Allocate());
         devices.Add(device);
+    }
+  /* [BN-2-LIB] Auto-connect PHY trace sources the first time any scenario installs
+     mmwave ENBs. Without this, RxPacketTraceEnbCallback is never wired and all KPM
+     MAC/MCS/SINR counters (TB.TotNbrDl, PDSCHMCSDist, RS-SINR bins) stay zero.
+     Guard flag prevents double-registration on repeated InstallEnbDevice calls. */
+  if (!m_phyTraceConnected)
+    {
+      EnableDlPhyTrace ();
+      EnableUlPhyTrace ();
+      m_phyTraceConnected = true;
     }
     return devices;
 }
@@ -3117,6 +3129,20 @@ MmWaveHelper::EnableDlPhyTrace(void)
     Config::ConnectWithoutContextFailSafe(
         "/NodeList/*/DeviceList/*/ComponentCarrierMap/*/MmWaveEnbPhy/ReportDlPhyTransmission",
         MakeBoundCallback(&MmWavePhyTrace::ReportDlPhyTransmissionCallback, m_phyStats));
+
+  /* [BN-2-FIX] Wire m_phyStats into every mmwave ENB device so
+     m_e2DuCalculator receives real PHY events, not a dead object */
+  for (uint32_t n = 0; n < NodeList::GetNNodes(); ++n)
+    {
+      Ptr<Node> node = NodeList::GetNode (n);
+      for (uint32_t d = 0; d < node->GetNDevices(); ++d)
+        {
+          Ptr<MmWaveEnbNetDevice> enbDev =
+            DynamicCast<MmWaveEnbNetDevice> (node->GetDevice (d));
+          if (enbDev)
+            enbDev->SetE2DuCalculator (m_phyStats);
+        }
+    }
 
     // regulare mmWave UE device
     Config::ConnectFailSafe(

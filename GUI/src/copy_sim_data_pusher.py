@@ -64,18 +64,7 @@ def push_data_to_influx(
         'drb_pdcppdunbrdl_qos_ueid(txpdcppdunrrlc)',
         'tot_pdcpsdunbrdl_ueid(txdlpackets)',
         'drb.pdcpsdubitratedl.ueid(pdcpthroughput)',
-        'drb.pdcpsduvolumedl_filter.ueid(txbytes)',
-        'l3.rsrp.ueid',
-        'nr.rsrp.ueid',
-        'nr.rsrq.ueid',
-        'nr.rssi.ueid',
-        'drb.blercomposite.ueid',
-        'drb.speceffdl.ueid',
-        'drb.speceffdi.ueid',
-        'drb.harqerratedl.ueid',
-        'drb.harqerrratedi.ueid',
-        'drb.uethpul.ueid',
-        'drb.uethpdl.ueid'
+        'drb.pdcpsduvolumedl_filter.ueid(txbytes)'
     }
 
     cell_fields = {

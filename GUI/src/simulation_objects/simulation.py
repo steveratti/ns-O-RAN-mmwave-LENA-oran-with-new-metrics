@@ -99,18 +99,7 @@ class Simulation:
                     f'ue_{ue_id}_l3 neigh id ',
                     8,
                     '(cellid)'),
-                DRB_Estab_Succ_5QI=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.estabsucc.5qi.ueid'),
-                NR_RSRP=self.get_last_value_from_measurement(f'ue_{ue_id}_l3.rsrp.ueid')
-                    or self.get_last_value_from_measurement(f'ue_{ue_id}_nr.rsrp.ueid'),
-                NR_RSRQ=self.get_last_value_from_measurement(f'ue_{ue_id}_nr.rsrq.ueid'),
-                NR_RSSI=self.get_last_value_from_measurement(f'ue_{ue_id}_nr.rssi.ueid'),
-                BLER=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.blercomposite.ueid'),
-                SpecEffDl=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.speceffdl.ueid')
-                    or self.get_last_value_from_measurement(f'ue_{ue_id}_drb.speceffdi.ueid'),
-                HarqErrRateDl=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.harqerratedl.ueid')
-                    or self.get_last_value_from_measurement(f'ue_{ue_id}_drb.harqerrratedi.ueid'),
-                UEThpUl=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.uethpul.ueid'),
-                UEThpDl=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.uethpdl.ueid')
+                DRB_Estab_Succ_5QI=self.get_last_value_from_measurement(f'ue_{ue_id}_drb.estabsucc.5qi.ueid')
             )
             ues.append(ue)
         for cell_id in range(1, number_of_cells + 1):

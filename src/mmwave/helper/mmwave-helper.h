@@ -459,6 +459,7 @@ class MmWaveHelper : public Object
 
 
     Ptr<MmWavePhyTrace> m_phyStats;
+  bool m_phyTraceConnected {false}; /* [BN-2-LIB] one-shot guard */
     Ptr<MmWaveMacTrace> m_enbStats;
 
     ObjectFactory m_lteUeAntennaModelFactory;  /// Factory of antenna object for Lte UE.

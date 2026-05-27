@@ -376,7 +376,7 @@ static ns3::GlobalValue mmWave_nodes ("N_MmWaveEnbNodes", "Number of mmWaveNodes
 //                                       ns3::MakeUintegerChecker<uint8_t> ());
 
 static ns3::GlobalValue ue_s ("N_Ues", "Number of User Equipments",
-                                      ns3::UintegerValue (3),
+                                      ns3::UintegerValue (5),
                                       ns3::MakeUintegerChecker<uint32_t> ());
 
 static ns3::GlobalValue center_freq ("CenterFrequency", "Center Frequency Value",
@@ -709,6 +709,12 @@ main(int argc, char *argv[]) {
     // Install mmWave, lte, mc Devices to the nodesnumAntennasMmWave
     NetDeviceContainer lteEnbDevs = mmwaveHelper->InstallLteEnbDevice(lteEnbNodes);
     NetDeviceContainer mmWaveEnbDevs = mmwaveHelper->InstallEnbDevice(mmWaveEnbNodes);
+
+  /* [BN-2-SCENARIO-FIX] Connect mmwave PHY trace sources to m_phyStats/m_e2DuCalculator.
+     Without these calls RxPacketTraceEnbCallback is never wired and all KPM
+     MAC/MCS/SINR counters (TB.TotNbrDl, PDSCHMCSDist, RS-SINR bins) stay zero. */
+  mmwaveHelper->EnableDlPhyTrace ();
+  mmwaveHelper->EnableUlPhyTrace ();
     NetDeviceContainer mcUeDevs = mmwaveHelper->InstallMcUeDevice(ueNodes);
 
     // Install the IP stack on the UEs

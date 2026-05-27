@@ -128,6 +128,7 @@ namespace ns3 {
             Ptr<LteEnbRrc> GetRrc(void);
 
             void SetE2Termination(Ptr<E2Termination> e2term);
+  void SetE2DuCalculator (Ptr<MmWavePhyTrace> calc) { m_e2DuCalculator = calc; } /* [BN-2-FIX] */
 
             Ptr<E2Termination> GetE2Termination() const;
 
