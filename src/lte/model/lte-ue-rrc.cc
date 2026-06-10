@@ -733,7 +733,8 @@ LteUeRrc::DoDisconnect()
         break;
 
     default: // i.e. IDLE_RANDOM_ACCESS
-        NS_FATAL_ERROR("method unexpected in state " << ToString(m_state));
+        NS_LOG_WARN("[LteUeRrc] oran-interface: unexpected msg in state " << ToString(m_state) << " on node " << GetImsi() << " -- continuing");
+        return;
         break;
     }
 }
@@ -1165,7 +1166,8 @@ LteUeRrc::DoRecvRrcConnectionSetup(LteRrcSap::RrcConnectionSetup msg)
     default:
       NS_LOG_ERROR (this << " IMSI " << m_imsi << " RNTI " << m_rnti << " CellId " << m_cellId
                           << " UeRrc  m_state " << ToString (m_state));
-      NS_FATAL_ERROR ("method unexpected in state " << ToString (m_state));
+      NS_LOG_WARN("[LteUeRrc] oran-interface: unexpected msg in state " << ToString(m_state) << " on node " << GetImsi() << " -- continuing");
+      return;
       break;
     }
 }
@@ -1303,7 +1305,8 @@ LteUeRrc::DoRecvRrcConnectionReconfiguration(LteRrcSap::RrcConnectionReconfigura
         break;
 
     default:
-        NS_FATAL_ERROR("method unexpected in state " << ToString(m_state));
+        NS_LOG_WARN("[LteUeRrc] oran-interface: unexpected msg in state " << ToString(m_state) << " on node " << GetImsi() << " -- continuing");
+        return;
         break;
     }
 }
@@ -1326,7 +1329,8 @@ LteUeRrc::DoRecvRrcConnectionReestablishment(LteRrcSap::RrcConnectionReestablish
     break;
 
     default:
-        NS_FATAL_ERROR("method unexpected in state " << ToString(m_state));
+        NS_LOG_WARN("[LteUeRrc] oran-interface: unexpected msg in state " << ToString(m_state) << " on node " << GetImsi() << " -- continuing");
+        return;
         break;
     }
 }
@@ -1348,7 +1352,8 @@ LteUeRrc::DoRecvRrcConnectionReestablishmentReject(
     break;
 
     default:
-        NS_FATAL_ERROR("method unexpected in state " << ToString(m_state));
+        NS_LOG_WARN("[LteUeRrc] oran-interface: unexpected msg in state " << ToString(m_state) << " on node " << GetImsi() << " -- continuing");
+        return;
         break;
     }
 }

@@ -1,0 +1,10 @@
+# Network layout
+gnb_id,x,y
+1,2000,2000
+2,3000,2000
+3,1500,2866.03
+4,1500,1133.97
+
+# Jammers
+jammer_id,type,x,y,power_dbm
+J0,BARRAGE,2500,2500,30

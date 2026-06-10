@@ -534,6 +534,20 @@ MmWavePhyTrace::GetLastResetTime (uint16_t rnti, uint16_t cellId)
   return ret;
 }
 
+std::vector<uint16_t>
+MmWavePhyTrace::GetActiveRntis (uint16_t cellId)
+{
+  std::vector<uint16_t> activeRntis;
+  for (const auto& pair : m_macPduUeSpecific)
+  {
+    if (pair.first.second == cellId)
+    {
+      activeRntis.push_back(pair.first.first);
+    }
+  }
+  return activeRntis;
+}
+
 uint32_t 
 MmWavePhyTrace::GetMacPduUeSpecific (uint16_t rnti, uint16_t cellId)
 {

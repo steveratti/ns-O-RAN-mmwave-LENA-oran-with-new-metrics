@@ -89,7 +89,7 @@ if(${NS3_STATIC})
   endif()
 
   target_link_libraries(
-    ${lib-ns3-static} ${STATIC_LINK_FLAGS} ${LIB_AS_NEEDED_PRE_STATIC}
+    ${lib-ns3-static} PRIVATE ${STATIC_LINK_FLAGS} ${LIB_AS_NEEDED_PRE_STATIC}
     ${ns3-external-static-libs} ${LIB_AS_NEEDED_POST_STATIC}
   )
   if(${NS3_CLANG_TIMETRACE})
@@ -111,7 +111,7 @@ if(${NS3_MONOLIB})
                ${CMAKE_LIBRARY_OUTPUT_DIRECTORY} # set output directory for DLLs
   )
   target_link_libraries(
-    ${lib-ns3-monolib} ${LIB_AS_NEEDED_PRE} ${ns3-external-libs}
+    ${lib-ns3-monolib} PRIVATE ${LIB_AS_NEEDED_PRE} ${ns3-external-libs}
     ${LIB_AS_NEEDED_POST}
   )
   if(${NS3_CLANG_TIMETRACE})

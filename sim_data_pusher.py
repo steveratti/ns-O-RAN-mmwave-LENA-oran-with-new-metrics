@@ -248,7 +248,7 @@ def push_data_to_influx(
                                                                                                'l3 neigh sinr 5', 'l3 neigh sinr 6', 'l3 neigh sinr 7', 'l3 neigh sinr 8'):
                         if value == '':
                             value = -999
-                    measurement = f"ue_{int(fields[1])}_{headers[i]}"
+                    measurement = f"ue_{int(fields[headers.index(id_column)])}_{headers[i]}"
                     influx_point = {
                         "measurement": measurement,
                         "fields": {
@@ -266,7 +266,7 @@ def push_data_to_influx(
                     }
                     influx_points.append(influx_point)
                 elif headers[i] in cell_fields and headers[i] in ue_fields:
-                    measurement = f"ue_{int(fields[1])}_{headers[i]}"
+                    measurement = f"ue_{int(fields[headers.index(id_column)])}_{headers[i]}"
                     influx_point = {
                         "measurement": measurement,
                         "fields": {
@@ -324,6 +324,8 @@ def main():
 
         for file_path in files_to_process:
             if os.path.exists(file_path):
+                if "ues.txt" in file_path: continue
+                
                 if file_path in core_files:
                     push_count_to_influx(
                     file_path,

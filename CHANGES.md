@@ -3,6 +3,15 @@ ns-3: API and model change history
 
 ns-3 is an evolving system and there will be API or behavioral changes from time to time. Users who try to use scripts or models across versions of ns-3 may encounter problems at compile time, run time, or may see the simulation output change.
 
+Changes from ns-3-ORAN-flexric (NSA Handover & KPM Fixes)
+-------------------------------------------------------
+
+### Changed behavior
+
+* (lte) In Non-Standalone (NSA) mode, the LTE RRC (`LteEnbRrc`) now correctly preserves the associated mmWave SCell ID during initial connection reconfiguration. A logic guard in `UeManager` prevents the MeNB ID from overwriting the established mmWave cell association, ensuring consistent serving cell reporting.
+* (oran) The LTE eNB agent now actively processes E2SM-RC Format 1 Control Requests for connected mode mobility. This allows the RIC to trigger RRC handovers via the MeNB in EN-DC scenarios using `PerformE2RCHO`.
+* (oran) The mmWave agent `MmWaveEnbNetDevice` now supports standard KPM Action Definition Formats 1 and 3, enabling unconditional periodic reporting to the RIC.
+
 We have adopted the development policy that we are going to try to ease the impact of these changes on users by documenting these changes in a single place (this file), and not by providing a temporary or permanent backward-compatibility software layer.
 
 A related file is the [RELEASE_NOTES.md](RELEASE_NOTES.md) file in the top level directory. This file complements [RELEASE_NOTES.md](RELEASE_NOTES.md) by focusing on API and behavioral changes that users upgrading from one release to the next may encounter. [RELEASE_NOTES.md](RELEASE_NOTES.md) attempts to comprehensively list all of the changes that were made. There is generally some overlap in the information contained in [RELEASE_NOTES.md](RELEASE_NOTES.md) and this file.

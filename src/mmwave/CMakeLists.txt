@@ -149,14 +149,19 @@ build_lib(
   SOURCE_FILES ${source_files}
   HEADER_FILES ${header_files}
   LIBRARIES_TO_LINK
-    ${libcore}
-    ${libnetwork}
-    ${libspectrum}
-    ${libvirtual-net-device}
-    ${libpoint-to-point}
-    ${libapplications}
-    ${libinternet}
-    ${liblte}
-    ${libpropagation}
-  TEST_SOURCES ${test_sources}
+ ${libcore}
+ ${libnetwork}
+ ${libspectrum}
+ ${libvirtual-net-device}
+ ${libpoint-to-point}
+ ${libapplications}
+ ${libinternet}
+ ${liblte}
+ ${libpropagation}
+ ${libenergy}
+ TEST_SOURCES ${test_sources}
 )
+# [cycle-fix-v6-start]
+set_target_properties(libmmwave-obj PROPERTIES LINK_LIBRARIES "" INTERFACE_LINK_LIBRARIES "")
+# [cycle-fix-v6-end]
+

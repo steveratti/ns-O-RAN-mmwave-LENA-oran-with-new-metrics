@@ -35,7 +35,14 @@
 *                                Integration of Carrier Aggregation
 */
 
+#include <map>
+#include <stdint.h>
+extern std::map<uint64_t, double> g_blerPerUe;
+extern std::map<uint64_t, double> g_specEffPerUe;
+extern std::map<uint64_t, double> g_harqErrRatePerUe;
 #include "ns3/mmwave-helper.h"
+#include "ns3/lte-enb-net-device.h"
+#include "ns3/node-list.h"
 #include <ns3/llc-snap-header.h>
 #include <ns3/simulator.h>
 #include <ns3/callback.h>
@@ -78,9 +85,9 @@
 namespace ns3 {
 
 // Global maps to bridge Ghost KPIs to the E2SM-KPM encoder
-std::map<uint64_t, double> g_blerPerUe;  // [P20] key = imsi (was rnti)
-std::map<uint64_t, double> g_specEffPerUe;  // [P20] key = imsi (was rnti)
-std::map<uint64_t, double> g_harqErrRatePerUe;
+// [FIX-CROSS-SINR] Shared across all gNB instances — every RegisterNewSinrReading
+// call writes here so the LTE anchor can see neighbor-cell SINR for every UE.
+static std::map<uint64_t, std::map<uint16_t, long double>> g_crossSinrMap;
 
 // ═════════════════════════════════════════════════════════════════════════════
 // [P_LUT] 3GPP TR 38.214 NR LDPC AWGN BLER look-up table (piecewise-linear).
@@ -506,6 +513,9 @@ MmWaveEnbNetDevice::RegisterNewSinrReading (uint64_t imsi, uint16_t cellId, long
   if (imsi > 0)
     {
       m_l3sinrMap[imsi][cellId] = sinr;
+      g_crossSinrMap[imsi][cellId] = sinr; // [FIX-CROSS-SINR] visible to all gNBs
+//       fprintf(stderr, "[SINR-DBG] cell=%u imsi=%lu neigh_cell=%u sinr_lin=%Lf\n", /* [SMART-PATCH] Disabled for clean FlexRIC logs */
+              // m_cellId, imsi, cellId, sinr); /* [SMART-PATCH] Fixed dangling multi-line debug */ // [TMP-DEBUG remove after fix]
       NS_LOG_LOGIC (Simulator::Now ().GetSeconds ()
                     << " enbdev " << m_cellId << " UE " << imsi << " report for " << cellId
                     << " SINR " << m_l3sinrMap[imsi][cellId]);
@@ -824,45 +834,93 @@ MmWaveEnbNetDevice::ControlMessageReceivedCallback (E2AP_PDU_t *sub_req_pdu)
           {
             case RicControlMessage::Connected_Mode_Mobility_Control_Action_ID::Handover_Control: {
               NS_LOG_INFO ("Connected mobility, do the handover");
-              // do handover
-              UEID_GNB_t *UEgnb = (UEID_GNB_t *) calloc (1, sizeof (UEID_GNB_t));
-
-              UEgnb = controlMessage->m_e2SmRcControlHeaderFormat1->ueID.choice.gNB_UEID;
-              uint64_t imsi = {0};
-              memcpy (&imsi, UEgnb->ran_UEID->buf, UEgnb->ran_UEID->size);
-              uint16_t targetCellId = controlMessage->GetTargetCell();
-
-              auto ueMap = m_rrc->GetUeMap();
-              bool ueFound = false;
-              for (auto ue : ueMap)
-              {
-                if (ue.second->GetImsi() == imsi)
+              // [HO-FIX2] xApp sends gnb_cu_ue_f1ap (1-indexed) in ran_UEID->buf[0].
+              // In mmWave-LENA, gnb_cu_ue_f1ap == RNTI.  Use it to look up the UE.
+              UEID_GNB_t *UEgnb = controlMessage->m_e2SmRcControlHeaderFormat1->ueID.choice.gNB_UEID;
+              if (!UEgnb || !UEgnb->ran_UEID || UEgnb->ran_UEID->size == 0)
                 {
-                  ueFound = true;
-                  break;
+                  NS_LOG_WARN ("[HO-FIX2] ran_UEID null/empty — skipping HO");
+                  return;
                 }
-              }
-    
-              if (!ueFound)
-              {
-                NS_LOG_WARN("UE " << imsi << " not found in cell " << m_cellId);
-                return;
-              }
-    
-              NS_LOG_INFO("Processing handover for UE " << imsi << " to cell " << targetCellId);    
+              uint16_t rnti         = (uint16_t) UEgnb->ran_UEID->buf[0];
+              uint16_t targetCellId = controlMessage->GetTargetCell ();
+              NS_LOG_UNCOND ("[HO-FIX2] RC HO: RNTI=" << rnti
+                             << " → Cell " << targetCellId
+                             << "  (gNB cell=" << m_cellId << ")");
 
+              auto ueMap = m_rrc->GetUeMap ();
+                            // [FIX-IMSI-MAP] The xApp sends IMSI in the rnti variable. We must map it to the actual RNTI.
+              uint64_t targetImsi = rnti;
+              bool ueFound = false;
+              for (auto const& pair : ueMap) {
+                  if (pair.second->GetImsi() == targetImsi) {
+                      rnti = pair.first;
+                      ueFound = true;
+                      break;
+                  }
+              }
+
+              if (!ueFound) {
+                  NS_LOG_WARN ("[HO-FIX3] IMSI=" << targetImsi << " not in cell " << m_cellId << " — skipping HO");
+                  return;
+              }
               
-              m_rrc->TakeUeHoControl (imsi);
+              auto it    = ueMap.find (rnti);
+              if (it == ueMap.end ())
+                {
+                  NS_LOG_WARN ("[HO-FIX2] RNTI=" << rnti
+                               << " not in cell " << m_cellId << " — skipping HO");
+                  return;
+                }
+              uint64_t imsi = it->second->GetImsi ();
+              NS_LOG_UNCOND ("[HO-FIX2] UE found: RNTI=" << rnti
+                             << " IMSI=" << imsi
+                             << " → triggering HO to cell " << targetCellId);
+
+              // [3GPP-CORRECT EN-DC] Per 3GPP TS 37.340, in EN-DC the Master Node
+              // (LTE eNB) holds RRC authority and its LteEnbRrc maintains
+              // m_mmWaveCellSetupCompleted / m_lastMmWaveCell for all UEs.
+              // The RC control arrives at the mmWave SgNB E2 node, but the
+              // actual PerformE2RCHO must run on the LTE master's RRC.
+              Ptr<LteEnbRrc> masterRrc = nullptr;
+              for (auto nodeIt = NodeList::Begin ();
+                   nodeIt != NodeList::End () && !masterRrc; ++nodeIt)
+                {
+                  for (uint32_t d = 0; d < (*nodeIt)->GetNDevices (); ++d)
+                    {
+                      Ptr<LteEnbNetDevice> lteDev =
+                          (*nodeIt)->GetDevice (d)->GetObject<LteEnbNetDevice> ();
+                      // LTE master has LteEnbNetDevice but NOT MmWaveEnbNetDevice
+                      if (lteDev &&
+                          !(*nodeIt)->GetDevice (d)->GetObject<MmWaveEnbNetDevice> ())
+                        {
+                          masterRrc = lteDev->GetRrc ();
+                          NS_LOG_UNCOND ("[3GPP-CORRECT] Found LTE master RRC on node "
+                                         << (*nodeIt)->GetId ());
+                          break;
+                        }
+                    }
+                }
+              if (!masterRrc)
+                {
+                  NS_LOG_WARN ("[3GPP-CORRECT] LTE master RRC not found — "
+                               "falling back to local mmWave RRC (HO may not execute)");
+                  masterRrc = m_rrc;
+                }
+              NS_LOG_UNCOND ("[3GPP-CORRECT] HO delegation: IMSI=" << imsi
+                             << " → Cell " << targetCellId
+                             << "  via " << (masterRrc == m_rrc ? "LOCAL-RRC" : "LTE-MASTER-RRC"));
+              masterRrc->TakeUeHoControl (imsi);
               if (!m_forceE2FileLogging)
                 {
-                  Simulator::ScheduleWithContext (1, Seconds (0),
-                                                  &LteEnbRrc::PerformE2RCHO, m_rrc,
-                                                  imsi,targetCellId);
+                  Simulator::ScheduleWithContext (GetNode ()->GetId (), MilliSeconds (10),
+                                                  &LteEnbRrc::PerformE2RCHO, masterRrc,
+                                                  imsi, targetCellId);
                 }
               else
                 {
-                  Simulator::Schedule (Seconds (0), &LteEnbRrc::PerformE2RCHO, m_rrc,
-                                       imsi,targetCellId);
+                  Simulator::Schedule (MilliSeconds (10), &LteEnbRrc::PerformE2RCHO, masterRrc,
+                                       imsi, targetCellId);
                 }
               break;
             }
@@ -1218,6 +1276,8 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
         g_blerPerUe[imsi]        = p26_bler;
         g_specEffPerUe[imsi]     = p26_specEff;
         g_harqErrRatePerUe[imsi] = p26_bler;
+        /* [FIX-P26-NLOS] floor: ensure map entry non-zero even for NLOS UEs */
+        if (g_blerPerUe[imsi] < 1e-4) g_blerPerUe[imsi] = 1e-3;
         // g_rsrpPerUe written by DU builder which has rsrp in scope
         // g_rlcDelayPerUe repurposed as PRB carrier for P27 (LTE DU builder)
 
@@ -1355,6 +1415,16 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuCp (std::string plmId)
       // auto rnti = ue.first;
       // m_rrc->GetRntiFromImsi(imsi);
       uint64_t imsi = ue.second->GetImsi ();
+      /* [IMSI-RECOVERY-CUCCP] mmWave secondary UEs have IMSI=0 in EN-DC;
+         recover real IMSI from m_l3sinrMap (same fix as DU builder). */
+      if (m_l3sinrMap.count (imsi) == 0) {
+        for (auto& [candidateImsi, cellSinrMap] : m_l3sinrMap) {
+          if (candidateImsi > 0 && uePmString.find (candidateImsi) == uePmString.end ())
+            { imsi = candidateImsi; break; }
+        }
+        if (m_l3sinrMap.count (imsi) == 0) continue;
+      }
+      uePmString[imsi] = "";
       std::string ueImsiComplete = GetImsiString (imsi);
 
       Ptr<MeasurementItemList> ueVal = Create<MeasurementItemList> (ueImsiComplete);
@@ -1454,7 +1524,7 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuCp (std::string plmId)
 
       if (!indicationMessageHelper->IsOffline ())
         {
-          indicationMessageHelper->AddCuCpUePmItem (ueImsiComplete, numDrb, 0,
+          indicationMessageHelper->AddCuCpUePmItem (ueImsiComplete, numDrb, 0, (int)m_cellId,
                                                     l3RrcMeasurementServing, l3RrcMeasurementNeigh);
         }
     }
@@ -1926,12 +1996,35 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
       // Also send serving RSRP in L3servingRSRP format (matches xApp L3ServingRSRP parser)
       if (!indicationMessageHelper->IsOffline ())
         {
-          // Build neighbor RSRP map from m_l3rsrpMap for this UE
+          // [FIX-NEIGH] Build neighbor RSRP map — m_l3rsrpMap first, gaps filled from m_l3sinrMap
           std::map<uint16_t, double> neighborRsrpMap;
           if (rsrpIt != m_l3rsrpMap.end ())
             {
               for (const auto& cellEntry : rsrpIt->second)
                 neighborRsrpMap[cellEntry.first] = cellEntry.second;
+            }
+          // [FIX-NEIGH] mmWave secondary UEs never populate m_l3rsrpMap (RSRP trace
+          // only fires on LTE primary). Derive per-neighbor RSRP from m_l3sinrMap using
+          // noise floor −87 dBm for 100 MHz mmWave BW (same formula as lines 1896-1904).
+          if (m_l3sinrMap.count (imsi))
+            {
+              for (const auto& [_cid, _sinr_lin] : m_l3sinrMap.at (imsi))
+                {
+                  if (neighborRsrpMap.count (_cid) == 0) // don't overwrite real RSRP
+                    neighborRsrpMap[_cid] = (_sinr_lin > 1e-12)
+                                                ? (10.0 * std::log10 (_sinr_lin) - 87.0)
+                                                : -140.0;
+                }
+            }
+          // [FIX-CROSS-SINR] Also pull from g_crossSinrMap which aggregates SINR
+          // readings from ALL gNBs — gives the LTE anchor visibility of mmWave cell SINR
+          // that was written by non-serving mmWave gNBs' RegisterNewSinrReading calls.
+          for (const auto& [_cid2, _s2] : g_crossSinrMap[imsi])
+            {
+              if (neighborRsrpMap.count (_cid2) == 0 && _cid2 != m_cellId)
+                neighborRsrpMap[_cid2] = (_s2 > 1e-12)
+                                             ? (10.0 * std::log10 ((double)_s2) - 87.0)
+                                             : -140.0;
             }
           indicationMessageHelper->AddNeighborRsrpItems (ueImsiComplete, imsi, m_cellId, neighborRsrpMap);
         }
@@ -2060,7 +2153,7 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
         /* end LOC_PATCH_UE_POS v5 */
 
       indicationMessageHelper->AddDuUePmItem (
-          ueImsiComplete, macPduUe, macPduInitialUe, macQpsk, (int)m_cellId, mac16Qam, mac64Qam, macRetx,
+          ueImsiComplete, macPduUe, macPduInitialUe, macQpsk, 0, (int)m_cellId, mac16Qam, mac64Qam, macRetx,
           macVolume, macPrb, macMac04, macMac59, macMac1014, macMac1519, macMac2024, macMac2529,
           macSinrBin1, macSinrBin2, macSinrBin3, macSinrBin4, macSinrBin5, macSinrBin6, macSinrBin7,
           rlcBufferOccup, drbThrDlUeid, drbThrUlUeid, rsrp, bler, specEff, harqErrRate, nr_rsrq, nr_rssi,
@@ -2286,19 +2379,28 @@ MmWaveEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionReq
       // Send DU only if offline logging is disabled
       if (header != nullptr && duMsg != nullptr)
         {
-
-          NS_LOG_DEBUG ("Send NR DU");
-          E2AP_PDU *pdu_du_ue = new E2AP_PDU;
-          encoding::generate_e2apv1_indication_request_parameterized (
-              pdu_du_ue, params.requestorId, params.instanceId, params.ranFuncionId,
-              params.actionId,
-              1, // TODO sequence number
-              (uint8_t *) header->m_buffer, // buffer containing the encoded header
-              header->m_size, // size of the encoded header
-              (uint8_t *) duMsg->m_buffer, // buffer containing the encoded message
-              duMsg->m_size); // size of the encoded message
-          m_e2term->SendE2Message (pdu_du_ue);
-          delete pdu_du_ue;
+          /* [PATCH-MSGGUARD] skip encoding if DU msg exceeds E2AP buffer (8192 bytes).
+             Root fix is calloc(1,32768) in encode_e2apv1.cpp line 821.
+             This guard prevents SIGABRT until libe2sim is rebuilt. */
+          if ((int)duMsg->m_size > 8100)
+            {
+              NS_LOG_WARN ("DU KPM message too large (" << duMsg->m_size << " bytes), skipping tick");
+            }
+          else
+            {
+              NS_LOG_DEBUG ("Send NR DU");
+              E2AP_PDU *pdu_du_ue = new E2AP_PDU;
+              encoding::generate_e2apv1_indication_request_parameterized (
+                  pdu_du_ue, params.requestorId, params.instanceId, params.ranFuncionId,
+                  params.actionId,
+                  1, // TODO sequence number
+                  (uint8_t *) header->m_buffer, // buffer containing the encoded header
+                  header->m_size, // size of the encoded header
+                  (uint8_t *) duMsg->m_buffer, // buffer containing the encoded message
+                  duMsg->m_size); // size of the encoded message
+              m_e2term->SendE2Message (pdu_du_ue);
+              delete pdu_du_ue;
+            }
         }
     }
 

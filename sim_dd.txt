@@ -1,0 +1,162 @@
+Consolidate compiler generated dependencies of target liboran-interface-obj
+bufferSize 10 OutageThreshold -5 HandoverMode NoAuto e2TermIp 127.0.0.1 enableE2FileLogging false E2 Function ID 2
+e2lteEnabled true e2nrEnabled true e2du true e2cuCp true e2cuUp true controlFilename  indicationPeriodicity 0.1
+Simulation time is 1000 seconds 
+Total energy consumption for mmWave cell 2: 0J at time 0, diff from last measurement is: 0J
+Total energy consumption for mmWave cell 3: 0J at time 0, diff from last measurement is: 0J
+Total energy consumption for mmWave cell 4: 0J at time 0, diff from last measurement is: 0J
+Total energy consumption for mmWave cell 5: 0J at time 0, diff from last measurement is: 0J
+Position of UE with IMSI 1 is 2901.96:1778.33:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 2 is 2447.61:1590.6:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 3 is 1761.38:2398.26:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 4 is 1906.67:1060.93:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 5 is 1425.14:2745.7:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 6 is 2243.7:1917.07:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 7 is 1411.42:2110.27:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 8 is 2571.23:2362.74:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 9 is 2506.53:1348:0 at time 0, UE connected to Cell: 1
+Position of UE with IMSI 10 is 1240.89:1991.03:0 at time 0, UE connected to Cell: 1
+Total energy consumption for mmWave cell 2: 68.0387J at time 0.1, diff from last measurement is: 68.0387J
+Total energy consumption for mmWave cell 3: 67.8321J at time 0.1, diff from last measurement is: 67.8321J
+Total energy consumption for mmWave cell 4: 68.0387J at time 0.1, diff from last measurement is: 68.0387J
+Total energy consumption for mmWave cell 5: 68.0387J at time 0.1, diff from last measurement is: 68.0387J
+Position of UE with IMSI 1 is 2901.66:1778.21:0 at time 0.1, UE connected to Cell: 3
+Position of UE with IMSI 2 is 2447.69:1590.79:0 at time 0.1, UE connected to Cell: 1
+Position of UE with IMSI 3 is 1761.58:2398.09:0 at time 0.1, UE connected to Cell: 2
+Position of UE with IMSI 4 is 1906.39:1060.71:0 at time 0.1, UE connected to Cell: 5
+Position of UE with IMSI 5 is 1425.35:2745.87:0 at time 0.1, UE connected to Cell: 4
+Position of UE with IMSI 6 is 2243.98:1917.05:0 at time 0.1, UE connected to Cell: 2
+Position of UE with IMSI 7 is 1411.62:2110.57:0 at time 0.1, UE connected to Cell: 1
+Position of UE with IMSI 8 is 2571.19:2362.95:0 at time 0.1, UE connected to Cell: 1
+Position of UE with IMSI 9 is 2506.79:1347.85:0 at time 0.1, UE connected to Cell: 1
+Position of UE with IMSI 10 is 1240.55:1990.88:0 at time 0.1, UE connected to Cell: 1
+[INFO ] %%about to register e2sm func desc for 2
+
+[INFO ] %%about to register callback for subscription for func_id 2
+[INFO ] %%about to register e2sm func desc for 3
+
+[INFO ] %%about to register callback for e2sm for func_id 3
+[INFO ] %%about to register callback function for e2sm for cb_id 1
+iam here iam in for [INFO ] %%about to register e2sm func desc for 2
+
+[INFO ] %%about to register callback for subscription for func_id 2
+[INFO ] %%about to register e2sm func desc for 3
+
+[INFO ] %%about to register callback for e2sm for func_id 3
+[INFO ] %%about to register callback function for e2sm for cb_id 1
+iam here iam in for [INFO ] %%about to register e2sm func desc for 2
+
+[INFO ] %%about to register callback for subscription for func_id 2
+[INFO ] %%about to register e2sm func desc for 3
+
+[INFO ] %%about to register callback for e2sm for func_id 3
+[INFO ] %%about to register callback function for e2sm for cb_id 1
+iam here iam in for [INFO ] %%about to register e2sm func desc for 2
+
+[INFO ] %%about to register callback for subscription for func_id 2
+[INFO ] %%about to register e2sm func desc for 3
+
+[INFO ] %%about to register callback for e2sm for func_id 3
+[INFO ] %%about to register callback function for e2sm for cb_id 1
+iam here iam in for [INFO ] %%about to register e2sm func desc for 2
+
+[INFO ] %%about to register callback for subscription for func_id 2
+[INFO ] %%about to register e2sm func desc for 3
+
+[INFO ] %%about to register callback for e2sm for func_id 3
+[INFO ] %%about to register callback function for e2sm for cb_id 1
+[UNCON] Start E2 Agent (E2 Simulator)
+[UNCON] Current Log level is 2
+[INFO ] [SCTP] Binding client socket with source port 38471
+[INFO ] [SCTP] Connecting to server at 127.0.0.1:36421 ...
+[INFO ] [SCTP] Connection established
+[INFO ] About to register a function
+[INFO ] About to register a function
+[INFO ] [SCTP] Sent E2-SETUP-REQUEST
+[INFO ] [E2AP] Received SETUP-RESPONSE-SUCCESS
+[UNCON] Start E2 Agent (E2 Simulator)
+[UNCON] Current Log level is 2
+[INFO ] [SCTP] Binding client socket with source port 38472
+[INFO ] [SCTP] Connecting to server at 127.0.0.1:36421 ...
+[INFO ] [SCTP] Connection established
+[INFO ] About to register a function
+[INFO ] About to register a function
+[INFO ] [SCTP] Sent E2-SETUP-REQUEST
+[INFO ] [E2AP] Received SETUP-RESPONSE-SUCCESS
+[UNCON] Start E2 Agent (E2 Simulator)
+[UNCON] Current Log level is 2
+[INFO ] [SCTP] Binding client socket with source port 38473
+[INFO ] [SCTP] Connecting to server at 127.0.0.1:36421 ...
+[INFO ] [SCTP] Connection established
+[INFO ] About to register a function
+[INFO ] About to register a function
+[INFO ] [SCTP] Sent E2-SETUP-REQUEST
+[INFO ] [E2AP] Received SETUP-RESPONSE-SUCCESS
+[UNCON] Start E2 Agent (E2 Simulator)
+[UNCON] Current Log level is 2
+[INFO ] [SCTP] Binding client socket with source port 38474
+[INFO ] [SCTP] Connecting to server at 127.0.0.1:36421 ...
+[INFO ] [SCTP] Connection established
+[INFO ] About to register a function
+[INFO ] About to register a function
+[INFO ] [SCTP] Sent E2-SETUP-REQUEST
+[INFO ] [E2AP] Received SETUP-RESPONSE-SUCCESS
+[UNCON] Start E2 Agent (E2 Simulator)
+[UNCON] Current Log level is 2
+[INFO ] [SCTP] Binding client socket with source port 38475
+[INFO ] [SCTP] Connecting to server at 127.0.0.1:36421 ...
+[INFO ] [SCTP] Connection established
+[INFO ] About to register a function
+[INFO ] About to register a function
+[INFO ] [SCTP] Sent E2-SETUP-REQUEST
+[INFO ] [E2AP] Received SETUP-RESPONSE-SUCCESS
+[INFO ] [E2AP] Received RIC-SUBSCRIPTION-REQUEST
+[INFO ] %%we are getting the subscription callback for func id 2
+Size of subsDetails_r: 0
+Size of subsDetails_r: 0
+Action Definition Format: 4
+Event Trigger Definition Format: 1
+Granularity Period: 100
+Measurement Label: No Label
+Measurement Name: Custom.RSSI.UEID
+RIC Style Type: 4
+Reporting Period: 100
+Test Condition Expression: 2
+Test Condition Type: 3
+Test Condition Value: 40
+Size of subsDetails_r: 10
+[INFO ] Send data to client_fd 13
+[INFO ] [E2AP] Received RIC-SUBSCRIPTION-REQUEST
+[INFO ] %%we are getting the subscription callback for func id 2
+Size of subsDeta[P21-dbg] t=0.2 imsi=5 blerMap.size=0 blerHit=0 blerVal=-1.0000 specHit=0 specVal=-1.0000
+[P27-LTE-DU] t=0.19 imsi=5 bler=0.1000 specEff=2.5000
+Total energy consumption for mmWave cell 2: 136.491J at time 0.2, diff from last measurement is: 68.452J
+Total energy consumption for mmWave cell 3: 141.789J at time 0.2, diff from last measurement is: 73.9567J
+Total energy consumption for mmWave cell 4: 136.491J at time 0.2, diff from last measurement is: 68.452J
+Total energy consumption for mmWave cell 5: 136.491J at time 0.2, diff from last measurement is: 68.452J
+Position of UE with IMSI 1 is 2901.36:1778.1:0 at time 0.2, UE connected to Cell: 3
+Position of UE with IMSI 2 is 2447.77:1590.98:0 at time 0.2, UE connected to Cell: 1
+Position of UE with IMSI 3 is 1761.77:2397.93:0 at time 0.2, UE connected to Cell: 2
+Position of UE with IMSI 4 is 1906.11:1060.49:0 at time 0.2, UE connected to Cell: 5
+Position of UE with IMSI 5 is 1425.55:2746.04:0 at time 0.2, UE connected to Cell: 4
+Position of UE with IMSI 6 is 2244.25:1917.04:0 at time 0.2, UE connected to Cell: 2
+Position of UE with IMSI 7 is 1411.81:2110.86:0 at time 0.2, UE connected to Cell: 1
+Position of UE with IMSI 8 is 2571.15:2363.16:0 at time 0.2, UE connected to Cell: 1
+Position of UE with IMSI 9 is 2507.06:1347.69:0 at time 0.2, UE connected to Cell: 1
+Position of UE with IMSI 10 is 1240.21:1990.74:0 at time 0.2, UE connected to Cell: 1
+[P21-dbg] t=0.3 imsi=5 blerMap.size=0 blerHit=0 blerVal=-1.0000 specHit=0 specVal=-1.0000
+[P27-LTE-DU] t=0.29 imsi=5 bler=0.1000 specEff=2.5000
+Total energy consumption for mmWave cell 2: 212.146J at time 0.3, diff from last measurement is: 75.655J
+Total energy consumption for mmWave cell 3: 214.516J at time 0.3, diff from last measurement is: 72.7269J
+Total energy consumption for mmWave cell 4: 204.943J at time 0.3, diff from last measurement is: 68.452J
+Total energy consumption for mmWave cell 5: 208.281J at time 0.3, diff from last measurement is: 71.79J
+Position of UE with IMSI 1 is 2901.06:1777.98:0 at time 0.3, UE connected to Cell: 3
+Position of UE with IMSI 2 is 2447.85:1591.17:0 at time 0.3, UE connected to Cell: 1
+Position of UE with IMSI 3 is 1761.97:2397.77:0 at time 0.3, UE connected to Cell: 2
+Position of UE with IMSI 4 is 1905.84:1060.27:0 at time 0.3, UE connected to Cell: 5
+Position of UE with IMSI 5 is 1425.76:2746.21:0 at time 0.3, UE connected to Cell: 4
+Position of UE with IMSI 6 is 2244.52:1917.03:0 at time 0.3, UE connected to Cell: 2
+Position of UE with IMSI 7 is 1412.01:2111.15:0 at time 0.3, UE connected to Cell: 1
+Position of UE with IMSI 8 is 2571.11:2363.37:0 at time 0.3, UE connected to Cell: 1
+Position of UE with IMSI 9 is 2507.32:1347.54:0 at time 0.3, UE connected to Cell: 1
+Position of UE with IMSI 10 is 1239.87:1990.59:0 at time 0.3, UE connected to Cell: 1

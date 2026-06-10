@@ -1556,6 +1556,7 @@ class LteEnbRrc : public Object
    * \return the map of rnti and UeManager
    */
   std::map<uint16_t, Ptr<UeManager> > GetUeMap () const;
+  std::map<uint64_t, uint16_t> GetLastMmWaveCellMap () const;
 
     /**
      * Add a neighbour with an X2 interface
@@ -1598,6 +1599,12 @@ class LteEnbRrc : public Object
     void SetCsgId(uint32_t csgId, bool csgIndication);
 
      void TakeUeHoControl (uint64_t imsi);
+
+    /**
+     * \param imsi the UE IMSI
+     * \return true if the UE is controlled by an external RIC
+     */
+    bool IsUeE2Controlled (uint64_t imsi) const;
   
   /**
    * Triggers an handover between secondary cells

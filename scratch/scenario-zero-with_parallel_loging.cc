@@ -307,8 +307,6 @@ static ns3::GlobalValue g_e2cuUp("e2cuUp", "If true, send CU-UP reports", ns3::B
 
 static ns3::GlobalValue g_e2cuCp("e2cuCp", "If true, send CU-CP reports", ns3::BooleanValue(true),
                                  ns3::MakeBooleanChecker());
-static ns3::GlobalValue g_e2rsrp("e2rsrp", "If true, send LTE RSRP reports", ns3::BooleanValue(true),
-    ns3::MakeBooleanChecker());
 
 static ns3::GlobalValue g_reducedPmValues("reducedPmValues", "If true, use a subset of the the pm containers",
                                           ns3::BooleanValue(false), ns3::MakeBooleanChecker());
@@ -376,7 +374,7 @@ static ns3::GlobalValue mmWave_nodes ("N_MmWaveEnbNodes", "Number of mmWaveNodes
 //                                       ns3::MakeUintegerChecker<uint8_t> ());
 
 static ns3::GlobalValue ue_s ("N_Ues", "Number of User Equipments",
-                                      ns3::UintegerValue (5),
+                                      ns3::UintegerValue (3),
                                       ns3::MakeUintegerChecker<uint32_t> ());
 
 static ns3::GlobalValue center_freq ("CenterFrequency", "Center Frequency Value",
@@ -396,10 +394,10 @@ static ns3::GlobalValue bandwidth_value ("Bandwidth", "Bandwidth Value",
 //                                       ns3::MakeIntegerChecker<int> ());
 
 static ns3::GlobalValue interside_distance_value_ue ("IntersideDistanceUEs", "Interside Distance Value",
-                                      ns3::DoubleValue (1000),
+                                      ns3::DoubleValue (400),
                                       ns3::MakeDoubleChecker<double> ());
 static ns3::GlobalValue interside_distance_value_cell ("IntersideDistanceCells", "Interside Distance Value",
-                                                  ns3::DoubleValue (1000),
+                                                  ns3::DoubleValue (600),
                                                   ns3::MakeDoubleChecker<double> ());
 
 int
@@ -488,8 +486,6 @@ main(int argc, char *argv[]) {
     bool e2cuUp = booleanValue.Get();
     GlobalValue::GetValueByName("e2cuCp", booleanValue);
     bool e2cuCp = booleanValue.Get();
-    GlobalValue::GetValueByName("e2rsrp", booleanValue);
-    bool e2rsrp = booleanValue.Get();
 
     GlobalValue::GetValueByName("reducedPmValues", booleanValue);
     bool reducedPmValues = booleanValue.Get();
@@ -500,7 +496,7 @@ main(int argc, char *argv[]) {
     std::string controlFilename = stringValue.Get();
 
     NS_LOG_UNCOND("e2lteEnabled " << e2lteEnabled << " e2nrEnabled " << e2nrEnabled << " e2du "
-                                  << e2du << " e2cuCp " << e2cuCp << " e2cuUp " << e2cuUp << " e2rsrp " << e2rsrp
+                                  << e2du << " e2cuCp " << e2cuCp << " e2cuUp " << e2cuUp
                                   << " controlFilename " << controlFilename
                                   << " indicationPeriodicity " << indicationPeriodicity);
 
@@ -524,7 +520,6 @@ main(int argc, char *argv[]) {
 
     Config::SetDefault("ns3::MmWaveEnbNetDevice::EnableCuCpReport", BooleanValue(e2cuCp));
     Config::SetDefault("ns3::LteEnbNetDevice::EnableCuCpReport", BooleanValue(e2cuCp));
-    Config::SetDefault("ns3::LteEnbNetDevice::EnableRsrpReport", BooleanValue(e2rsrp));
 
     Config::SetDefault("ns3::MmWaveEnbNetDevice::ReducedPmValues", BooleanValue(reducedPmValues));
     Config::SetDefault("ns3::LteEnbNetDevice::ReducedPmValues", BooleanValue(reducedPmValues));
@@ -709,12 +704,6 @@ main(int argc, char *argv[]) {
     // Install mmWave, lte, mc Devices to the nodesnumAntennasMmWave
     NetDeviceContainer lteEnbDevs = mmwaveHelper->InstallLteEnbDevice(lteEnbNodes);
     NetDeviceContainer mmWaveEnbDevs = mmwaveHelper->InstallEnbDevice(mmWaveEnbNodes);
-
-  /* [BN-2-SCENARIO-FIX] Connect mmwave PHY trace sources to m_phyStats/m_e2DuCalculator.
-     Without these calls RxPacketTraceEnbCallback is never wired and all KPM
-     MAC/MCS/SINR counters (TB.TotNbrDl, PDSCHMCSDist, RS-SINR bins) stay zero. */
-  mmwaveHelper->EnableDlPhyTrace ();
-  mmwaveHelper->EnableUlPhyTrace ();
     NetDeviceContainer mcUeDevs = mmwaveHelper->InstallMcUeDevice(ueNodes);
 
     // Install the IP stack on the UEs
@@ -797,13 +786,6 @@ main(int argc, char *argv[]) {
         dlClient.SetAttribute("MaxPackets", UintegerValue(UINT32_MAX));
         dlClient.SetAttribute("PacketSize", UintegerValue(200)); //defult 1280
         clientApp.Add(dlClient.Install(remoteHost));
-
-        // [P22] UL source: UE -> remoteHost (fills GetUlRxData on eNB PDCP stats)
-        UdpClientHelper ulClient(remoteHostAddr, portUdp);
-        ulClient.SetAttribute("Interval", TimeValue(MicroSeconds(500)));
-        ulClient.SetAttribute("MaxPackets", UintegerValue(UINT32_MAX));
-        ulClient.SetAttribute("PacketSize", UintegerValue(200));
-        clientApp.Add(ulClient.Install(ueNodes.Get(u)));
     }
 
     // Start applications

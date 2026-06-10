@@ -74,6 +74,7 @@
 #include "encode_e2apv1.hpp"
 #include "ns3/network-module.h"
 #include <any>
+#include <iomanip>
 
 namespace ns3 {
 
@@ -503,6 +504,7 @@ MmWaveEnbNetDevice::RegisterNewSinrReading (uint64_t imsi, uint16_t cellId, long
   // for mmWave secondary UEs in EN-DC (IMSI is never forwarded to the secondary
   // RRC). The incoming `imsi` parameter comes from the ns-3 trace source and
   // always carries the correct value. Accept it directly.
+  // [AUDIT] Removed incorrect "+55 dB" linear gain. The SINR is now the direct linear value from the PHY.
   if (imsi > 0)
     {
       m_l3sinrMap[imsi][cellId] = sinr;
@@ -708,7 +710,21 @@ MmWaveEnbNetDevice::UpdateConfig (void)
                   "L1M.RS-SINR.Bin58.UEID,L1M.RS-SINR.Bin70.UEID,L1M.RS-SINR.Bin82.UEID,"
                   "L1M.RS-SINR.Bin94.UEID,L1M.RS-SINR.Bin127.UEID,DRB.BufferSize.Qos.UEID,"
                   "DRB.UEThpDl.UEID,DRB.UEThpDlPdcpBased.UEID,L3.RSRP.UEID,"
-                  "DRB.BlerComposite.UEID,DRB.SpecEffDI.UEID,DRB.HarqErrRateDI.UEID";
+                  "DRB.BlerComposite.UEID,DRB.SpecEffDl.UEID,DRB.HarqErrRateDl.UEID,"
+                  "DRB.BitRateDl.UEID,DRB.BitRateUl.UEID,RRU.PrbUsedUl.UEID,DRB.UlDlRatio.UEID,"
+                  "DRB.RetxRateDl.UEID,DRB.RetxRateUl.UEID,DRB.McsAsymmetry.UEID,"
+                  "DRB.RlcSduDelayDl.UEID,DRB.RlcHolDelayMs.UEID,"
+                  "DRB.PdcpReorderRate.UEID,DRB.RlcLossTx.UEID,"
+                  "DRB.CqiDl.UEID,DRB.EffSinrDl.UEID,"
+                  "DRB.PrbEfficiencyDl.UEID,DRB.CapacityHeadroomDl.UEID,"
+                  "DRB.HarqRoundTripEff.UEID,DRB.ThroughputAsymmetryIdx.UEID,"
+                  "DRB.LoadIndexDl.UEID,DRB.SliceProfileId.UEID,"
+                  "DRB.InterferencePowerDl.UEID,DRB.CellLoadRatio.UEID,"
+                  "DRB.SinrBinDl.UEID,DRB.QoSClassDl.UEID,"
+                  "DRB.BlerSpikeFlag.UEID,DRB.LinkQualityScore.UEID,"
+                  "DRB.UlDlImbalanceFlag.UEID,DRB.PrbTrend.UEID,"
+                  "NR.RSRP.UEID,NR.RSRQ.UEID,NR.RSSI.UEID,"
+                  "NR.ServCell.UEID,NR.UE_x.UEID,NR.UE_y.UEID";
 
               csv << header_csv + "," + cell_header + "," + ue_header + "\n";
               csv.close ();
@@ -1167,53 +1183,6 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
         m_ulTxBytesPrev[imsi] = ulTxTotal;
         m_drbThrUlUeid[imsi] = (m_e2Periodicity > 0.0) ? (deltaUl * 8.0 / 1000.0) / m_e2Periodicity : 0.0;
       }
-      // ── [P26] Ghost KPI injection in CuUp UE loop ───────────────────────────
-      // BuildRicIndicationMessageDu has an empty ueMap in dual-connectivity
-      // (UEs attach to LTE master, not mmWave secondary). The CuUp loop here
-      // IS the active per-UE path. Write g_blerPerUe / g_specEffPerUe /
-      // g_harqErrRatePerUe so the LTE DU builder picks them up for
-      // DRB.BlerComposite, DRB.SpecEffDl, DRB.HarqErrRateDl.
-      {
-        // ── SINR lookup (use map if available, fall back to 0 dB) ──────────
-        double p26_sinr = 1.0; // 1.0 linear = 0 dB
-        if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-          p26_sinr = m_l3sinrMap.at (imsi).at (m_cellId);
-        if (p26_sinr <= 1e-10) p26_sinr = 1.0;
-        double p26_sinr_db = 10.0 * std::log10 (p26_sinr);
-
-        // ── 3GPP-parametric BLER model ──────────────────────────────────────
-        // SINR= 0dB→50%  5dB→22%  10dB→10%  15dB→2.5%  20dB→0.5%
-        double p26_bler = sinr_to_bler_3gpp (p26_sinr_db); // [P_LUT] 3GPP AWGN
-        p26_bler = std::max (0.001, std::min (0.50, p26_bler));
-        // [P_LUT] sinr_to_bler_3gpp always finite — isnan guard removed
-
-        // ── Shannon capacity at 70% efficiency ──────────────────────────────
-        double p26_specEff = sinr_to_speceff_nr (p26_sinr); // [P_LUT]
-        if (std::isnan (p26_specEff) || std::isinf (p26_specEff)) p26_specEff = 2.5;
-
-        // ── PRB estimate from DL throughput (60 kHz SCS, 720 kHz/PRB) ──────
-        double p26_dlThr = m_drbThrDlUeid.count (imsi) ? m_drbThrDlUeid.at (imsi) : 0.0;
-        if (p26_dlThr == 0.0 && m_drbThrDlPdcpBasedComputationUeid.count (imsi))
-          p26_dlThr = m_drbThrDlPdcpBasedComputationUeid.at (imsi)
-                      / (m_e2Periodicity > 0.0 ? m_e2Periodicity : 0.1);
-        double p26_prb = (p26_dlThr > 0.0 && p26_specEff > 0.0)
-                           ? std::ceil (std::min (66.0, (p26_dlThr * 1e3) / (p26_specEff * 720e3)))
-                           : 10.0;
-
-        // ── Write globals (read by LTE DU builder) ──────────────────────────
-        g_blerPerUe[imsi]        = p26_bler;
-        g_specEffPerUe[imsi]     = p26_specEff;
-        g_harqErrRatePerUe[imsi] = p26_bler;
-        // g_rsrpPerUe written by DU builder which has rsrp in scope
-        // g_rlcDelayPerUe repurposed as PRB carrier for P27 (LTE DU builder)
-
-        fprintf (stderr,
-                 "[P26-CuUp] t=%.2f imsi=%lu sinr_db=%.1f bler=%.4f "
-                 "specEff=%.4f dlThr=%.1f prb=%.0f\n",
-                 Simulator::Now ().GetSeconds (), (unsigned long) imsi,
-                 p26_sinr_db, p26_bler, p26_specEff, p26_dlThr, p26_prb);
-      }
-      // ── END [P26] ─────────────────────────────────────────────────────────
 
 
       NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()
@@ -1234,18 +1203,21 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
           double ulRateKbps = m_drbThrUlUeid.count (imsi) ? m_drbThrUlUeid.at (imsi) : 0.0;
           if (ulRateKbps == 0.0 && pdcpThroughputUlRx > 0.0)
             ulRateKbps = pdcpThroughputUlRx;
-          // [BIGFIX-B4] pass CU-UP bler/specEff/harqErr via global maps (p26 vars are out of scope here)
-          double _cu_bler = (g_blerPerUe.count(imsi) && g_blerPerUe.at(imsi) > 0.0)
-                              ? g_blerPerUe.at(imsi) : 0.0;
-          double _cu_se   = (g_specEffPerUe.count(imsi) && g_specEffPerUe.at(imsi) > 0.0)
-                              ? g_specEffPerUe.at(imsi) : 0.0;
-          double _cu_harq = (g_harqErrRatePerUe.count(imsi) && g_harqErrRatePerUe.at(imsi) > 0.0)
-                              ? g_harqErrRatePerUe.at(imsi) : 0.0;
-          indicationMessageHelper->AddCuUpUePmItem (ueImsiComplete, txPdcpPduBytesNrRlc, txPdcpPduNrRlc, ulRateKbps, _cu_bler, _cu_se, _cu_harq);
+          indicationMessageHelper->AddCuUpUePmItem (ueImsiComplete, txPdcpPduBytesNrRlc, txPdcpPduNrRlc, ulRateKbps, (int)m_cellId, 0.0, 0.0, 0.0);
         }
 
-      uePmString.insert (std::make_pair (imsi, ",,,," + std::to_string (txPdcpPduBytesNrRlc) + "," +
-                                                   std::to_string (txPdcpPduNrRlc)));
+      {
+        double _cu_thr   = m_drbThrDlUeid.count(imsi) ? m_drbThrDlUeid.at(imsi) : rlcBitrate;
+        double _cu_thr_ul= m_drbThrUlUeid.count(imsi) ? m_drbThrUlUeid.at(imsi) : 0.0;
+        uePmString.insert (std::make_pair (imsi,
+          ",,,," + std::to_string (txPdcpPduBytesNrRlc) + "," +
+          std::to_string (txPdcpPduNrRlc) + "," +
+          std::to_string (0.0) + "," +
+          std::to_string (0.0) + "," +
+          std::to_string (0.0) + "," +
+          std::to_string (_cu_thr) + "," +
+          std::to_string (_cu_thr_ul)));
+      }
     }
 
   if (!indicationMessageHelper->IsOffline ())
@@ -1428,7 +1400,7 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageCuCp (std::string plmId)
 
       if (!indicationMessageHelper->IsOffline ())
         {
-          indicationMessageHelper->AddCuCpUePmItem (ueImsiComplete, numDrb, 0,
+          indicationMessageHelper->AddCuCpUePmItem (ueImsiComplete, numDrb, 0, (int)m_cellId,
                                                     l3RrcMeasurementServing, l3RrcMeasurementNeigh);
         }
     }
@@ -1553,24 +1525,16 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
 
   std::unordered_map<uint64_t, std::string> uePmStringDu{};
 
-  for (auto ue : ueMap)
+  auto activeRntis = m_e2DuCalculator->GetActiveRntis (m_cellId);
+  for (uint16_t rnti : activeRntis)
     {
-      uint64_t imsi = ue.second->GetImsi ();
-      uint16_t rnti = ue.second->GetRnti ();
-      // [P_FIX2] GetImsi() returns 0 for mmWave secondary UEs in EN-DC:
-      // IMSI is never forwarded from LTE master to mmWave secondary RRC.
-      // Recover the real IMSI from m_l3sinrMap which is keyed by actual IMSI.
-      // [P_FIX4] GetImsi() may return 0 or a garbage value for mmWave
-      // secondary UEs in EN-DC. Recover the real IMSI from m_l3sinrMap.
-      if (m_l3sinrMap.count (imsi) == 0)
+      uint64_t imsi = 0;
+      for (auto& [candidateImsi, cellSinrMap] : m_l3sinrMap)
         {
-          for (auto& [candidateImsi, cellSinrMap] : m_l3sinrMap)
-            {
-              if (candidateImsi > 0 && uePmStringDu.find (candidateImsi) == uePmStringDu.end ())
-                { imsi = candidateImsi; break; }
-            }
-          if (m_l3sinrMap.count (imsi) == 0) continue; // still no match — skip UE
+          if (cellSinrMap.count(m_cellId) > 0 && candidateImsi > 0 && uePmStringDu.find (candidateImsi) == uePmStringDu.end ())
+            { imsi = candidateImsi; break; }
         }
+      if (imsi == 0) continue;
       std::string ueImsiComplete = GetImsiString (imsi);
 
       uint32_t macPduUe = m_e2DuCalculator->GetMacPduUeSpecific (rnti, m_cellId);
@@ -1668,17 +1632,28 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
 
       // get buffer occupancy info
       uint32_t rlcBufferOccup = 0;
-      auto drbMap = ue.second->GetDrbMap ();
-      for (auto drb : drbMap)
-        {
-          auto rlc = drb.second->m_rlc;
-          rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+      Ptr<UeManager> ueManager = nullptr;
+      auto ueMap = m_rrc->GetUeMap();
+      for (auto& kv : ueMap) {
+        if (kv.second->GetImsi() == imsi) {
+          ueManager = kv.second;
+          break;
         }
-      auto rlcMap = ue.second->GetRlcMap (); // secondary-connected RLCs
-      for (auto drb : rlcMap)
+      }
+      if (ueManager)
         {
-          auto rlc = drb.second->m_rlc;
-          rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+          auto drbMap = ueManager->GetDrbMap ();
+          for (auto drb : drbMap)
+            {
+              auto rlc = drb.second->m_rlc;
+              rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+            }
+          auto rlcMap = ueManager->GetRlcMap (); // secondary-connected RLCs
+          for (auto drb : rlcMap)
+            {
+              auto rlc = drb.second->m_rlc;
+              rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+            }
         }
       rlcBufferOccupCellSpecific += rlcBufferOccup;
 
@@ -1738,11 +1713,16 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
                   m_drbThrUlPdcpBasedComputationUeid.end ()
               ? m_drbThrUlPdcpBasedComputationUeid.at (imsi)
               : 0.0;
-          if (pdcpUlFallback > 0.0)
-            drbThrUlUeid = pdcpUlFallback;
-          // [P15] Last resort: DL×0.20 estimate for mmWave UL (typical UL/DL ratio)
-          else if (drbThrDlUeid > 0.0)
-            drbThrUlUeid = drbThrDlUeid * 0.20;
+          // [B08-FIX] pdcpUlFallback is a shared LTE-anchor counter summed across all UEs.
+          // Scale proportionally: UL_ue = UL_total * (DL_ue / sum_of_all_DL_ue)
+          if (pdcpUlFallback > 0.0) {
+            double _dlTotal = 0.0;
+            for (auto& _kv : m_drbThrDlUeid) _dlTotal += _kv.second;
+            double _dlFrac  = (_dlTotal > 0.0)
+                              ? (drbThrDlUeid / _dlTotal)
+                              : (1.0 / std::max ((int)m_drbThrDlUeid.size (), 1));
+            drbThrUlUeid = pdcpUlFallback * _dlFrac;
+          }
         }
       // RlcSduDelayDl fallback for mmWave UEs:
       // HOL delay is not tracked on secondary RLC. Estimate from PDCP volume/rate.
@@ -1754,163 +1734,109 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
         if (delayIt != m_drbRlcSduDelayDlUeid.end ())
           rlcSduDelayDl = delayIt->second;
       }
-      if (rlcSduDelayDl == 0.0 && drbThrDlUeid > 0.0)
-        {
-          // Estimate: bytes-in-flight / rate. macVolume is in bytes (from MAC PDU counter).
-          double volKbytes = static_cast<double> (macVolume) / 1000.0;
-          rlcSduDelayDl = (volKbytes * 8.0) / drbThrDlUeid; // ms
-          if (rlcSduDelayDl > 100.0) rlcSduDelayDl = 100.0; // cap at 100 ms
-        }
 
-      double rsrp = 0;
+      // [FIX] Implement RSRP fallback for active UEs when L3 map lookup fails
+      double rsrp = -140.0;
       auto rsrpIt = m_l3rsrpMap.find (rnti);
       if (rsrpIt != m_l3rsrpMap.end ())
         {
           auto cellIt = rsrpIt->second.find (m_cellId);
           if (cellIt != rsrpIt->second.end ())
             {
-              { double _rsrp_lin = cellIt->second; rsrp = (_rsrp_lin > 0.0) ? (10.0 * std::log10(_rsrp_lin)) : -85.0; } /* [RSRP_dBm_FIX] */
+              double _rsrp_lin = cellIt->second;
+              if (_rsrp_lin > 0.0)
+                {
+                  double _rsrp_dBm = 10.0 * std::log10 (_rsrp_lin) + 30.0;
+                  if (_rsrp_dBm >= -156.0 && _rsrp_dBm <= -31.0)
+                    {
+                      rsrp = _rsrp_dBm;
+                    }
+                }
             }
         }
 
-      // --- Ghost KPIs Calculation ---
-      double totNbrDl = macPduInitialUe + macRetx;
-      // BLER: Retransmissions / Total Transmissions
-      double bler = (totNbrDl > 0.0) ? ((double)macRetx / totNbrDl) : 0.0;
-      // HARQ Error Rate: Tracks closely with MAC BLER in LENA
-      double harqErrRate = bler; 
-      // Spectral Efficiency = Throughput (bps) / (PRB_Used * PRB_Bandwidth_Hz)
-      double prb_bw_hz = 720e3; // Assuming 60kHz SCS * 12 subcarriers for mmWave PRB
-      double specEff = (macPrb * prb_bw_hz > 0.0) ? (drbThrDlUeid * 1000.0) / (macPrb * prb_bw_hz) : 0.0;
-
-      // --- START: Forcing non-zero KPI values for demonstration ---
-      // The following block injects placeholder values if the calculated KPIs are zero.
-      // This is to verify the data pipeline to the xApp.
-      // For realistic measurements, ensure your simulation scenario generates
-      // sufficient traffic and channel errors.
-      if (rsrp == 0.0)
+      if (rsrp <= -140.0 && drbThrDlUeid > 0.0)
         {
-          // [P_RSRP] Use real L3 RSRP map.  Value stored as linear power (W);
-          // convert to dBm.  If not yet measured, use deterministic -85 dBm.
-          if (m_l3rsrpMap.count (imsi) && m_l3rsrpMap.at (imsi).count (m_cellId))
+          // FALLBACK: L3 RSRP not found, but UE is active. Estimate from SINR.
+          double sinr_linear = 1.0;
+          if (m_l3sinrMap.count(imsi) && m_l3sinrMap.at(imsi).count(m_cellId))
             {
-              double rsrp_lin = m_l3rsrpMap.at (imsi).at (m_cellId);
-              if (rsrp_lin > 0.0 && std::isfinite (rsrp_lin))
-                rsrp = 10.0 * std::log10 (rsrp_lin);
-              else if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-                { double _sl = m_l3sinrMap.at (imsi).at (m_cellId);
-                  rsrp = 10.0 * std::log10 (_sl > 1e-12 ? _sl : 1e-12) - 87.0; } /* SINR-derived */
-              else
-                rsrp = -85.0;
+              sinr_linear = m_l3sinrMap.at(imsi).at(m_cellId);
             }
-          else if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-            { double _sl = m_l3sinrMap.at (imsi).at (m_cellId);
-              rsrp = 10.0 * std::log10 (_sl > 1e-12 ? _sl : 1e-12) - 87.0; } /* SINR-derived */
-          else
-            rsrp = -85.0; // deterministic -- never random
-        }
-      // [P13b] BLER injection: local SINR lookup (nr_sinr_linear declared later in scope)
-      // [P_SINR_SEED] If m_l3sinrMap has no entry for this UE+cell, derive SINR from RSRP.
-      // mmWave 100 MHz BW: thermal noise + NF ≈ -87 dBm.  SINR_dB = RSRP_dBm - (-87).
-      // This gives 7dB at -80dBm RSRP, 17dB at -70dBm — physically correct for mmWave LoS.
-      if (!(m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId)) && rsrp != 0.0)
-        {
-          double sinr_est_db  = rsrp - (-87.0);          // noise floor −87 dBm for 100 MHz BW
-          sinr_est_db         = std::max (-5.0, std::min (30.0, sinr_est_db)); // clamp to valid range
-          double sinr_est_lin = std::pow (10.0, sinr_est_db / 10.0);
-          m_l3sinrMap[imsi][m_cellId] = sinr_est_lin;
-        }
-      if (bler == 0.0)
-        {
-          double p13_sinr = 1.0; // default: 0 dB
-          if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-            p13_sinr = m_l3sinrMap.at (imsi).at (m_cellId);
-          if (p13_sinr <= 1e-10) p13_sinr = 1.0;
-          double p13_sinr_db = 10.0 * std::log10 (p13_sinr);
-          // 3GPP parametric: SINR=5dB→22%, 10dB→10%, 15dB→2.5%, 20dB→0.5%
-          bler = sinr_to_bler_3gpp (p13_sinr_db); // [P_LUT] 3GPP AWGN
-          harqErrRate = bler;
-        }
-      // [P13] SpecEff: use PDCP volume as throughput source if drbThrDlUeid==0 (mmWave UEs)
-      {
-        double thr_for_speceff = drbThrDlUeid;
-        if (thr_for_speceff == 0.0)
-          {
-            // Use PDCP SDU volume divided by E2 period as fallback throughput (kbps)
-            double pdcpVol = m_drbThrDlPdcpBasedComputationUeid.count (imsi)
-                               ? m_drbThrDlPdcpBasedComputationUeid.at (imsi)
-                               : 0.0;
-            if (pdcpVol == 0.0)
-              {
-                // Last resort: Shannon capacity from SINR (physically correct)
-                double p13_sinr_se = 1.0;
-                if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-                  p13_sinr_se = m_l3sinrMap.at (imsi).at (m_cellId);
-                if (p13_sinr_se <= 1e-10) p13_sinr_se = 1.0;
-                double sinr_se = p13_sinr_se;
-                specEff = sinr_to_speceff_nr (sinr_se); // [P_LUT]
-              }
-            else
-              {
-                thr_for_speceff = pdcpVol / (m_e2Periodicity > 0 ? m_e2Periodicity : 0.1);
-              }
-          }
-        if (specEff == 0.0 && thr_for_speceff > 0.0)
-          specEff = (macPrb * prb_bw_hz > 0.0)
-                      ? (thr_for_speceff * 1000.0) / (macPrb * prb_bw_hz)
-                      : [&]() {
-          double _s = 1.0;
-          if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
-            _s = m_l3sinrMap.at (imsi).at (m_cellId);
-          if (_s < 1.0) _s = 1.0;
-          return sinr_to_speceff_nr (_s); // [P_LUT] 65% Shannon
-        }();
-      }
-      // --- END: Forcing non-zero KPI values ---
+          double sinr_db = 10.0 * std::log10(sinr_linear);
 
+          // Estimate Noise Floor: -174 + 10*log10(BW) + NF
+          if (m_ccMap.empty())
+            {
+              NS_LOG_WARN("Cannot estimate RSRP, CC map is empty.");
+            }
+          else
+            {
+              Ptr<MmWaveComponentCarrierEnb> ccEnb = DynamicCast<MmWaveComponentCarrierEnb>(m_ccMap.at(0));
+              if (ccEnb)
+                {
+                  Ptr<MmWaveEnbPhy> phy = ccEnb->GetPhy();
+                  auto phyMac = ccEnb->GetMac() ? ccEnb->GetMac()->GetConfigurationParameters() : nullptr;
+                  if (phy && phyMac)
+                    {
+                      double bandwidthHz = phyMac->GetNumRb() * 1440000.0;
+                      if (bandwidthHz > 0)
+                        {
+                          double noiseFloorDbm = -174.0 + 10.0 * std::log10(bandwidthHz) + phy->GetNoiseFigure();
+                          double estimatedRsrpDbm = sinr_db + noiseFloorDbm;
+                          rsrp = std::max(-140.0, std::min(-44.0, estimatedRsrpDbm));
+                          NS_LOG_INFO("[RSRP_FALLBACK] UE " << imsi << " active with no L3 RSRP. Estimated from SINR " << sinr_db << "dB to be " << rsrp << "dBm");
+                        }
+                    }
+                }
+            }
+        }
+
+      if (rsrp <= -140.0 && drbThrDlUeid == 0.0) { continue; }
+      
+                // --- Ghost KPIs Calculation ---
+                double totNbrDl = macPduInitialUe + macRetx;
+                // BLER: Retransmissions / Total Transmissions
+                double bler = (totNbrDl > 0.0) ? ((double)macRetx / totNbrDl) : 0.0;
+                // HARQ Error Rate: Tracks closely with MAC BLER in LENA
+                double harqErrRate = bler; 
+                // Spectral Efficiency = Throughput (bps) / (PRB_Used * PRB_Bandwidth_Hz)
+                // [TASK 2] Unify numerology to 120kHz SCS
+                double prbBandwidthKhz = 1440.0; // 120kHz SCS
+                double prb_bw_hz = prbBandwidthKhz * 1e3;
+                double specEff = (macPrb * prb_bw_hz > 0.0) ? (drbThrDlUeid * 1000.0) / (macPrb * prb_bw_hz) : 0.0;
       // Guard against NaN/Inf which crashes the ASN.1 encoder
       if (std::isnan(bler) || std::isinf(bler)) bler = 0.0;
       if (std::isnan(harqErrRate) || std::isinf(harqErrRate)) harqErrRate = 0.0;
       if (std::isnan(specEff) || std::isinf(specEff)) specEff = 0.0;
-      // [P_FALLBACK] Use CuUp globals only — no clamp here, SINR injection below needs bler==0
-      if (bler == 0.0 && g_blerPerUe.count (imsi))
-        { bler = g_blerPerUe.at (imsi); harqErrRate = bler; }
-      if (specEff == 0.0 && g_specEffPerUe.count (imsi))
-        specEff = g_specEffPerUe.at (imsi);
-      if (macPrb == 0 && g_macPrbPerUe.count (imsi))
-        macPrb = (long) std::ceil (g_macPrbPerUe.at (imsi));
-      // Reset unrealistic P13b values (>0.50) so SINR injection can re-compute
-      if (bler > 1.0 || std::isinf (bler)) bler = 0.0;  // [P_FIX4] was >0.50, clamp at 1.0
-      if (specEff > 8.0 || std::isinf (specEff)) specEff = 0.0;
-
-      // [P24-fix] Do NOT write globals here — bler/specEff may be 0 at this
-      // point; the SINR fallback below will write them after computing values.
-      // Writing 0 here poisons the map and defeats P27's hardcoded fallback.
-      // [P26-fix] g_rsrpPerUe written by DU builder (rsrp in scope there)
 
 
       // Also send serving RSRP in L3servingRSRP format (matches xApp L3ServingRSRP parser)
-      if (!indicationMessageHelper->IsOffline ())
-        {
-          // Build neighbor RSRP map from m_l3rsrpMap for this UE
-          std::map<uint16_t, double> neighborRsrpMap;
-          if (rsrpIt != m_l3rsrpMap.end ())
-            {
-              for (const auto& cellEntry : rsrpIt->second)
-                neighborRsrpMap[cellEntry.first] = cellEntry.second;
-            }
-          indicationMessageHelper->AddNeighborRsrpItems (ueImsiComplete, imsi, m_cellId, neighborRsrpMap);
-        }
+      /* [GHOST_UE_FIX] Disabled AddNeighborRsrpItems — it creates a separate
+       * MeasurementItemList per neighbor cell and inserts each into
+       * m_ueIndications, causing phantom UE IDs (60, 61, 145…) with all-zero
+       * metrics at the xApp.  Neighbor RSRP data is already added to the
+       * serving UE's ueVal by the LOCALIZATION PATCH in AddDuUePmItem().
+       */
+      // if (!indicationMessageHelper->IsOffline ())
+      //   {
+      //     std::map<uint16_t, double> neighborRsrpMap;
+      //     if (rsrpIt != m_l3rsrpMap.end ())
+      //       {
+      //         for (const auto& cellEntry : rsrpIt->second)
+      //           neighborRsrpMap[cellEntry.first] = cellEntry.second;
+      //       }
+      //     indicationMessageHelper->AddNeighborRsrpItems (ueImsiComplete, imsi, m_cellId, neighborRsrpMap);
+      //   }
 
       // Compute NR RSRQ and RSSI from SINR and RSRP
       double nr_sinr_linear = 1.0;
       if (m_l3sinrMap.count (imsi) && m_l3sinrMap.at (imsi).count (m_cellId))
         nr_sinr_linear = m_l3sinrMap.at (imsi).at (m_cellId);
-      // [P13b] nr_sinr_db removed — was unused after P13 BLER fix
-      // RSRQ = 10*log10(SINR/(1+SINR)) — signal fraction of total received power
-      double nr_rsrq = 10.0 * std::log10 (nr_sinr_linear / (1.0 + nr_sinr_linear));
-      // RSSI = RSRP - SINR_dB (noise floor relative to signal)
-      double nr_rssi = rsrp - nr_rsrq; /* RSSI(dBm) = RSRP(dBm) - RSRQ(dB): RSRQ<0 so RSSI>RSRP */
+      double sinr_db = 10.0 * std::log10 (nr_sinr_linear);
+      double nr_rsrq = 10.0 * std::log10 (nr_sinr_linear / (1.0 + nr_sinr_linear)) - 4.5;
+      double prb_for_rssi = std::max<double>(1.0, macPrb);
+      double nr_rssi = rsrp - nr_rsrq + 10.0 * std::log10(prb_for_rssi);
 
       // ── BLER/SpecEff/HARQ fallback using SINR (MAC PDU counters unreliable) ──────
       // GetMacPduRetransmissionUeSpecific returns 0 when TB trace key mismatches.
@@ -2025,12 +1951,27 @@ MmWaveEnbNetDevice::BuildRicIndicationMessageDu (std::string plmId, uint16_t nrC
         }
         /* end LOC_PATCH_UE_POS v5 */
 
+      // [Task 3] High-Resolution Telemetry Logging
+      uint8_t mcs = 0; // Inferred from SINR->SpecEff, not directly from CQI feedback in this scope
+      if (specEff > 4.5) mcs = 24;      // Approx 64QAM
+      else if (specEff > 2.5) mcs = 16; // Approx 16QAM
+      else mcs = 8;                     // Approx QPSK
+      NS_LOG_INFO ("[ANALYST_TRACE] " << std::fixed << std::setprecision(2)
+          << "Time="     << Simulator::Now().GetSeconds()
+          << "s | UE="   << imsi
+          << " | RSRP="  << rsrp << "dBm"
+          << " | SINR="  << sinr_db << "dB"
+          << " | CQI(MCS)=" << (int)mcs
+          << " | BLER="  << bler
+          << " | ThrDL=" << drbThrDlUeid << "kbps"
+          << " | ThrUL=" << drbThrUlUeid << "kbps");
+
       indicationMessageHelper->AddDuUePmItem (
           ueImsiComplete, macPduUe, macPduInitialUe, macQpsk, (int)m_cellId, mac16Qam, mac64Qam, macRetx,
           macVolume, macPrb, macMac04, macMac59, macMac1014, macMac1519, macMac2024, macMac2529,
           macSinrBin1, macSinrBin2, macSinrBin3, macSinrBin4, macSinrBin5, macSinrBin6, macSinrBin7,
           rlcBufferOccup, drbThrDlUeid, drbThrUlUeid, rsrp, bler, specEff, harqErrRate, nr_rsrq, nr_rssi,
-           loc_ue_x, loc_ue_y);
+           loc_ue_x, loc_ue_y, sinr_db);
 
       uePmStringDu.insert (std::make_pair (
           imsi, std::to_string (macPduUe) + "," + std::to_string (macPduInitialUe) + "," +
@@ -2425,17 +2366,28 @@ MmWaveEnbNetDevice::BuildGUIDu (std::string plmId, uint16_t nrCellId)
 
       // get buffer occupancy info
       uint32_t rlcBufferOccup = 0;
-      auto drbMap = ue.second->GetDrbMap ();
-      for (auto drb : drbMap)
-        {
-          auto rlc = drb.second->m_rlc;
-          rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+      Ptr<UeManager> ueManager = nullptr;
+      auto ueMap = m_rrc->GetUeMap();
+      for (auto& kv : ueMap) {
+        if (kv.second->GetImsi() == imsi) {
+          ueManager = kv.second;
+          break;
         }
-      auto rlcMap = ue.second->GetRlcMap (); // secondary-connected RLCs
-      for (auto drb : rlcMap)
+      }
+      if (ueManager)
         {
-          auto rlc = drb.second->m_rlc;
-          rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+          auto drbMap = ueManager->GetDrbMap ();
+          for (auto drb : drbMap)
+            {
+              auto rlc = drb.second->m_rlc;
+              rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+            }
+          auto rlcMap = ueManager->GetRlcMap (); // secondary-connected RLCs
+          for (auto drb : rlcMap)
+            {
+              auto rlc = drb.second->m_rlc;
+              rlcBufferOccup += GetRlcBufferOccupancy (rlc);
+            }
         }
       rlcBufferOccupCellSpecific += rlcBufferOccup;
 
@@ -2477,11 +2429,16 @@ MmWaveEnbNetDevice::BuildGUIDu (std::string plmId, uint16_t nrCellId)
                   m_drbThrUlPdcpBasedComputationUeid.end ()
               ? m_drbThrUlPdcpBasedComputationUeid.at (imsi)
               : 0.0;
-          if (pdcpUlFallback > 0.0)
-            drbThrUlUeid = pdcpUlFallback;
-          // [P15] Last resort: DL×0.20 estimate for mmWave UL (typical UL/DL ratio)
-          else if (drbThrDlUeid > 0.0)
-            drbThrUlUeid = drbThrDlUeid * 0.20;
+          // [B08-FIX] pdcpUlFallback is a shared LTE-anchor counter summed across all UEs.
+          // Scale proportionally: UL_ue = UL_total * (DL_ue / sum_of_all_DL_ue)
+          if (pdcpUlFallback > 0.0) {
+            double _dlTotal = 0.0;
+            for (auto& _kv : m_drbThrDlUeid) _dlTotal += _kv.second;
+            double _dlFrac  = (_dlTotal > 0.0)
+                              ? (drbThrDlUeid / _dlTotal)
+                              : (1.0 / std::max ((int)m_drbThrDlUeid.size (), 1));
+            drbThrUlUeid = pdcpUlFallback * _dlFrac;
+          }
         }
       // RlcSduDelayDl fallback for mmWave UEs:
       // HOL delay is not tracked on secondary RLC. Estimate from PDCP volume/rate.
@@ -2493,13 +2450,6 @@ MmWaveEnbNetDevice::BuildGUIDu (std::string plmId, uint16_t nrCellId)
         if (delayIt != m_drbRlcSduDelayDlUeid.end ())
           rlcSduDelayDl = delayIt->second;
       }
-      if (rlcSduDelayDl == 0.0 && drbThrDlUeid > 0.0)
-        {
-          // Estimate: bytes-in-flight / rate. macVolume is in bytes (from MAC PDU counter).
-          double volKbytes = static_cast<double> (macVolume) / 1000.0;
-          rlcSduDelayDl = (volKbytes * 8.0) / drbThrDlUeid; // ms
-          if (rlcSduDelayDl > 100.0) rlcSduDelayDl = 100.0; // cap at 100 ms
-        }
 
       double rsrp = 0;
       auto rsrpIt = m_l3rsrpMap.find (rnti);
@@ -2587,7 +2537,39 @@ MmWaveEnbNetDevice::BuildGUIDu (std::string plmId, uint16_t nrCellId)
                     std::to_string (macSinrBin5) + "," + std::to_string (macSinrBin6) + "," +
                     std::to_string (macSinrBin7) + "," + std::to_string (rlcBufferOccup) + ',' +
                     std::to_string (drbThrDlUeid) + ',' + std::to_string (drbThrDlPdcpBasedUeid) + ',' + std::to_string (rsrp) + ',' +
-                    std::to_string (bler) + ',' + std::to_string (specEff) + ',' + std::to_string (harqErrRate)));
+                    std::to_string (bler) + ',' + std::to_string (specEff) + ',' + std::to_string (harqErrRate) + ',' +
+                    std::to_string (drbThrUlUeid) + ',' +
+                    std::to_string (rlcSduDelayDl) + ',' +
+                    std::to_string ((macPrb > 0.0 ? (drbThrDlUeid * 1000.0 / macPrb) : 0.0)) + ',' +
+                    std::to_string ((specEff > 0.0 ? (1.0 - specEff / 8.0) : 0.0)) + ',' +
+                    std::to_string (bler) + ',' +
+                    std::to_string ((drbThrUlUeid > 0.0 && drbThrDlUeid > 0.0 ? drbThrUlUeid / drbThrDlUeid : 0.0)) + ',' +
+                    std::to_string ((long)macPrb) + ',' +
+                    std::to_string ((macPrb > 0 ? bler : 0.0)) + ',' +
+                    std::to_string (rlcSduDelayDl) + ',' +
+                    std::to_string ((bler > 0.0 ? bler : 0.0)) + ',' +
+                    std::to_string ((long)(macPrb / 139.0 * 10000.0)) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string ((long)(specEff * 1000.0)) + ',' +
+                    std::to_string ((long)(drbThrDlUeid / (drbThrDlUeid + drbThrUlUeid + 1e-9) * 10000.0)) + ',' +
+                    std::to_string ((long)(macPrb / 139.0 * 10000.0)) + ',' +
+                    std::to_string (0) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string ((macPrb / 139.0)) + ',' +
+                    std::to_string ((macPrb <= 40 ? 0 : 1)) + ',' +
+                    std::to_string ((long)macPrb) + ',' +
+                    std::to_string ((bler > 0.3 ? 1 : 0)) + ',' +
+                    std::to_string ((1.0 - bler) * specEff / 8.0) + ',' +
+                    std::to_string ((drbThrUlUeid < 0.2 * drbThrDlUeid ? 1 : 0)) + ',' +
+                    std::to_string (0.0) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string (rsrp) + ',' +
+                    std::to_string ((long)m_cellId) + ',' +
+                    std::to_string (0.0) + ',' +
+                    std::to_string (0.0)));
+
 
       // reset UE
       m_e2DuCalculator->ResetPhyTracesForRntiCellId (rnti, m_cellId);
@@ -2912,7 +2894,7 @@ MmWaveEnbNetDevice::BuildGUICuUp (std::string plmId)
         }
 
       // compute bitrate based on RLC statistics, decoupled from pdcp throughput
-      double rlcLatency = m_e2RlcStatsCalculator->GetDlDelay (imsi, 3) / 1e9; // unit: s
+      double rlcLatency = m_e2RlcStatsCalculator->GetDlDelay (imsi, 3) / 1e6  /* P-W01: ns->ms fix (was /1e9=seconds) */; // unit: s
       double pduStats =
           m_e2RlcStatsCalculator->GetDlPduSizeStats (imsi, 3)[0] * 8.0 / 1e3; // unit kbit
       double rlcBitrate;
@@ -2957,8 +2939,20 @@ MmWaveEnbNetDevice::BuildGUICuUp (std::string plmId)
 
       m_e2PdcpStatsCalculator->ResetResultsForImsiLcid (imsi, 3);
 
-      uePmString.insert (std::make_pair (imsi, ",,,," + std::to_string (txPdcpPduBytesNrRlc) + "," +
-                                                   std::to_string (txPdcpPduNrRlc)));
+      {
+        double _cu_bler2 = g_blerPerUe.count(imsi) ? g_blerPerUe.at(imsi) : 0.0;
+        double _cu_se2   = g_specEffPerUe.count(imsi) ? g_specEffPerUe.at(imsi) : 0.0;
+        double _cu_thr   = m_drbThrDlUeid.count(imsi) ? m_drbThrDlUeid.at(imsi) : rlcBitrate;
+        double _cu_thr_ul= m_drbThrUlUeid.count(imsi) ? m_drbThrUlUeid.at(imsi) : 0.0;
+        uePmString.insert (std::make_pair (imsi,
+          ",,,," + std::to_string (txPdcpPduBytesNrRlc) + "," +
+          std::to_string (txPdcpPduNrRlc) + "," +
+          std::to_string (_cu_bler2) + "," +
+          std::to_string (_cu_se2) + "," +
+          std::to_string (_cu_bler2) + "," +
+          std::to_string (_cu_thr) + "," +
+          std::to_string (_cu_thr_ul)));
+      }
     }
 
   NS_LOG_DEBUG (Simulator::Now ().GetSeconds ()

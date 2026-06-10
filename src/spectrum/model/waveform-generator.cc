@@ -145,6 +145,10 @@ WaveformGenerator::SetTxPowerSpectralDensity(Ptr<SpectrumValue> txPsd)
 Ptr<Object>
 WaveformGenerator::GetAntenna() const
 {
+    if (m_phasedArrayModel)
+    {
+        return m_phasedArrayModel;
+    }
     return m_antenna;
 }
 
@@ -153,6 +157,13 @@ WaveformGenerator::SetAntenna(Ptr<AntennaModel> a)
 {
     NS_LOG_FUNCTION(this << a);
     m_antenna = a;
+}
+
+void
+WaveformGenerator::SetPhasedArrayModel(Ptr<PhasedArrayModel> a)
+{
+    NS_LOG_FUNCTION(this << a);
+    m_phasedArrayModel = a;
 }
 
 void

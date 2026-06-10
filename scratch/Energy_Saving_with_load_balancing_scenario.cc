@@ -47,6 +47,13 @@
 #include "ns3/mmwave-radio-energy-model-enb-helper.h"
 #include "ns3/isotropic-antenna-model.h"
 
+/* [HO-SPAM-FIX] Per-UE wall-clock timestamp of last HO command.
+ * Prevents UE bouncing by enforcing a minimum inter-HO gap. */
+#include <ctime>
+#include <map>
+static std::map<uint32_t, time_t> g_lastHoTime; /* ueId → epoch seconds */
+static const int HO_MIN_INTERVAL_SEC = 5;        /* 5 real-seconds minimum */
+
 using namespace ns3;
 using namespace mmwave;
 

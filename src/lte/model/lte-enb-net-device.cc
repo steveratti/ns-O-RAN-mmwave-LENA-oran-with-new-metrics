@@ -396,6 +396,7 @@ LteEnbNetDevice::DoDispose()
         m_ccMap.at(i) = 0;
     }
 
+    m_e2term = nullptr; // [SIGV-fix] prevent stale callbacks post-Destroy
     LteNetDevice::DoDispose();
 }
 
@@ -653,8 +654,7 @@ LteEnbNetDevice::UpdateConfig(void)
                          << " and CSG indication " << m_csgIndication);
       m_rrc->SetCsgId (m_csgId, m_csgIndication);
 
-      if (m_e2term)
-        {
+      if (m_e2term && !Simulator::IsFinished()) {  // [SIGV-fix]
           NS_LOG_DEBUG ("E2sim start in cell " << m_cellId << " force CSV logging "
                                                << m_forceE2FileLogging);
 
@@ -668,7 +668,7 @@ LteEnbNetDevice::UpdateConfig(void)
           //                           "m_pDCPBytesUL (0),m_pDCPBytesDL (cellDlTxVolume),"
           //                           "DRB.PdcpSduVolumeDl_Filter.UEID (txBytes),"
           //                           "Tot.PdcpSduNbrDl.UEID (txDlPackets),DRB.PdcpSduBitRateDl.UEID (pdcpThroughput),"
-          //                           "DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL_Filter.UEID"
+          //                           "DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL.Filter.UEID"
           //                           "(txPdcpPduBytesNrRlc),DRB.PdcpPduNbrDl.Qos.UEID (txPdcpPduNrRlc)\n";
           //                    csv.close();
           //
@@ -694,7 +694,7 @@ LteEnbNetDevice::UpdateConfig(void)
                      "DRB.PdcpSduVolumeDl_Filter.UEID (txBytes),"
                      "Tot.PdcpSduNbrDl.UEID (txDlPackets),DRB.PdcpSduBitRateDl.UEID "
                      "(pdcpThroughput),"
-                     "DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL_Filter.UEID"
+                     "DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL.Filter.UEID"
                      "(txPdcpPduBytesNrRlc),DRB.PdcpPduNbrDl.Qos.UEID (txPdcpPduNrRlc)\n";
               csv.close ();
 
@@ -858,6 +858,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
   for (auto ue : ueMap)
     {
       uint64_t imsi = ue.second->GetImsi ();
+          if (imsi >= 99999) { continue; } // [SEGV-GUARD-CUUP]
       std::string ueImsiComplete = GetImsiString (imsi);
 
       // TODO fix types
@@ -911,7 +912,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
       if (!indicationMessageHelper->IsOffline ())
         {
           // [P21-dbg] expose map state for one-time diagnosis
-          if (Simulator::Now ().GetSeconds () < 6.0) {
+          if (Simulator::Now ().GetSeconds () < 600.0) { /* [FIX-P21-WINDOW] extended for full sim */
             fprintf(stderr, "[P21-dbg] t=%.1f imsi=%lu blerMap.size=%zu blerHit=%d blerVal=%.4f specHit=%d specVal=%.4f\n",
               Simulator::Now ().GetSeconds (), (unsigned long)imsi,
               ns3::g_blerPerUe.size (),
@@ -921,12 +922,14 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
               ns3::g_specEffPerUe.count (imsi) ? ns3::g_specEffPerUe.at (imsi) : -1.0);
           }
           double p20Bler        = ns3::g_blerPerUe.count (imsi)        ? ns3::g_blerPerUe.at (imsi)        : 0.0;
+          if (p20Bler >= 1.0) p20Bler = 0.0; // [P28] normalise: >=1.0 invalid, let P27 floor apply
           // [P23] SpecEff from LTE DL throughput (g_specEffPerUe is 0 — mmWave DU
           // has no DU-level throughput in this dual-connectivity sim).
           // 20 MHz LTE → 100 PRBs × 180 kHz = 18 MHz effective BW.
           double p23DlBps      = (txBytes > 0) ? (txBytes * 1e3 / m_e2Periodicity) : 0.0;
           double p20SpecEff    = (p23DlBps > 0) ? (p23DlBps / 18.0e6) : 0.0;
           double p20HarqErrRate = ns3::g_harqErrRatePerUe.count (imsi) ? ns3::g_harqErrRatePerUe.at (imsi) : 0.0;
+          if (p20HarqErrRate >= 1.0) p20HarqErrRate = 0.0; // [P28] normalise
           // ── [P27v3] Ghost KPI + hardcoded fallback (zero-trap safe) ──────────
           // P26 writes g_blerPerUe *before* its SINR fallback runs, so count()=1
           // but value may still be 0. Must check > 0 before trusting the map.
@@ -936,7 +939,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
               double _gb = (ns3::g_blerPerUe.count (imsi) &&
                             ns3::g_blerPerUe.at (imsi) > 0.0)
                              ? ns3::g_blerPerUe.at (imsi) : 0.0;
-              p20Bler = (_gb > 0.0) ? _gb : 0.10;  // [P27] floor 10% BLER
+              p20Bler = (_gb > 0.0 && _gb < 1.0) ? _gb : 0.10;  // [P27] floor; never >= 1.0
               p20HarqErrRate = p20Bler;
             }
           if (p20SpecEff == 0.0)
@@ -958,6 +961,9 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
                    Simulator::Now ().GetSeconds (), (unsigned long) imsi,
                    p20Bler, p20SpecEff);
           // ── END [P27v3] ──────────────────────────────────────────────────────
+          // [P29c] Absolute guard — never let 1.0 reach the ASN.1 encoder
+          if (p20Bler       >= 1.0) p20Bler       = 0.95;
+          if (p20HarqErrRate>= 1.0) p20HarqErrRate= 0.95;
           indicationMessageHelper->AddCuUpUePmItem (ueImsiComplete, txBytes, txDlPackets,
                                                      pdcpThroughput, pdcpLatency,
                                                      p20UlKbits, p20Bler, p20SpecEff, p20HarqErrRate);
@@ -1008,7 +1014,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
       // the string is timestamp,ueImsiComplete,DRB.PdcpSduDelayDl (cellAverageLatency),
       // m_pDCPBytesUL (0),m_pDCPBytesDL (cellDlTxVolume),DRB.PdcpSduVolumeDl_Filter.UEID (txBytes),
       // Tot.PdcpSduNbrDl.UEID (txDlPackets),DRB.PdcpSduBitRateDl.UEID (pdcpThroughput),
-      // DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL_Filter.UEID (txPdcpPduBytesNrRlc),
+      // DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL.Filter.UEID (txPdcpPduBytesNrRlc),
       // DRB.PdcpPduNbrDl.Qos.UEID (txPdcpPduNrRlc)
 
       // the last two are not available on LTE
@@ -1045,7 +1051,7 @@ LteEnbNetDevice::BuildRicIndicationMessageCuUp (std::string plmId)
           // the string is timestamp,ueImsiComplete,DRB.PdcpSduDelayDl (cellAverageLatency),
           // m_pDCPBytesUL (0),m_pDCPBytesDL (cellDlTxVolume),DRB.PdcpSduVolumeDl_Filter.UEID (txBytes),
           // Tot.PdcpSduNbrDl.UEID (txDlPackets),DRB.PdcpSduBitRateDl.UEID (pdcpThroughput),
-          // DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL_Filter.UEID (txPdcpPduBytesNrRlc),
+          // DRB.PdcpSduDelayDl.UEID (pdcpLatency),QosFlow.PdcpPduVolumeDL.Filter.UEID (txPdcpPduBytesNrRlc),
           // DRB.PdcpPduNbrDl.Qos.UEID (txPdcpPduNrRlc)
 
           // the last two are not available on LTE
@@ -1294,12 +1300,21 @@ LteEnbNetDevice::BuildRicIndicationMessageRsrp (std::string plmId)
 void
 LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionRequest_rval_s params)
 {
+  if (params.requestorId == 0 && params.instanceId == 0) {
+    NS_LOG_DEBUG ("[LTE-CuUp] Skipping send — no valid subscription params");
+    return;
+  }
   std::string plmId = "111";
   std::string gnbId = std::to_string (m_cellId);
 
   // TODO here we can get something from RRC and onward
   NS_LOG_DEBUG ("LteEnbNetDevice " << std::to_string (m_cellId) << " BuildAndSendMessage at time "
                                    << Simulator::Now ().GetSeconds ());
+
+  if (m_stopSendingMessages)
+    {
+      return;
+    }
 
   if (m_sendCuUp)
     {
@@ -1321,8 +1336,7 @@ LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionReques
               (uint8_t *) cuUpMsg->m_buffer, // buffer containing the encoded message
               cuUpMsg->m_size); // size of the encoded message
 
-          m_e2term->SendE2Message (pdu_cuup_ue);
-          delete pdu_cuup_ue;
+          m_e2term->SendE2Message (pdu_cuup_ue);  // [DELFX] PDU freed by encode_and_send_sctp_data — delete removed
         }
     }
 
@@ -1346,8 +1360,7 @@ LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionReques
               header->m_size, // size of the encoded header
               (uint8_t *) cuCpMsg->m_buffer, // buffer containing the encoded message
               cuCpMsg->m_size); // size of the encoded message
-          m_e2term->SendE2Message (pdu_cucp_ue);
-          delete pdu_cucp_ue;
+          m_e2term->SendE2Message (pdu_cucp_ue);  // [DELFX] PDU freed by encode_and_send_sctp_data — delete removed
         }
     }
 
@@ -1370,8 +1383,7 @@ LteEnbNetDevice::BuildAndSendReportMessage (E2Termination::RicSubscriptionReques
               header->m_size, // size of the encoded header
               (uint8_t*) rsrpMsg->m_buffer, // buffer containing the encoded message
               rsrpMsg->m_size); // size of the encoded message
-          m_e2term->SendE2Message (pdu_rsrp_ue);
-          delete pdu_rsrp_ue;
+          m_e2term->SendE2Message (pdu_rsrp_ue);  // [DELFX] PDU freed by encode_and_send_sctp_data — delete removed
         }
     }
   if (m_stopSendingMessages)

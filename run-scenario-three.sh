@@ -10,7 +10,7 @@ e2cuCp=1 # enable reporting of CU CP PM containers
 configuration=0 # 0: NR carrier at 850 MHz, low traffic | 1: NR carrier at 3.5 GHz, low traffic | 2: NR carrier at 28 GHz, high traffic
 minSpeed=2.0 # minimum UE speed in m/s
 maxSpeed=4.0 # maximum UE speed in m/s
-simTime=1 # simulation time
+simTime=60 # simulation time
 e2TermIp="10.102.157.65" # actual E2term IP interface
 
 # Useful parameters to be configured
@@ -26,11 +26,11 @@ build=1
 if [[ build -eq 0 ]];then
   # Debug build
    echo "Build ns-3 in debug mode"
-   ./waf -debug
+   ./ns3 build
 else
     # Optimized build
    echo "Build ns-3 in optimized mode"
-    ./waf -optimized
+    ./ns3 build
 fi
 
 # Remember to create an empty version of the control file before the start of this script, otherwise it would lead to premature crashes.
@@ -47,9 +47,7 @@ controlFileName="es_actions_for_ns3.csv" # ES control file path
 
 for i in $(seq 1 $N); do
   echo "Running simulation $i out of $N";
-  ./waf --run "scratch/scenario-three --RngRun=$i \
-                                    --configuration=$configuration \
-                                    --dataRate=$dataRate \
+  ./ns3 run scratch/scenario-three -- --RngRun=$i \
                                     --enableTraces=$enableTraces \
                                     --e2lteEnabled=$e2lteEnabled \
                                     --e2nrEnabled=$e2nrEnabled \
@@ -57,16 +55,12 @@ for i in $(seq 1 $N); do
                                     --simTime=$simTime \
                                     --outageThreshold=$outageThreshold \
                                     --handoverMode=$handoverMode \
-                                    --basicCellId=$basicCellId \
                                     --e2cuUp=$e2cuUp \
                                     --e2cuCp=$e2cuCp \
-                                    --ues=$ues \
                                     --reducedPmValues=$reducedPmValues \
                                     --e2TermIp=$e2TermIp \
                                     --enableE2FileLogging=$EnableE2FileLogging \
-                                    --minSpeed=$minSpeed\
-                                    --maxSpeed=$maxSpeed\
-                                    --indicationPeriodicity=$indicationPeriodicity\
-                                    --controlFileName=$controlFileName";
+                                    --indicationPeriodicity=$indicationPeriodicity \
+                                    --controlFileName=$controlFileName;
   sleep 1;
 done

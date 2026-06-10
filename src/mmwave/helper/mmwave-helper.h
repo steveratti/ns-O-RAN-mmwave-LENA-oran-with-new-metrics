@@ -214,6 +214,13 @@ class MmWaveHelper : public Object
     std::map<uint8_t, MmWaveComponentCarrier> GetCcPhyParams();
 
     /**
+     * This method is used to get the SpectrumChannel.
+     *
+     * \return Ptr<SpectrumChannel> the channel
+     */
+    Ptr<SpectrumChannel> GetChannel(uint8_t ccId = 0) const { return m_channel.at(ccId); }
+
+    /**
      * This method is used to set the ComponentCarrier map.
      * The structure will be used within InstallSingleLteEnbDevice,
      * and InstallSingleMcUeDevice.

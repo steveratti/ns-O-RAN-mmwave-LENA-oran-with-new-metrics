@@ -1,10 +1,14 @@
+
+# [SMART-PATCH] Expose O-RAN headers to LTE module
+include_directories("/home/k2/ns-O-RAN-flexric/mmwave-LENA-oran/contrib/oran-interface/model")
+include_directories("/home/k2/ns-O-RAN-flexric/mmwave-LENA-oran/contrib/oran-interface/helper")
 set(emu_sources)
 set(emu_headers)
 set(emu_features)
 set(emu_libraries)
 if(${ENABLE_EMU})
   set(emu_sources
-      helper/emu-epc-helper.cc
+      # helper/emu-epc-helper.cc  # disabled: requires fd-net-device not present in this fork
   )
   set(emu_headers
       helper/emu-epc-helper.h
@@ -356,18 +360,26 @@ build_lib(
   SOURCE_FILES ${source_files}
   HEADER_FILES ${header_files}
   LIBRARIES_TO_LINK
-    ${emu_libraries}
-    ${libcore}
-    ${libnetwork}
-    ${libspectrum}
-    ${libstats}
-    ${libbuildings}
-    ${libvirtual-net-device}
-    ${libpoint-to-point}
-    ${libapplications}
-    ${libinternet}
-    ${libcsma}
-    ${libconfig-store}
-  TEST_SOURCES ${test_sources}
-  MODULE_ENABLED_FEATURES ${emu_features}
+ ${emu_libraries}
+ ${libcore}
+ ${libnetwork}
+ ${libspectrum}
+ ${libstats}
+ ${libbuildings}
+ ${libvirtual-net-device}
+ ${libpoint-to-point}
+ ${libapplications}
+ ${libinternet}
+ ${libcsma}
+ ${libconfig-store}
+ 
+ TEST_SOURCES ${test_sources}
+ MODULE_ENABLED_FEATURES ${emu_features}
 )
+# [cycle-fix-v6-start]
+set_target_properties(liblte-obj PROPERTIES LINK_LIBRARIES "" INTERFACE_LINK_LIBRARIES "")
+# [cycle-fix-v6-end]
+
+
+
+

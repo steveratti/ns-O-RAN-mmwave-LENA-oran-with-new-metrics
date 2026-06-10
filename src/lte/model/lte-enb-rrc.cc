@@ -1660,9 +1660,12 @@ UeManager::RecvRrcConnectionReconfigurationCompleted (LteRrcSap::RrcConnectionRe
         // for IA on LTE eNB, need to wait for CONNECTION_RECONF to be completed and a bearer to be setup
         if(m_rrc->m_interRatHoMode && m_firstConnection && !m_rrc->m_ismmWave)
         {
-          m_rrc->m_mmWaveCellSetupCompleted[m_imsi] = true;
-          m_rrc->m_lastMmWaveCell[m_imsi] = m_rrc->m_cellId;
-          m_rrc->m_imsiUsingLte[m_imsi] = true; // the inital connection happened on a LTE eNB
+          if (m_rrc->m_lastMmWaveCell.find(m_imsi) == m_rrc->m_lastMmWaveCell.end())
+            {
+              m_rrc->m_mmWaveCellSetupCompleted[m_imsi] = true;
+              m_rrc->m_lastMmWaveCell[m_imsi] = m_rrc->m_cellId;
+              m_rrc->m_imsiUsingLte[m_imsi] = true; // the inital connection happened on a LTE eNB
+            }
           m_firstConnection = false;
         }
       SwitchToState (CONNECTED_NORMALLY);
@@ -3253,6 +3256,12 @@ LteEnbRrc::GetUeMap() const
   return m_ueMap;
 }
 
+std::map<uint64_t, uint16_t>
+LteEnbRrc::GetLastMmWaveCellMap () const
+{
+  return m_lastMmWaveCell;
+}
+
 bool
 LteEnbRrc::HasUeManager (uint16_t rnti) const
 {
@@ -4076,29 +4085,54 @@ LteEnbRrc::TakeUeHoControl (uint64_t imsi)
   m_e2ControlledUes.insert (imsi);
 }
 
+bool
+LteEnbRrc::IsUeE2Controlled (uint64_t imsi) const
+{
+  return m_e2ControlledUes.find (imsi) != m_e2ControlledUes.end ();
+}
+
 void
 LteEnbRrc::PerformE2RCHO (uint64_t imsi, uint16_t targetCellId)
 {
-  NS_LOG_FUNCTION (this << +imsi << +targetCellId);
-  
   bool alreadyAssociatedImsi = false;
-  bool onHandoverImsi = false;
+  bool onHandoverImsi = true;
 
   if(m_mmWaveCellSetupCompleted.find(imsi) != m_mmWaveCellSetupCompleted.end())
   {
     alreadyAssociatedImsi = true;
+    onHandoverImsi = !m_mmWaveCellSetupCompleted.find(imsi)->second;
   }
   else
   {
     alreadyAssociatedImsi = false;
     onHandoverImsi = true;
   }
-  NS_LOG_INFO("PerformHandover: alreadyAssociatedImsi " << alreadyAssociatedImsi << " onHandoverImsi " << onHandoverImsi);
+  NS_LOG_INFO("PerformE2RCHO: alreadyAssociatedImsi " << alreadyAssociatedImsi << " onHandoverImsi " << onHandoverImsi);
 
   if(alreadyAssociatedImsi)
   {  
     if(!onHandoverImsi)
     { 
+      if (m_lastMmWaveCell[imsi] != targetCellId)
+      {
+        NS_LOG_INFO (Simulator::Now ().GetSeconds ()
+                   << "s LteEnbRrc::PerformE2RCHO(): Initiate handover for imsi "
+                   << imsi << " from cell " << m_lastMmWaveCell[imsi]
+                   << " to target cell " << targetCellId);
+
+        // trigger ho via X2
+        EpcX2SapProvider::SecondaryHandoverParams params;
+        params.imsi = imsi;
+        params.targetCellId = targetCellId;
+        params.oldCellId = m_lastMmWaveCell[imsi];
+        m_x2SapProvider->SendMcHandoverRequest(params);
+
+        m_mmWaveCellSetupCompleted[imsi] = false;
+      }
+      else
+      {
+        NS_LOG_WARN ("Handover not triggered because target cell is the same as the source cell.");
+      }
 
       uint16_t rnti = GetRntiFromImsi(imsi)  ; 
 
@@ -4106,7 +4140,6 @@ LteEnbRrc::PerformE2RCHO (uint64_t imsi, uint16_t targetCellId)
                    << "s LteEnbRrc::PerfomeE2RCHO(): [UNCOND] Initiate handover for rnti "
                    << rnti << " to  CellId " << targetCellId);
 
-       SendHandoverRequest(rnti,targetCellId) ;    
       m_mmWaveCellSetupCompleted[imsi] = false;
     }
     else
@@ -4295,7 +4328,7 @@ LteEnbRrc::TriggerUeAssociationUpdate()
     {
       
       uint64_t imsi = imsiIter->first;
-      if (m_e2ControlledUes.find (imsi) != m_e2ControlledUes.end ())
+      if (IsUeE2Controlled (imsi))
       {
         // HO for this UE is controlled externally
         continue;
@@ -4500,6 +4533,12 @@ LteEnbRrc::UpdateUeHandoverAssociation()
     for(std::map<uint64_t, CellSinrMap>::iterator imsiIter = m_imsiCellSinrMap.begin(); imsiIter != m_imsiCellSinrMap.end(); ++imsiIter)
     {
       uint64_t imsi = imsiIter->first;
+      if (IsUeE2Controlled (imsi))
+      {
+        // HO for this UE is controlled externally
+        continue;
+      }
+
       long double maxSinr = 0;
       long double currentSinr = 0;
       uint16_t maxSinrCellId = 0;
@@ -5218,6 +5257,13 @@ LteEnbRrc::DoTriggerHandover (uint16_t rnti, uint16_t targetCellId)
         }
     }
 
+  if (IsUeE2Controlled (ueManager->GetImsi ()))
+    {
+      isHandoverAllowed = false;
+      NS_LOG_LOGIC (this << " handover for UE " << ueManager->GetImsi ()
+                         << " is not allowed because it is E2 controlled");
+    }
+
   if (ueManager->GetState () != UeManager::CONNECTED_NORMALLY)
     {
       isHandoverAllowed = false;
@@ -5617,11 +5663,11 @@ LteEnbRrc::EvictUsersFromSecondaryCell ()
     {
       uint64_t imsi = imsiIter->first;
 
-      // if (m_e2ControlledUes.find (imsi) != m_e2ControlledUes.end ())
-      // {
-      //   // HO for this UE is controlled externally
-      //   continue;
-      // }
+      if (IsUeE2Controlled (imsi))
+      {
+        // HO for this UE is controlled externally
+        continue;
+      }
       
       long double maxSinr = 0;
       uint16_t maxSinrCellId = 0;

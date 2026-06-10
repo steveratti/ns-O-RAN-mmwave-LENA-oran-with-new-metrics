@@ -270,6 +270,13 @@ public:
    */
   Time GetLastResetTime (uint16_t rnti, uint16_t cellId);
 
+  /**
+   * Get all active RNTIs for a specific cell
+   * @param cellId
+   * @return vector of active RNTIs
+   */
+  std::vector<uint16_t> GetActiveRntis (uint16_t cellId);
+
 
 private:
   //void ReportInterferenceTrace (uint64_t imsi, SpectrumValue& sinr);

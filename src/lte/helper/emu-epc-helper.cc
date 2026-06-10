@@ -27,7 +27,9 @@
 #include "ns3/ipv6-static-routing.h"
 #include <ns3/abort.h>
 #include <ns3/emu-epc-helper.h>
+#ifdef NS3_EMU_AVAILABLE
 #include <ns3/emu-fd-net-device-helper.h>
+#endif
 #include <ns3/epc-enb-application.h>
 #include <ns3/epc-mme-application.h>
 #include <ns3/epc-s1ap.h>

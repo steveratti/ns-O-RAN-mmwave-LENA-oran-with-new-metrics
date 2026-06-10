@@ -1,3 +1,6 @@
+
+# --- FIX FOR EXAMPLES --- 
+link_libraries(libmmwave liboran-interface)
 set(target_prefix scratch_)
 
 function(create_scratch source_files)

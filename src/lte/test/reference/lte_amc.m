@@ -13,8 +13,8 @@ snr = (10.^(snr_db./10));
 %% "A Proportional-Fair Power Allocation Scheme for Fair and Efficient Multiuser OFDM Systems"
 
 
-ber = 0.00005;
-gamma = -log (5*ber)./1.5
+ber = 0.10;
+gamma = -log (ber)./1.5
 spectral_efficiency_piro2011 = log2(1 + snr./gamma);
 
 
@@ -89,6 +89,3 @@ spectral_efficiency_piro2011 = log2(1 + snr./gamma);
 %%  28.00000    6.84687  28
 %%  29.00000    7.17649  28
 %%  30.00000    7.50663  28
-
-
-

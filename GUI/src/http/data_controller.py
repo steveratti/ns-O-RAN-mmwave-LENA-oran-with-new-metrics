@@ -13,6 +13,30 @@ from fastapi.templating import Jinja2Templates
 from src.simulation_objects.simulation import Simulation
 from src.simulation_objects.simulation_manager import SimulationManager
 
+# ── [HO-DISPLAY] Poll xApp HO event log and forward to simulation output ──
+import threading as _ho_threading
+_HO_EVENT_LOG = "/tmp/xapp_ho_events.log"
+_ho_last_pos = [0]  # mutable container so closure can write it
+
+def _ho_event_poller(emit_fn):
+    """Background thread: tail /tmp/xapp_ho_events.log and emit lines as simulation output."""
+    import os, time
+    while True:
+        try:
+            if os.path.exists(_HO_EVENT_LOG):
+                with open(_HO_EVENT_LOG, 'r') as _f:
+                    _f.seek(_ho_last_pos[0])
+                    for _line in _f:
+                        _line = _line.rstrip()
+                        if _line:
+                            # Emit as a special ns-3 output line so the GUI picks it up
+                            emit_fn('simulation_output', {'data': _line, 'ho_event': True})
+                    _ho_last_pos[0] = _f.tell()
+        except Exception as _e:
+            pass
+        time.sleep(0.5)
+# ── end HO-DISPLAY ─────────────────────────────────────────────────────────
+
 influx_data_router = APIRouter()
 templates = Jinja2Templates(directory="src/templates")
 

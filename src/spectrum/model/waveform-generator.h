@@ -29,6 +29,7 @@
 #include <ns3/net-device.h>
 #include <ns3/nstime.h>
 #include <ns3/packet.h>
+#include <ns3/phased-array-model.h>
 #include <ns3/trace-source-accessor.h>
 
 namespace ns3
@@ -113,6 +114,11 @@ class WaveformGenerator : public SpectrumPhy
     void SetAntenna(Ptr<AntennaModel> a);
 
     /**
+     * \param a the PhasedArrayModel to be used
+     */
+    void SetPhasedArrayModel(Ptr<PhasedArrayModel> a);
+
+    /**
      * Start the waveform generator
      *
      */
@@ -129,6 +135,7 @@ class WaveformGenerator : public SpectrumPhy
 
     Ptr<MobilityModel> m_mobility;  //!< Mobility model
     Ptr<AntennaModel> m_antenna;    //!< Antenna model
+    Ptr<PhasedArrayModel> m_phasedArrayModel; //!< Phased array model
     Ptr<NetDevice> m_netDevice;     //!< Owning NetDevice
     Ptr<SpectrumChannel> m_channel; //!< Channel
 

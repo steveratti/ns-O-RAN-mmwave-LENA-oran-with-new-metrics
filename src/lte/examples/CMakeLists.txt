@@ -1,3 +1,6 @@
+
+# --- FIX FOR EXAMPLES --- 
+link_libraries(libmmwave liboran-interface)
 set(base_examples
     lena-cqi-threshold
     lena-deactivate-bearer
